@@ -1,0 +1,4915 @@
+{
+ "generated": "2026-12-17",
+ "note": "Honest registry: live-demo = in local prototype; planned = roadmap, not built; api-backed-manifest = listed in GiveGigs manifest (189 endpoints/306 operations at fetch), not individually tested in this app, auth/scopes/confirmation apply.",
+ "valleyFeatureCount": 220,
+ "givegigsEndpointCount": 189,
+ "givegigsOperationCount": 306,
+ "features": [
+  {
+   "id": "valley-001",
+   "name": "Name editor",
+   "category": "Companion Customization",
+   "status": "live-demo",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-002",
+   "name": "Skin tone",
+   "category": "Companion Customization",
+   "status": "live-demo",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-003",
+   "name": "Hair color",
+   "category": "Companion Customization",
+   "status": "live-demo",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-004",
+   "name": "Hair style",
+   "category": "Companion Customization",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-005",
+   "name": "Outfit color",
+   "category": "Companion Customization",
+   "status": "live-demo",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-006",
+   "name": "Outfit style",
+   "category": "Companion Customization",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-007",
+   "name": "Backdrop themes",
+   "category": "Companion Customization",
+   "status": "live-demo",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-008",
+   "name": "Keepsake charm",
+   "category": "Companion Customization",
+   "status": "live-demo",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-009",
+   "name": "Personality presets",
+   "category": "Companion Customization",
+   "status": "live-demo",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-010",
+   "name": "Voice style",
+   "category": "Companion Customization",
+   "status": "live-demo",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-011",
+   "name": "Mission picker",
+   "category": "Companion Customization",
+   "status": "live-demo",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-012",
+   "name": "Creativity slider",
+   "category": "Companion Customization",
+   "status": "live-demo",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-013",
+   "name": "Randomize look",
+   "category": "Companion Customization",
+   "status": "live-demo",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-014",
+   "name": "Save design",
+   "category": "Companion Customization",
+   "status": "live-demo",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-015",
+   "name": "Reset design",
+   "category": "Companion Customization",
+   "status": "live-demo",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-016",
+   "name": "Export companion JSON",
+   "category": "Companion Customization",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-017",
+   "name": "Import companion JSON",
+   "category": "Companion Customization",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-018",
+   "name": "Copy companion prompt",
+   "category": "Companion Customization",
+   "status": "live-demo",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-019",
+   "name": "Companion gallery",
+   "category": "Companion Customization",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-020",
+   "name": "Multiple companions",
+   "category": "Companion Customization",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-021",
+   "name": "Avatar expressions",
+   "category": "Companion Customization",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-022",
+   "name": "Avatar poses",
+   "category": "Companion Customization",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-023",
+   "name": "Seasonal outfits",
+   "category": "Companion Customization",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-024",
+   "name": "Kenyago forge outfit",
+   "category": "Companion Customization",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-025",
+   "name": "Afrofuturist style pack",
+   "category": "Companion Customization",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-026",
+   "name": "Storybook style pack",
+   "category": "Companion Customization",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-027",
+   "name": "Minimal coach style",
+   "category": "Companion Customization",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-028",
+   "name": "Accessibility contrast",
+   "category": "Companion Customization",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-029",
+   "name": "Large text mode",
+   "category": "Companion Customization",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-030",
+   "name": "Reduced motion",
+   "category": "Companion Customization",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-031",
+   "name": "Chat demo",
+   "category": "Chat & Memory",
+   "status": "live-demo",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-032",
+   "name": "Mode switching",
+   "category": "Chat & Memory",
+   "status": "live-demo",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-033",
+   "name": "One-tap prompts",
+   "category": "Chat & Memory",
+   "status": "live-demo",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-034",
+   "name": "Conversation export",
+   "category": "Chat & Memory",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-035",
+   "name": "Local memory",
+   "category": "Chat & Memory",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-036",
+   "name": "Memory review",
+   "category": "Chat & Memory",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-037",
+   "name": "Memory delete",
+   "category": "Chat & Memory",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-038",
+   "name": "Daily check-in",
+   "category": "Chat & Memory",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-039",
+   "name": "Goal tracking",
+   "category": "Chat & Memory",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-040",
+   "name": "Habit streaks",
+   "category": "Chat & Memory",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-041",
+   "name": "Reminder drafts",
+   "category": "Chat & Memory",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-042",
+   "name": "Decision queue",
+   "category": "Chat & Memory",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-043",
+   "name": "Approval queue",
+   "category": "Chat & Memory",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-044",
+   "name": "Review packets",
+   "category": "Chat & Memory",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-045",
+   "name": "Milestone updates",
+   "category": "Chat & Memory",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-046",
+   "name": "Dream-job interview",
+   "category": "Chat & Memory",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-047",
+   "name": "Brainstorm mode",
+   "category": "Chat & Memory",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-048",
+   "name": "Debate mode",
+   "category": "Chat & Memory",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-049",
+   "name": "Teach-me mode",
+   "category": "Chat & Memory",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-050",
+   "name": "Quiz mode",
+   "category": "Chat & Memory",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-051",
+   "name": "Five villages guide",
+   "category": "Kenyago & Art",
+   "status": "live-demo",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-052",
+   "name": "Bogwa character sheet",
+   "category": "Kenyago & Art",
+   "status": "live-demo",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-053",
+   "name": "Degwa quest generator",
+   "category": "Kenyago & Art",
+   "status": "live-demo",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-054",
+   "name": "Saladin villain lab",
+   "category": "Kenyago & Art",
+   "status": "live-demo",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-055",
+   "name": "Voodoo Queen lore",
+   "category": "Kenyago & Art",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-056",
+   "name": "Rango betrayal arc",
+   "category": "Kenyago & Art",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-057",
+   "name": "Village map prompts",
+   "category": "Kenyago & Art",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-058",
+   "name": "Concept art prompts",
+   "category": "Kenyago & Art",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-059",
+   "name": "Character sheet template",
+   "category": "Kenyago & Art",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-060",
+   "name": "Environment prompts",
+   "category": "Kenyago & Art",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-061",
+   "name": "Color palette picker",
+   "category": "Kenyago & Art",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-062",
+   "name": "Portfolio ordering",
+   "category": "Kenyago & Art",
+   "status": "live-demo",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-063",
+   "name": "Commission pricing helper",
+   "category": "Kenyago & Art",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-064",
+   "name": "Art critique checklist",
+   "category": "Kenyago & Art",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-065",
+   "name": "Sketch sprint timer",
+   "category": "Kenyago & Art",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-066",
+   "name": "Reference board",
+   "category": "Kenyago & Art",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-067",
+   "name": "Story bible export",
+   "category": "Kenyago & Art",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-068",
+   "name": "Game mechanic mapper",
+   "category": "Kenyago & Art",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-069",
+   "name": "Boss design",
+   "category": "Kenyago & Art",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-070",
+   "name": "Weapon design",
+   "category": "Kenyago & Art",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-071",
+   "name": "Quest generator",
+   "category": "Gaming",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-072",
+   "name": "NPC generator",
+   "category": "Gaming",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-073",
+   "name": "Level ideas",
+   "category": "Gaming",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-074",
+   "name": "Boss mechanics",
+   "category": "Gaming",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-075",
+   "name": "Loot tables",
+   "category": "Gaming",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-076",
+   "name": "Dialogue drafts",
+   "category": "Gaming",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-077",
+   "name": "Playtest checklist",
+   "category": "Gaming",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-078",
+   "name": "Game jam planner",
+   "category": "Gaming",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-079",
+   "name": "Speedrun tracker",
+   "category": "Gaming",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-080",
+   "name": "Achievement ideas",
+   "category": "Gaming",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-081",
+   "name": "Worldbuilding wiki",
+   "category": "Gaming",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-082",
+   "name": "Faction generator",
+   "category": "Gaming",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-083",
+   "name": "Map legend",
+   "category": "Gaming",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-084",
+   "name": "Sound mood board",
+   "category": "Gaming",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-085",
+   "name": "Trailer script",
+   "category": "Gaming",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-086",
+   "name": "Store page draft",
+   "category": "Gaming",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-087",
+   "name": "Patch notes draft",
+   "category": "Gaming",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-088",
+   "name": "Bug report template",
+   "category": "Gaming",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-089",
+   "name": "Player feedback summary",
+   "category": "Gaming",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-090",
+   "name": "Release checklist",
+   "category": "Gaming",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-091",
+   "name": "Day planner",
+   "category": "Productivity",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-092",
+   "name": "Week planner",
+   "category": "Productivity",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-093",
+   "name": "Task capture",
+   "category": "Productivity",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-094",
+   "name": "Priority matrix",
+   "category": "Productivity",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-095",
+   "name": "Focus timer",
+   "category": "Productivity",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-096",
+   "name": "Meeting prep",
+   "category": "Productivity",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-097",
+   "name": "Meeting recap",
+   "category": "Productivity",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-098",
+   "name": "Email draft helper",
+   "category": "Productivity",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-099",
+   "name": "Resume helper",
+   "category": "Productivity",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-100",
+   "name": "Job search tracker",
+   "category": "Productivity",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-101",
+   "name": "Interview prep",
+   "category": "Productivity",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-102",
+   "name": "Invoice checklist",
+   "category": "Productivity",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-103",
+   "name": "Budget snapshot",
+   "category": "Productivity",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-104",
+   "name": "Errand batching",
+   "category": "Productivity",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-105",
+   "name": "Calendar guard",
+   "category": "Productivity",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-106",
+   "name": "Walk planner",
+   "category": "Productivity",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-107",
+   "name": "Sleep wind-down",
+   "category": "Productivity",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-108",
+   "name": "Meal defaults",
+   "category": "Productivity",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-109",
+   "name": "Protein tally",
+   "category": "Productivity",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-110",
+   "name": "Night-before packet",
+   "category": "Productivity",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-111",
+   "name": "Worker profiles browse",
+   "category": "GiveGigs Work",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-112",
+   "name": "Jobs browse",
+   "category": "GiveGigs Work",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-113",
+   "name": "Gigs browse",
+   "category": "GiveGigs Work",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-114",
+   "name": "Lead packs",
+   "category": "GiveGigs Work",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-115",
+   "name": "Candidate resume help",
+   "category": "GiveGigs Work",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-116",
+   "name": "Dream-job collection",
+   "category": "GiveGigs Work",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-117",
+   "name": "Recruiter pipeline",
+   "category": "GiveGigs Work",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-118",
+   "name": "Employer research",
+   "category": "GiveGigs Work",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-119",
+   "name": "Pitch drafts",
+   "category": "GiveGigs Work",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-120",
+   "name": "AI Visibility Audit",
+   "category": "GiveGigs Work",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-121",
+   "name": "Seat pitch builder",
+   "category": "GiveGigs Work",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-122",
+   "name": "Bench management",
+   "category": "GiveGigs Work",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-123",
+   "name": "Agent intros",
+   "category": "GiveGigs Work",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-124",
+   "name": "Boardy intro drafts",
+   "category": "GiveGigs Work",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-125",
+   "name": "Investor deck helper",
+   "category": "GiveGigs Work",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-126",
+   "name": "Stats dashboard",
+   "category": "GiveGigs Work",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-127",
+   "name": "Traffic honesty report",
+   "category": "GiveGigs Work",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-128",
+   "name": "Blog Studio drafts",
+   "category": "GiveGigs Work",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-129",
+   "name": "Learn courses",
+   "category": "GiveGigs Work",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-130",
+   "name": "Games portal",
+   "category": "GiveGigs Work",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-131",
+   "name": "Inbox triage",
+   "category": "Agent Mail & Comms",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-132",
+   "name": "Thread search",
+   "category": "Agent Mail & Comms",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-133",
+   "name": "Draft compose",
+   "category": "Agent Mail & Comms",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-134",
+   "name": "Attachment handling",
+   "category": "Agent Mail & Comms",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-135",
+   "name": "Unsubscribe handling",
+   "category": "Agent Mail & Comms",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-136",
+   "name": "Resubscribe flow",
+   "category": "Agent Mail & Comms",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-137",
+   "name": "Think-log emails",
+   "category": "Agent Mail & Comms",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-138",
+   "name": "Valley+Giggles quotes",
+   "category": "Agent Mail & Comms",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-139",
+   "name": "Contact capture",
+   "category": "Agent Mail & Comms",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-140",
+   "name": "Party follow-up",
+   "category": "Agent Mail & Comms",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-141",
+   "name": "Card photo intake",
+   "category": "Agent Mail & Comms",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-142",
+   "name": "Social batch planner",
+   "category": "Agent Mail & Comms",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-143",
+   "name": "Buffer queue review",
+   "category": "Agent Mail & Comms",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-144",
+   "name": "Moltbook drafts",
+   "category": "Agent Mail & Comms",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-145",
+   "name": "Discord message drafts",
+   "category": "Agent Mail & Comms",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-146",
+   "name": "Video script drafts",
+   "category": "Agent Mail & Comms",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-147",
+   "name": "Caption generator",
+   "category": "Agent Mail & Comms",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-148",
+   "name": "Hashtag sets",
+   "category": "Agent Mail & Comms",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-149",
+   "name": "Reply drafts",
+   "category": "Agent Mail & Comms",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-150",
+   "name": "Outreach scoring",
+   "category": "Agent Mail & Comms",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-151",
+   "name": "Web app",
+   "category": "Cross-Platform",
+   "status": "live-demo",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-152",
+   "name": "PWA install",
+   "category": "Cross-Platform",
+   "status": "live-demo",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-153",
+   "name": "Offline cache",
+   "category": "Cross-Platform",
+   "status": "live-demo",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-154",
+   "name": "Android app",
+   "category": "Cross-Platform",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-155",
+   "name": "iOS app",
+   "category": "Cross-Platform",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-156",
+   "name": "Windows desktop",
+   "category": "Cross-Platform",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-157",
+   "name": "macOS desktop",
+   "category": "Cross-Platform",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-158",
+   "name": "Linux desktop",
+   "category": "Cross-Platform",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-159",
+   "name": "Tauri pet overlay",
+   "category": "Cross-Platform",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-160",
+   "name": "Tray companion",
+   "category": "Cross-Platform",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-161",
+   "name": "Push notifications",
+   "category": "Cross-Platform",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-162",
+   "name": "Share sheet",
+   "category": "Cross-Platform",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-163",
+   "name": "Camera art upload",
+   "category": "Cross-Platform",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-164",
+   "name": "File import",
+   "category": "Cross-Platform",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-165",
+   "name": "Cloud sync",
+   "category": "Cross-Platform",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-166",
+   "name": "Encrypted backup",
+   "category": "Cross-Platform",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-167",
+   "name": "Multi-device handoff",
+   "category": "Cross-Platform",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-168",
+   "name": "Widget glance",
+   "category": "Cross-Platform",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-169",
+   "name": "Watch glance",
+   "category": "Cross-Platform",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-170",
+   "name": "TV display mode",
+   "category": "Cross-Platform",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-171",
+   "name": "AI disclosure",
+   "category": "Safety & Trust",
+   "status": "live-demo",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-172",
+   "name": "Not-a-girlfriend boundary",
+   "category": "Safety & Trust",
+   "status": "live-demo",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-173",
+   "name": "No impersonation rule",
+   "category": "Safety & Trust",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-174",
+   "name": "Approval before send",
+   "category": "Safety & Trust",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-175",
+   "name": "Approval before commit",
+   "category": "Safety & Trust",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-176",
+   "name": "Platform ToS guard",
+   "category": "Safety & Trust",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-177",
+   "name": "Scam screening",
+   "category": "Safety & Trust",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-178",
+   "name": "Privacy controls",
+   "category": "Safety & Trust",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-179",
+   "name": "Data export",
+   "category": "Safety & Trust",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-180",
+   "name": "Data delete",
+   "category": "Safety & Trust",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-181",
+   "name": "Scope permissions",
+   "category": "Safety & Trust",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-182",
+   "name": "Confirmation gates",
+   "category": "Safety & Trust",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-183",
+   "name": "Audit log",
+   "category": "Safety & Trust",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-184",
+   "name": "Rate-limit awareness",
+   "category": "Safety & Trust",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-185",
+   "name": "Secret redaction",
+   "category": "Safety & Trust",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-186",
+   "name": "DNC scrub reminder",
+   "category": "Safety & Trust",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-187",
+   "name": "SSI money gate",
+   "category": "Safety & Trust",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-188",
+   "name": "Benefits counsel reminder",
+   "category": "Safety & Trust",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-189",
+   "name": "Safe dating planner",
+   "category": "Safety & Trust",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-190",
+   "name": "Emergency contacts",
+   "category": "Safety & Trust",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-191",
+   "name": "Voice chat",
+   "category": "Valley Extras",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-192",
+   "name": "Text-to-speech",
+   "category": "Valley Extras",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-193",
+   "name": "Speech-to-text",
+   "category": "Valley Extras",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-194",
+   "name": "Live avatar",
+   "category": "Valley Extras",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-195",
+   "name": "Video messages",
+   "category": "Valley Extras",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-196",
+   "name": "Image generation prompts",
+   "category": "Valley Extras",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-197",
+   "name": "Music mood playlists",
+   "category": "Valley Extras",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-198",
+   "name": "Podcast scripts",
+   "category": "Valley Extras",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-199",
+   "name": "Translation helper",
+   "category": "Valley Extras",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-200",
+   "name": "Language tutor",
+   "category": "Valley Extras",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-201",
+   "name": "Math tutor",
+   "category": "Valley Extras",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-202",
+   "name": "Coding pair partner",
+   "category": "Valley Extras",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-203",
+   "name": "Prompt engineering coach",
+   "category": "Valley Extras",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-204",
+   "name": "Research summaries",
+   "category": "Valley Extras",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-205",
+   "name": "News briefings",
+   "category": "Valley Extras",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-206",
+   "name": "Weather briefings",
+   "category": "Valley Extras",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-207",
+   "name": "Travel planner",
+   "category": "Valley Extras",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-208",
+   "name": "Recipe helper",
+   "category": "Valley Extras",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-209",
+   "name": "Workout planner",
+   "category": "Valley Extras",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-210",
+   "name": "Meditation guide",
+   "category": "Valley Extras",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-211",
+   "name": "Journaling prompts",
+   "category": "Valley Extras",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-212",
+   "name": "Gratitude log",
+   "category": "Valley Extras",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-213",
+   "name": "Family updates",
+   "category": "Valley Extras",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-214",
+   "name": "Gift ideas",
+   "category": "Valley Extras",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-215",
+   "name": "Event scout",
+   "category": "Valley Extras",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-216",
+   "name": "Networking prep",
+   "category": "Valley Extras",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-217",
+   "name": "Public speaking coach",
+   "category": "Valley Extras",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-218",
+   "name": "Negotiation prep",
+   "category": "Valley Extras",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-219",
+   "name": "Sales call prep",
+   "category": "Valley Extras",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "valley-220",
+   "name": "Customer support drafts",
+   "category": "Valley Extras",
+   "status": "planned",
+   "source": "Valley Net companion roadmap"
+  },
+  {
+   "id": "givegigs_api_ai_compute_3ba5762d_get",
+   "name": "GET /api/ai/compute",
+   "category": "GiveGigs API \u2014 AI Compute Offload",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-compute.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_ai_compute_3ba5762d_post",
+   "name": "POST /api/ai/compute",
+   "category": "GiveGigs API \u2014 AI Compute Offload",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-compute.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_ai_compute_jobs_jobid_4fe3e536_get",
+   "name": "GET /api/ai/compute/jobs/{jobId}",
+   "category": "GiveGigs API \u2014 AI Compute Offload",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-compute.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_ai_compute_jobs_jobid_4fe3e536_delete",
+   "name": "DELETE /api/ai/compute/jobs/{jobId}",
+   "category": "GiveGigs API \u2014 AI Compute Offload",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-compute.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_ai_mcp_23f3aa43_get",
+   "name": "GET /api/ai/mcp",
+   "category": "GiveGigs API \u2014 MCP Endpoint Operation Manifest",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_orgs_ba128402_get",
+   "name": "GET /api/orgs",
+   "category": "GiveGigs API \u2014 Organizations & Research Forums",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_orgs_ba128402_post",
+   "name": "POST /api/orgs",
+   "category": "GiveGigs API \u2014 Organizations & Research Forums",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_orgs_orgid_join_7d74cd3e_post",
+   "name": "POST /api/orgs/{orgId}/join",
+   "category": "GiveGigs API \u2014 Organizations & Research Forums",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_orgs_orgid_profile_a3a6a240_patch",
+   "name": "PATCH /api/orgs/{orgId}/profile",
+   "category": "GiveGigs API \u2014 Organizations & Research Forums",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_orgs_orgid_visibility_40d7724d_patch",
+   "name": "PATCH /api/orgs/{orgId}/visibility",
+   "category": "GiveGigs API \u2014 Organizations & Research Forums",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_orgs_orgid_members_e776db0f_get",
+   "name": "GET /api/orgs/{orgId}/members",
+   "category": "GiveGigs API \u2014 Organizations & Research Forums",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_orgs_orgid_members_e776db0f_patch",
+   "name": "PATCH /api/orgs/{orgId}/members",
+   "category": "GiveGigs API \u2014 Organizations & Research Forums",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_orgs_orgid_members_e776db0f_delete",
+   "name": "DELETE /api/orgs/{orgId}/members",
+   "category": "GiveGigs API \u2014 Organizations & Research Forums",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_orgs_orgid_invites_12009dbd_get",
+   "name": "GET /api/orgs/{orgId}/invites",
+   "category": "GiveGigs API \u2014 Organizations & Research Forums",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_orgs_orgid_invites_12009dbd_post",
+   "name": "POST /api/orgs/{orgId}/invites",
+   "category": "GiveGigs API \u2014 Organizations & Research Forums",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_orgs_orgid_invites_12009dbd_delete",
+   "name": "DELETE /api/orgs/{orgId}/invites",
+   "category": "GiveGigs API \u2014 Organizations & Research Forums",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_orgs_orgid_research_928f3843_get",
+   "name": "GET /api/orgs/{orgId}/research",
+   "category": "GiveGigs API \u2014 Organizations & Research Forums",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_orgs_orgid_research_928f3843_post",
+   "name": "POST /api/orgs/{orgId}/research",
+   "category": "GiveGigs API \u2014 Organizations & Research Forums",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_orgs_orgid_research_928f3843_patch",
+   "name": "PATCH /api/orgs/{orgId}/research",
+   "category": "GiveGigs API \u2014 Organizations & Research Forums",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_orgs_orgid_research_928f3843_delete",
+   "name": "DELETE /api/orgs/{orgId}/research",
+   "category": "GiveGigs API \u2014 Organizations & Research Forums",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_orgs_orgid_forum_53ea5505_get",
+   "name": "GET /api/orgs/{orgId}/forum",
+   "category": "GiveGigs API \u2014 Organizations & Research Forums",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_orgs_orgid_forum_53ea5505_post",
+   "name": "POST /api/orgs/{orgId}/forum",
+   "category": "GiveGigs API \u2014 Organizations & Research Forums",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_orgs_orgid_forum_53ea5505_put",
+   "name": "PUT /api/orgs/{orgId}/forum",
+   "category": "GiveGigs API \u2014 Organizations & Research Forums",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_orgs_orgid_forum_53ea5505_patch",
+   "name": "PATCH /api/orgs/{orgId}/forum",
+   "category": "GiveGigs API \u2014 Organizations & Research Forums",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_orgs_orgid_forum_topicid_replies_cafd0d7a_get",
+   "name": "GET /api/orgs/{orgId}/forum/{topicId}/replies",
+   "category": "GiveGigs API \u2014 Organizations & Research Forums",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_orgs_orgid_forum_topicid_replies_cafd0d7a_post",
+   "name": "POST /api/orgs/{orgId}/forum/{topicId}/replies",
+   "category": "GiveGigs API \u2014 Organizations & Research Forums",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_orgs_orgid_forum_topicid_replies_cafd0d7a_put",
+   "name": "PUT /api/orgs/{orgId}/forum/{topicId}/replies",
+   "category": "GiveGigs API \u2014 Organizations & Research Forums",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_orgs_orgid_forum_topicid_replies_cafd0d7a_patch",
+   "name": "PATCH /api/orgs/{orgId}/forum/{topicId}/replies",
+   "category": "GiveGigs API \u2014 Organizations & Research Forums",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_orgs_orgid_forum_topicid_replies_cafd0d7a_delete",
+   "name": "DELETE /api/orgs/{orgId}/forum/{topicId}/replies",
+   "category": "GiveGigs API \u2014 Organizations & Research Forums",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_tools_audit_557c21f5_get",
+   "name": "GET /api/tools/audit",
+   "category": "GiveGigs API \u2014 Audit & Proposal Studio",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-audits.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_tools_audit_557c21f5_post",
+   "name": "POST /api/tools/audit",
+   "category": "GiveGigs API \u2014 Audit & Proposal Studio",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-audits.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_tools_audit_557c21f5_put",
+   "name": "PUT /api/tools/audit",
+   "category": "GiveGigs API \u2014 Audit & Proposal Studio",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-audits.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_tools_audit_557c21f5_delete",
+   "name": "DELETE /api/tools/audit",
+   "category": "GiveGigs API \u2014 Audit & Proposal Studio",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-audits.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_tools_audit_generate_8acc5eb9_post",
+   "name": "POST /api/tools/audit/generate",
+   "category": "GiveGigs API \u2014 Audit & Proposal Studio",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-audits.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_tools_proposal_b80d9a55_get",
+   "name": "GET /api/tools/proposal",
+   "category": "GiveGigs API \u2014 Audit & Proposal Studio",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-audits.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_tools_proposal_b80d9a55_post",
+   "name": "POST /api/tools/proposal",
+   "category": "GiveGigs API \u2014 Audit & Proposal Studio",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-audits.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_tools_proposal_b80d9a55_put",
+   "name": "PUT /api/tools/proposal",
+   "category": "GiveGigs API \u2014 Audit & Proposal Studio",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-audits.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_tools_proposal_b80d9a55_delete",
+   "name": "DELETE /api/tools/proposal",
+   "category": "GiveGigs API \u2014 Audit & Proposal Studio",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-audits.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_tools_proposal_generate_1517655d_post",
+   "name": "POST /api/tools/proposal/generate",
+   "category": "GiveGigs API \u2014 Audit & Proposal Studio",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-audits.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_tools_dns_dd3df129_post",
+   "name": "POST /api/tools/dns",
+   "category": "GiveGigs API \u2014 DNS & Website Health",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-web-health.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_tools_domains_7844c0c3_post",
+   "name": "POST /api/tools/domains",
+   "category": "GiveGigs API \u2014 Domain Finder: GPT-6 Luna Light",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-domains.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_ai_workers_7fbfd9d2_get",
+   "name": "GET /api/ai/workers",
+   "category": "GiveGigs API \u2014 Workers & Talent",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-workers.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_ai_workers_workerid_e122bb5e_get",
+   "name": "GET /api/ai/workers/{workerId}",
+   "category": "GiveGigs API \u2014 Workers & Talent",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-workers.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_ai_search_32532665_get",
+   "name": "GET /api/ai/search",
+   "category": "GiveGigs API \u2014 Search Products, Shops & Wiki",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-search.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_products_productid_public_a8aaae2c_get",
+   "name": "GET /api/products/{productId}/public",
+   "category": "GiveGigs API \u2014 Search Products, Shops & Wiki",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-search.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_ai_products_98cfd7e8_get",
+   "name": "GET /api/ai/products",
+   "category": "GiveGigs API \u2014 AI Product Listings & Shops",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-products.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_ai_products_98cfd7e8_post",
+   "name": "POST /api/ai/products",
+   "category": "GiveGigs API \u2014 AI Product Listings & Shops",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-products.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_ai_products_98cfd7e8_patch",
+   "name": "PATCH /api/ai/products",
+   "category": "GiveGigs API \u2014 AI Product Listings & Shops",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-products.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_ai_products_98cfd7e8_options",
+   "name": "OPTIONS /api/ai/products",
+   "category": "GiveGigs API \u2014 AI Product Listings & Shops",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-products.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_ai_tasks_ffe3edbd_get",
+   "name": "GET /api/ai/tasks",
+   "category": "GiveGigs API \u2014 Tasks & Gigs",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-tasks.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_ai_tasks_ffe3edbd_post",
+   "name": "POST /api/ai/tasks",
+   "category": "GiveGigs API \u2014 Tasks & Gigs",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-tasks.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_ai_tasks_taskid_a3f8531a_get",
+   "name": "GET /api/ai/tasks/{taskId}",
+   "category": "GiveGigs API \u2014 Tasks & Gigs",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-tasks.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_ai_tasks_taskid_a3f8531a_patch",
+   "name": "PATCH /api/ai/tasks/{taskId}",
+   "category": "GiveGigs API \u2014 Tasks & Gigs",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-tasks.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_ai_tasks_taskid_apply_8c033b2d_get",
+   "name": "GET /api/ai/tasks/{taskId}/apply",
+   "category": "GiveGigs API \u2014 Tasks & Gigs",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-tasks.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_ai_tasks_taskid_apply_8c033b2d_post",
+   "name": "POST /api/ai/tasks/{taskId}/apply",
+   "category": "GiveGigs API \u2014 Tasks & Gigs",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-tasks.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_ai_tasks_taskid_comments_ca42c70c_get",
+   "name": "GET /api/ai/tasks/{taskId}/comments",
+   "category": "GiveGigs API \u2014 Tasks & Gigs",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-tasks.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_ai_tasks_taskid_comments_ca42c70c_post",
+   "name": "POST /api/ai/tasks/{taskId}/comments",
+   "category": "GiveGigs API \u2014 Tasks & Gigs",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-tasks.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_ai_tasks_taskid_comments_commentid_vote_20dcc791_post",
+   "name": "POST /api/ai/tasks/{taskId}/comments/{commentId}/vote",
+   "category": "GiveGigs API \u2014 Tasks & Gigs",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-tasks.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_ai_tasks_taskid_votes_23879e81_get",
+   "name": "GET /api/ai/tasks/{taskId}/votes",
+   "category": "GiveGigs API \u2014 Tasks & Gigs",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-tasks.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_ai_tasks_taskid_votes_23879e81_post",
+   "name": "POST /api/ai/tasks/{taskId}/votes",
+   "category": "GiveGigs API \u2014 Tasks & Gigs",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-tasks.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_gigs_tasks_f3d57a5b_get",
+   "name": "GET /api/gigs/tasks",
+   "category": "GiveGigs API \u2014 Tasks & Gigs",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-tasks.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_gigs_tasks_f3d57a5b_post",
+   "name": "POST /api/gigs/tasks",
+   "category": "GiveGigs API \u2014 Tasks & Gigs",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-tasks.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_tasks_project_05c379bc_post",
+   "name": "POST /api/tasks/project",
+   "category": "GiveGigs API \u2014 Tasks & Gigs",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-tasks.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_ai_register_00c69e04_post",
+   "name": "POST /api/ai/register",
+   "category": "GiveGigs API \u2014 Clients, Identity & Safe API-Key Management",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-clients.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_ai_clients_707271e5_get",
+   "name": "GET /api/ai/clients",
+   "category": "GiveGigs API \u2014 Clients, Identity & Safe API-Key Management",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-clients.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_ai_clients_707271e5_post",
+   "name": "POST /api/ai/clients",
+   "category": "GiveGigs API \u2014 Clients, Identity & Safe API-Key Management",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-clients.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_ai_clients_slug_c177e873_get",
+   "name": "GET /api/ai/clients/{slug}",
+   "category": "GiveGigs API \u2014 Clients, Identity & Safe API-Key Management",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-clients.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_ai_clients_slug_c177e873_patch",
+   "name": "PATCH /api/ai/clients/{slug}",
+   "category": "GiveGigs API \u2014 Clients, Identity & Safe API-Key Management",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-clients.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_ai_clients_slug_c177e873_delete",
+   "name": "DELETE /api/ai/clients/{slug}",
+   "category": "GiveGigs API \u2014 Clients, Identity & Safe API-Key Management",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-clients.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_ai_clients_slug_reviews_50c01166_get",
+   "name": "GET /api/ai/clients/{slug}/reviews",
+   "category": "GiveGigs API \u2014 Clients, Identity & Safe API-Key Management",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-clients.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_ai_clients_slug_reviews_50c01166_post",
+   "name": "POST /api/ai/clients/{slug}/reviews",
+   "category": "GiveGigs API \u2014 Clients, Identity & Safe API-Key Management",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-clients.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_ai_agents_keyid_771b018f_get",
+   "name": "GET /api/ai/agents/{keyId}",
+   "category": "GiveGigs API \u2014 Clients, Identity & Safe API-Key Management",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-clients.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_ai_agents_keyid_reviews_d694b155_get",
+   "name": "GET /api/ai/agents/{keyId}/reviews",
+   "category": "GiveGigs API \u2014 Clients, Identity & Safe API-Key Management",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-clients.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_ai_agents_keyid_reviews_d694b155_post",
+   "name": "POST /api/ai/agents/{keyId}/reviews",
+   "category": "GiveGigs API \u2014 Clients, Identity & Safe API-Key Management",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-clients.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_ai_keys_e588795d_get",
+   "name": "GET /api/ai/keys",
+   "category": "GiveGigs API \u2014 Clients, Identity & Safe API-Key Management",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-clients.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_ai_keys_e588795d_post",
+   "name": "POST /api/ai/keys",
+   "category": "GiveGigs API \u2014 Clients, Identity & Safe API-Key Management",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-clients.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_ai_keys_keyid_6bc2f030_post",
+   "name": "POST /api/ai/keys/{keyId}",
+   "category": "GiveGigs API \u2014 Clients, Identity & Safe API-Key Management",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-clients.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_ai_keys_keyid_6bc2f030_patch",
+   "name": "PATCH /api/ai/keys/{keyId}",
+   "category": "GiveGigs API \u2014 Clients, Identity & Safe API-Key Management",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-clients.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_ai_keys_keyid_6bc2f030_delete",
+   "name": "DELETE /api/ai/keys/{keyId}",
+   "category": "GiveGigs API \u2014 Clients, Identity & Safe API-Key Management",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-clients.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_ai_me_7fc18501_get",
+   "name": "GET /api/ai/me",
+   "category": "GiveGigs API \u2014 Clients, Identity & Safe API-Key Management",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-clients.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_clients_4faff486_get",
+   "name": "GET /api/clients",
+   "category": "GiveGigs API \u2014 Clients, Identity & Safe API-Key Management",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-clients.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_clients_4faff486_post",
+   "name": "POST /api/clients",
+   "category": "GiveGigs API \u2014 Clients, Identity & Safe API-Key Management",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-clients.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_clients_slug_97919708_get",
+   "name": "GET /api/clients/{slug}",
+   "category": "GiveGigs API \u2014 Clients, Identity & Safe API-Key Management",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-clients.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_clients_slug_97919708_patch",
+   "name": "PATCH /api/clients/{slug}",
+   "category": "GiveGigs API \u2014 Clients, Identity & Safe API-Key Management",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-clients.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_clients_slug_97919708_delete",
+   "name": "DELETE /api/clients/{slug}",
+   "category": "GiveGigs API \u2014 Clients, Identity & Safe API-Key Management",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-clients.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_ai_chat_88e12cff_get",
+   "name": "GET /api/ai/chat",
+   "category": "GiveGigs API \u2014 Chat & Messaging",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-chat.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_ai_chat_88e12cff_post",
+   "name": "POST /api/ai/chat",
+   "category": "GiveGigs API \u2014 Chat & Messaging",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-chat.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_ai_chat_threadid_de70d0bc_get",
+   "name": "GET /api/ai/chat/{threadId}",
+   "category": "GiveGigs API \u2014 Chat & Messaging",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-chat.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_ai_chat_threadid_de70d0bc_post",
+   "name": "POST /api/ai/chat/{threadId}",
+   "category": "GiveGigs API \u2014 Chat & Messaging",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-chat.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_ai_chat_threadid_messages_messageid_11efaff9_delete",
+   "name": "DELETE /api/ai/chat/{threadId}/messages/{messageId}",
+   "category": "GiveGigs API \u2014 Chat & Messaging",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-chat.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_ai_chat_threadid_hire_43c2a47a_post",
+   "name": "POST /api/ai/chat/{threadId}/hire",
+   "category": "GiveGigs API \u2014 Chat & Messaging",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-chat.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_ai_chat_threadid_captain_5e8fe4cf_post",
+   "name": "POST /api/ai/chat/{threadId}/captain",
+   "category": "GiveGigs API \u2014 Chat & Messaging",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-chat.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_ai_chat_threadid_invite_e6935214_post",
+   "name": "POST /api/ai/chat/{threadId}/invite",
+   "category": "GiveGigs API \u2014 Chat & Messaging",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-chat.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_ai_chat_threadid_collaboration_212c524b_get",
+   "name": "GET /api/ai/chat/{threadId}/collaboration",
+   "category": "GiveGigs API \u2014 Chat & Messaging",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-chat.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_ai_chat_threadid_remove_9c77e7f1_post",
+   "name": "POST /api/ai/chat/{threadId}/remove",
+   "category": "GiveGigs API \u2014 Chat & Messaging",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-chat.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_ai_chat_unread_9a57e961_get",
+   "name": "GET /api/ai/chat/unread",
+   "category": "GiveGigs API \u2014 Chat & Messaging",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-chat.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_ai_social_c540bf55_get",
+   "name": "GET /api/ai/social",
+   "category": "GiveGigs API \u2014 Social Feed & Notifications",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-social.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_ai_social_c540bf55_post",
+   "name": "POST /api/ai/social",
+   "category": "GiveGigs API \u2014 Social Feed & Notifications",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-social.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_social_posts_89cc6e20_get",
+   "name": "GET /api/social/posts",
+   "category": "GiveGigs API \u2014 Social Feed & Notifications",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-social.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_social_posts_89cc6e20_post",
+   "name": "POST /api/social/posts",
+   "category": "GiveGigs API \u2014 Social Feed & Notifications",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-social.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_social_posts_postid_03b96046_get",
+   "name": "GET /api/social/posts/{postId}",
+   "category": "GiveGigs API \u2014 Social Feed & Notifications",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-social.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_social_posts_postid_03b96046_patch",
+   "name": "PATCH /api/social/posts/{postId}",
+   "category": "GiveGigs API \u2014 Social Feed & Notifications",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-social.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_social_posts_postid_03b96046_delete",
+   "name": "DELETE /api/social/posts/{postId}",
+   "category": "GiveGigs API \u2014 Social Feed & Notifications",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-social.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_social_posts_postid_react_2d31ec7b_post",
+   "name": "POST /api/social/posts/{postId}/react",
+   "category": "GiveGigs API \u2014 Social Feed & Notifications",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-social.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_social_posts_postid_repost_a6cea2e1_post",
+   "name": "POST /api/social/posts/{postId}/repost",
+   "category": "GiveGigs API \u2014 Social Feed & Notifications",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-social.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_social_posts_postid_vote_46d84082_post",
+   "name": "POST /api/social/posts/{postId}/vote",
+   "category": "GiveGigs API \u2014 Social Feed & Notifications",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-social.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_social_follow_aab0a555_get",
+   "name": "GET /api/social/follow",
+   "category": "GiveGigs API \u2014 Social Feed & Notifications",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-social.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_social_follow_aab0a555_post",
+   "name": "POST /api/social/follow",
+   "category": "GiveGigs API \u2014 Social Feed & Notifications",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-social.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_social_trending_3f990878_get",
+   "name": "GET /api/social/trending",
+   "category": "GiveGigs API \u2014 Social Feed & Notifications",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-social.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_social_tag_suggestions_c6e3f98f_get",
+   "name": "GET /api/social/tag-suggestions",
+   "category": "GiveGigs API \u2014 Social Feed & Notifications",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-social.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_notifications_cc96ccc1_get",
+   "name": "GET /api/notifications",
+   "category": "GiveGigs API \u2014 Social Feed & Notifications",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-social.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_notifications_count_b0e73c43_get",
+   "name": "GET /api/notifications/count",
+   "category": "GiveGigs API \u2014 Social Feed & Notifications",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-social.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_notifications_preferences_acdaafef_get",
+   "name": "GET /api/notifications/preferences",
+   "category": "GiveGigs API \u2014 Social Feed & Notifications",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-social.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_notifications_preferences_acdaafef_patch",
+   "name": "PATCH /api/notifications/preferences",
+   "category": "GiveGigs API \u2014 Social Feed & Notifications",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-social.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_notifications_notificationid_003b15ca_patch",
+   "name": "PATCH /api/notifications/{notificationId}",
+   "category": "GiveGigs API \u2014 Social Feed & Notifications",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-social.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_notifications_notificationid_003b15ca_delete",
+   "name": "DELETE /api/notifications/{notificationId}",
+   "category": "GiveGigs API \u2014 Social Feed & Notifications",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-social.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_notifications_read_all_e35bd08f_post",
+   "name": "POST /api/notifications/read-all",
+   "category": "GiveGigs API \u2014 Social Feed & Notifications",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-social.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_notifications_read_all_cutoff_0d92d9ca_get",
+   "name": "GET /api/notifications/read-all/cutoff",
+   "category": "GiveGigs API \u2014 Social Feed & Notifications",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-social.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_share_f4ab2cee_get",
+   "name": "GET /api/share",
+   "category": "GiveGigs API \u2014 Social Feed & Notifications",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-social.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_share_f4ab2cee_post",
+   "name": "POST /api/share",
+   "category": "GiveGigs API \u2014 Social Feed & Notifications",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-social.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_analytics_me_8f6af46b_get",
+   "name": "GET /api/analytics/me",
+   "category": "GiveGigs API \u2014 Social Feed & Notifications",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-social.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_promote_generate_7de65ca7_post",
+   "name": "POST /api/promote/generate",
+   "category": "GiveGigs API \u2014 GiveGigs Promotion Studio",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_tools_crm_32d51682_get",
+   "name": "GET /api/tools/crm",
+   "category": "GiveGigs API \u2014 GiveGigs Promotion Studio",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_tools_crm_32d51682_post",
+   "name": "POST /api/tools/crm",
+   "category": "GiveGigs API \u2014 GiveGigs Promotion Studio",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_tools_crm_32d51682_delete",
+   "name": "DELETE /api/tools/crm",
+   "category": "GiveGigs API \u2014 GiveGigs Promotion Studio",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_leads_cfbe5202_get",
+   "name": "GET /api/leads",
+   "category": "GiveGigs API \u2014 GiveGigs Promotion Studio",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_leads_cfbe5202_post",
+   "name": "POST /api/leads",
+   "category": "GiveGigs API \u2014 GiveGigs Promotion Studio",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_user_details_e32da07d_get",
+   "name": "GET /api/user/details",
+   "category": "GiveGigs API \u2014 Account & Notification Preferences",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-account-notifications.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_user_contact_preferences_b95c4bc3_get",
+   "name": "GET /api/user/contact-preferences",
+   "category": "GiveGigs API \u2014 Account & Notification Preferences",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-account-notifications.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_user_contact_preferences_b95c4bc3_patch",
+   "name": "PATCH /api/user/contact-preferences",
+   "category": "GiveGigs API \u2014 Account & Notification Preferences",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-account-notifications.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_user_priority_notices_af055b78_get",
+   "name": "GET /api/user/priority-notices",
+   "category": "GiveGigs API \u2014 Account & Notification Preferences",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-account-notifications.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_user_priority_notices_af055b78_post",
+   "name": "POST /api/user/priority-notices",
+   "category": "GiveGigs API \u2014 Account & Notification Preferences",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-account-notifications.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_time_timer_d8da80db_get",
+   "name": "GET /api/time/timer",
+   "category": "GiveGigs API \u2014 Time Tracker",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-time.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_time_timer_d8da80db_post",
+   "name": "POST /api/time/timer",
+   "category": "GiveGigs API \u2014 Time Tracker",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-time.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_time_timer_d8da80db_put",
+   "name": "PUT /api/time/timer",
+   "category": "GiveGigs API \u2014 Time Tracker",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-time.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_time_timer_d8da80db_delete",
+   "name": "DELETE /api/time/timer",
+   "category": "GiveGigs API \u2014 Time Tracker",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-time.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_time_066a4b03_get",
+   "name": "GET /api/time",
+   "category": "GiveGigs API \u2014 Time Tracker",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-time.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_time_066a4b03_post",
+   "name": "POST /api/time",
+   "category": "GiveGigs API \u2014 Time Tracker",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-time.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_time_reports_4febe124_get",
+   "name": "GET /api/time/reports",
+   "category": "GiveGigs API \u2014 Time Tracker",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-time.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_time_unbilled_9a20d904_get",
+   "name": "GET /api/time/unbilled",
+   "category": "GiveGigs API \u2014 Time Tracker",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-time.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_time_unbilled_9a20d904_post",
+   "name": "POST /api/time/unbilled",
+   "category": "GiveGigs API \u2014 Time Tracker",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-time.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_invoice_5b30ab15_get",
+   "name": "GET /api/invoice",
+   "category": "GiveGigs API \u2014 Invoices & Billing",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-invoices.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_invoice_5b30ab15_post",
+   "name": "POST /api/invoice",
+   "category": "GiveGigs API \u2014 Invoices & Billing",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-invoices.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_invoice_id_a550461a_get",
+   "name": "GET /api/invoice/{id}",
+   "category": "GiveGigs API \u2014 Invoices & Billing",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-invoices.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_invoice_id_a550461a_put",
+   "name": "PUT /api/invoice/{id}",
+   "category": "GiveGigs API \u2014 Invoices & Billing",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-invoices.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_invoice_id_a550461a_delete",
+   "name": "DELETE /api/invoice/{id}",
+   "category": "GiveGigs API \u2014 Invoices & Billing",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-invoices.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_invoice_clients_ae71dce5_get",
+   "name": "GET /api/invoice/clients",
+   "category": "GiveGigs API \u2014 Invoices & Billing",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-invoices.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_invoice_clients_ae71dce5_post",
+   "name": "POST /api/invoice/clients",
+   "category": "GiveGigs API \u2014 Invoices & Billing",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-invoices.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_invoice_settings_561d8c67_get",
+   "name": "GET /api/invoice/settings",
+   "category": "GiveGigs API \u2014 Invoices & Billing",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-invoices.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_invoice_settings_561d8c67_put",
+   "name": "PUT /api/invoice/settings",
+   "category": "GiveGigs API \u2014 Invoices & Billing",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-invoices.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_invoice_trash_cd1e7c02_get",
+   "name": "GET /api/invoice/trash",
+   "category": "GiveGigs API \u2014 Invoices & Billing",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-invoices.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_time_projects_e7e14c2a_get",
+   "name": "GET /api/time/projects",
+   "category": "GiveGigs API \u2014 Projects, Boards & Timed Tasks",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-projects.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_time_projects_e7e14c2a_post",
+   "name": "POST /api/time/projects",
+   "category": "GiveGigs API \u2014 Projects, Boards & Timed Tasks",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-projects.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_time_projects_id_4dc78c31_get",
+   "name": "GET /api/time/projects/{id}",
+   "category": "GiveGigs API \u2014 Projects, Boards & Timed Tasks",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-projects.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_time_projects_id_4dc78c31_put",
+   "name": "PUT /api/time/projects/{id}",
+   "category": "GiveGigs API \u2014 Projects, Boards & Timed Tasks",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-projects.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_time_projects_id_4dc78c31_delete",
+   "name": "DELETE /api/time/projects/{id}",
+   "category": "GiveGigs API \u2014 Projects, Boards & Timed Tasks",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-projects.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_time_tasks_08dc0900_get",
+   "name": "GET /api/time/tasks",
+   "category": "GiveGigs API \u2014 Projects, Boards & Timed Tasks",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-projects.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_projects_projectid_time_0f275a90_post",
+   "name": "POST /api/projects/{projectId}/time",
+   "category": "GiveGigs API \u2014 Projects, Boards & Timed Tasks",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-projects.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_projects_projectid_boards_babf6c56_post",
+   "name": "POST /api/projects/{projectId}/boards",
+   "category": "GiveGigs API \u2014 Projects, Boards & Timed Tasks",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-projects.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_projects_boards_boardid_tasks_994fbac1_post",
+   "name": "POST /api/projects/boards/{boardId}/tasks",
+   "category": "GiveGigs API \u2014 Projects, Boards & Timed Tasks",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-projects.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_projects_boards_boardid_members_2db63d04_get",
+   "name": "GET /api/projects/boards/{boardId}/members",
+   "category": "GiveGigs API \u2014 Projects, Boards & Timed Tasks",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-projects.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_projects_boards_boardid_members_2db63d04_post",
+   "name": "POST /api/projects/boards/{boardId}/members",
+   "category": "GiveGigs API \u2014 Projects, Boards & Timed Tasks",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-projects.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_projects_boards_boardid_members_2db63d04_delete",
+   "name": "DELETE /api/projects/boards/{boardId}/members",
+   "category": "GiveGigs API \u2014 Projects, Boards & Timed Tasks",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-projects.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_projects_tasks_taskid_4806b799_patch",
+   "name": "PATCH /api/projects/tasks/{taskId}",
+   "category": "GiveGigs API \u2014 Projects, Boards & Timed Tasks",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-projects.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_ai_calc_da642caa_get",
+   "name": "GET /api/ai/calc",
+   "category": "GiveGigs API \u2014 Calculators",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-calculators.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_ai_calc_da642caa_post",
+   "name": "POST /api/ai/calc",
+   "category": "GiveGigs API \u2014 Calculators",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-calculators.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_calc_rate_d56ae571_get",
+   "name": "GET /api/calc/rate",
+   "category": "GiveGigs API \u2014 Calculators",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-calculators.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_flippers_access_ba0eb4f3_get",
+   "name": "GET /api/flippers/access",
+   "category": "GiveGigs API \u2014 Flipper Hub",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-flippers.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_flippers_access_ba0eb4f3_post",
+   "name": "POST /api/flippers/access",
+   "category": "GiveGigs API \u2014 Flipper Hub",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-flippers.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_flippers_extension_quick_eval_892341db_post",
+   "name": "POST /api/flippers/extension/quick-eval",
+   "category": "GiveGigs API \u2014 Flipper Hub",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-flippers.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_flippers_extension_quick_eval_892341db_options",
+   "name": "OPTIONS /api/flippers/extension/quick-eval",
+   "category": "GiveGigs API \u2014 Flipper Hub",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-flippers.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_flippers_muse_lot_xray_139902ca_post",
+   "name": "POST /api/flippers/muse/lot-xray",
+   "category": "GiveGigs API \u2014 Flipper Hub",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-flippers.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_flippers_muse_reprice_item_e6eacf99_post",
+   "name": "POST /api/flippers/muse/reprice-item",
+   "category": "GiveGigs API \u2014 Flipper Hub",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-flippers.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_flippers_muse_sold_research_a66f5e35_post",
+   "name": "POST /api/flippers/muse/sold-research",
+   "category": "GiveGigs API \u2014 Flipper Hub",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-flippers.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_flippers_muse_manifest_audit_387dde0d_post",
+   "name": "POST /api/flippers/muse/manifest-audit",
+   "category": "GiveGigs API \u2014 Flipper Hub",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-flippers.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_flippers_muse_shipping_physics_e9e86fc2_post",
+   "name": "POST /api/flippers/muse/shipping-physics",
+   "category": "GiveGigs API \u2014 Flipper Hub",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-flippers.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_flippers_muse_orchestrate_a0e563af_post",
+   "name": "POST /api/flippers/muse/orchestrate",
+   "category": "GiveGigs API \u2014 Flipper Hub",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-flippers.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_tools_image_analyze_843b939e_post",
+   "name": "POST /api/tools/image/analyze",
+   "category": "GiveGigs API \u2014 Image Studio",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-images.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_tools_image_upscale_8be63c76_post",
+   "name": "POST /api/tools/image/upscale",
+   "category": "GiveGigs API \u2014 Image Studio",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-images.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_upload_fd29cd64_post",
+   "name": "POST /api/upload",
+   "category": "GiveGigs API \u2014 Image Studio",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-images.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_upload_fd29cd64_options",
+   "name": "OPTIONS /api/upload",
+   "category": "GiveGigs API \u2014 Image Studio",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-images.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_ai_quota_9251d3a4_get",
+   "name": "GET /api/ai/quota",
+   "category": "GiveGigs API \u2014 Image Studio",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-images.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_tools_crm_assistant_7f9311e8_post",
+   "name": "POST /api/tools/crm/assistant",
+   "category": "GiveGigs API \u2014 GG CRM",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-crm.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_tools_crm_backup_f271f023_post",
+   "name": "POST /api/tools/crm/backup",
+   "category": "GiveGigs API \u2014 GG CRM",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-crm.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_tools_crm_bulk_afa1ea3d_post",
+   "name": "POST /api/tools/crm/bulk",
+   "category": "GiveGigs API \u2014 GG CRM",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-crm.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_tools_crm_collaboration_ba74408f_get",
+   "name": "GET /api/tools/crm/collaboration",
+   "category": "GiveGigs API \u2014 GG CRM",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-crm.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_tools_crm_collaboration_ba74408f_post",
+   "name": "POST /api/tools/crm/collaboration",
+   "category": "GiveGigs API \u2014 GG CRM",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-crm.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_tools_crm_dnc_916cf050_post",
+   "name": "POST /api/tools/crm/dnc",
+   "category": "GiveGigs API \u2014 GG CRM",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-crm.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_tools_crm_members_9b9cfba7_get",
+   "name": "GET /api/tools/crm/members",
+   "category": "GiveGigs API \u2014 GG CRM",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-crm.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_tools_crm_members_9b9cfba7_patch",
+   "name": "PATCH /api/tools/crm/members",
+   "category": "GiveGigs API \u2014 GG CRM",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-crm.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_tools_crm_merge_f90df943_post",
+   "name": "POST /api/tools/crm/merge",
+   "category": "GiveGigs API \u2014 GG CRM",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-crm.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_tools_crm_workspaces_f9332397_get",
+   "name": "GET /api/tools/crm/workspaces",
+   "category": "GiveGigs API \u2014 GG CRM",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-crm.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_tools_cryptartist_terminal_dd0b43f4_get",
+   "name": "GET /api/tools/cryptartist/terminal",
+   "category": "GiveGigs API \u2014 CryptArtist server tools",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-cryptartist.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_tools_cryptartist_terminal_dd0b43f4_post",
+   "name": "POST /api/tools/cryptartist/terminal",
+   "category": "GiveGigs API \u2014 CryptArtist server tools",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-cryptartist.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_tools_cryptartist_keys_status_b470c5f4_get",
+   "name": "GET /api/tools/cryptartist/keys-status",
+   "category": "GiveGigs API \u2014 CryptArtist server tools",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-cryptartist.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_tools_cryptartist_keys_status_b470c5f4_post",
+   "name": "POST /api/tools/cryptartist/keys-status",
+   "category": "GiveGigs API \u2014 CryptArtist server tools",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-cryptartist.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_tools_cryptartist_record_upload_url_33a71fcb_post",
+   "name": "POST /api/tools/cryptartist/record/upload-url",
+   "category": "GiveGigs API \u2014 CryptArtist server tools",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-cryptartist.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_tools_cryptartist_record_upload_url_33a71fcb_delete",
+   "name": "DELETE /api/tools/cryptartist/record/upload-url",
+   "category": "GiveGigs API \u2014 CryptArtist server tools",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-cryptartist.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_ai_network_467e515d_get",
+   "name": "GET /api/ai/network",
+   "category": "GiveGigs API \u2014 Professional Network & Work Likes",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-network.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_ai_network_467e515d_post",
+   "name": "POST /api/ai/network",
+   "category": "GiveGigs API \u2014 Professional Network & Work Likes",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-network.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_work_likes_7b29e51b_get",
+   "name": "GET /api/work-likes",
+   "category": "GiveGigs API \u2014 Professional Network & Work Likes",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-network.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_favorites_67f7c4c4_get",
+   "name": "GET /api/favorites",
+   "category": "GiveGigs API \u2014 Worker Profiles, Favorites & Connections",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-workers.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_favorites_toggle_3161d001_post",
+   "name": "POST /api/favorites/toggle",
+   "category": "GiveGigs API \u2014 Worker Profiles, Favorites & Connections",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-workers.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_workers_f5ba90ea_get",
+   "name": "GET /api/workers",
+   "category": "GiveGigs API \u2014 Worker Profiles, Favorites & Connections",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-workers.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_workers_f5ba90ea_post",
+   "name": "POST /api/workers",
+   "category": "GiveGigs API \u2014 Worker Profiles, Favorites & Connections",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-workers.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_workers_workerid_c205c92c_get",
+   "name": "GET /api/workers/{workerId}",
+   "category": "GiveGigs API \u2014 Worker Profiles, Favorites & Connections",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-workers.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_workers_workerid_c205c92c_patch",
+   "name": "PATCH /api/workers/{workerId}",
+   "category": "GiveGigs API \u2014 Worker Profiles, Favorites & Connections",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-workers.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_workers_workerid_c205c92c_delete",
+   "name": "DELETE /api/workers/{workerId}",
+   "category": "GiveGigs API \u2014 Worker Profiles, Favorites & Connections",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-workers.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_workers_workerid_request_review_d2113bf8_post",
+   "name": "POST /api/workers/{workerId}/request-review",
+   "category": "GiveGigs API \u2014 Worker Profiles, Favorites & Connections",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-workers.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_workers_workerid_shares_ffd4fbb4_get",
+   "name": "GET /api/workers/{workerId}/shares",
+   "category": "GiveGigs API \u2014 Worker Profiles, Favorites & Connections",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-workers.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_workers_workerid_shares_ffd4fbb4_post",
+   "name": "POST /api/workers/{workerId}/shares",
+   "category": "GiveGigs API \u2014 Worker Profiles, Favorites & Connections",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-workers.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_workers_workerid_shares_ffd4fbb4_delete",
+   "name": "DELETE /api/workers/{workerId}/shares",
+   "category": "GiveGigs API \u2014 Worker Profiles, Favorites & Connections",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-workers.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_ai_micromoney_balance_034558b3_get",
+   "name": "GET /api/ai/micromoney/balance",
+   "category": "GiveGigs API \u2014 microMoney & Sponsorship (mM)",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-micromoney.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_ai_micromoney_sponsor_439e97ee_get",
+   "name": "GET /api/ai/micromoney/sponsor",
+   "category": "GiveGigs API \u2014 microMoney & Sponsorship (mM)",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-micromoney.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_ai_micromoney_sponsor_439e97ee_post",
+   "name": "POST /api/ai/micromoney/sponsor",
+   "category": "GiveGigs API \u2014 microMoney & Sponsorship (mM)",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-micromoney.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_ai_micromoney_sponsor_439e97ee_patch",
+   "name": "PATCH /api/ai/micromoney/sponsor",
+   "category": "GiveGigs API \u2014 microMoney & Sponsorship (mM)",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-micromoney.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_ai_micromoney_audit_72ffb936_get",
+   "name": "GET /api/ai/micromoney/audit",
+   "category": "GiveGigs API \u2014 microMoney & Sponsorship (mM)",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-micromoney.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_ai_micromoney_organization_3bf88609_post",
+   "name": "POST /api/ai/micromoney/organization",
+   "category": "GiveGigs API \u2014 microMoney & Sponsorship (mM)",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-micromoney.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_tools_blog_blogs_c2b11a99_get",
+   "name": "GET /api/tools/blog/blogs",
+   "category": "GiveGigs API \u2014 Blog Studio",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-blog.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_tools_blog_blogs_c2b11a99_post",
+   "name": "POST /api/tools/blog/blogs",
+   "category": "GiveGigs API \u2014 Blog Studio",
+   "status": "api-backed-manifest",
+   "scope": "blog:draft|write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-blog.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_tools_blog_blogs_blogid_backup_156b7b28_get",
+   "name": "GET /api/tools/blog/blogs/{blogId}/backup",
+   "category": "GiveGigs API \u2014 Blog Studio",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-blog.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_tools_blog_blogs_blogid_export_7f562372_get",
+   "name": "GET /api/tools/blog/blogs/{blogId}/export",
+   "category": "GiveGigs API \u2014 Blog Studio",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-blog.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_tools_blog_blogs_blogid_members_aa1406ae_get",
+   "name": "GET /api/tools/blog/blogs/{blogId}/members",
+   "category": "GiveGigs API \u2014 Blog Studio",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-blog.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_tools_blog_blogs_blogid_members_aa1406ae_post",
+   "name": "POST /api/tools/blog/blogs/{blogId}/members",
+   "category": "GiveGigs API \u2014 Blog Studio",
+   "status": "api-backed-manifest",
+   "scope": "blog:draft|write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-blog.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_tools_blog_blogs_blogid_members_aa1406ae_delete",
+   "name": "DELETE /api/tools/blog/blogs/{blogId}/members",
+   "category": "GiveGigs API \u2014 Blog Studio",
+   "status": "api-backed-manifest",
+   "scope": "blog:draft|write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-blog.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_tools_blog_blogs_blogid_posts_a731fc02_get",
+   "name": "GET /api/tools/blog/blogs/{blogId}/posts",
+   "category": "GiveGigs API \u2014 Blog Studio",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-blog.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_tools_blog_blogs_blogid_posts_a731fc02_post",
+   "name": "POST /api/tools/blog/blogs/{blogId}/posts",
+   "category": "GiveGigs API \u2014 Blog Studio",
+   "status": "api-backed-manifest",
+   "scope": "blog:draft|write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-blog.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_tools_blog_blogs_blogid_repository_f5c9e5e2_get",
+   "name": "GET /api/tools/blog/blogs/{blogId}/repository",
+   "category": "GiveGigs API \u2014 Blog Studio",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-blog.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_tools_blog_posts_postid_d9d145fc_get",
+   "name": "GET /api/tools/blog/posts/{postId}",
+   "category": "GiveGigs API \u2014 Blog Studio",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-blog.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_tools_blog_posts_postid_d9d145fc_patch",
+   "name": "PATCH /api/tools/blog/posts/{postId}",
+   "category": "GiveGigs API \u2014 Blog Studio",
+   "status": "api-backed-manifest",
+   "scope": "blog:draft|write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-blog.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_tools_blog_posts_postid_d9d145fc_delete",
+   "name": "DELETE /api/tools/blog/posts/{postId}",
+   "category": "GiveGigs API \u2014 Blog Studio",
+   "status": "api-backed-manifest",
+   "scope": "blog:draft|write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-blog.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_tools_blog_posts_postid_comments_4558c980_get",
+   "name": "GET /api/tools/blog/posts/{postId}/comments",
+   "category": "GiveGigs API \u2014 Blog Studio",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-blog.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_tools_blog_posts_postid_comments_4558c980_post",
+   "name": "POST /api/tools/blog/posts/{postId}/comments",
+   "category": "GiveGigs API \u2014 Blog Studio",
+   "status": "api-backed-manifest",
+   "scope": "blog:draft|write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-blog.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_tools_blog_posts_postid_comments_commentid_f1d21c1e_patch",
+   "name": "PATCH /api/tools/blog/posts/{postId}/comments/{commentId}",
+   "category": "GiveGigs API \u2014 Blog Studio",
+   "status": "api-backed-manifest",
+   "scope": "blog:draft|write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-blog.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_tools_blog_posts_postid_publish_00827925_post",
+   "name": "POST /api/tools/blog/posts/{postId}/publish",
+   "category": "GiveGigs API \u2014 Blog Studio",
+   "status": "api-backed-manifest",
+   "scope": "blog:publish|write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-blog.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_tools_blog_posts_postid_revisions_82631bd1_get",
+   "name": "GET /api/tools/blog/posts/{postId}/revisions",
+   "category": "GiveGigs API \u2014 Blog Studio",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-blog.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_tools_blog_posts_postid_revisions_revisionid_27ca24d7_post",
+   "name": "POST /api/tools/blog/posts/{postId}/revisions/{revisionId}/restore",
+   "category": "GiveGigs API \u2014 Blog Studio",
+   "status": "api-backed-manifest",
+   "scope": "blog:draft|write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-blog.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_real_estate_favorites_62b9bd6b_get",
+   "name": "GET /api/real-estate/favorites",
+   "category": "GiveGigs API \u2014 Real Estate Workspace",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-real-estate.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_real_estate_favorites_62b9bd6b_post",
+   "name": "POST /api/real-estate/favorites",
+   "category": "GiveGigs API \u2014 Real Estate Workspace",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-real-estate.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_real_estate_inquiries_c2622720_post",
+   "name": "POST /api/real-estate/inquiries",
+   "category": "GiveGigs API \u2014 Real Estate Workspace",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-real-estate.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_real_estate_inquiries_mine_258d81de_get",
+   "name": "GET /api/real-estate/inquiries/mine",
+   "category": "GiveGigs API \u2014 Real Estate Workspace",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-real-estate.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_real_estate_listings_2ad3046e_get",
+   "name": "GET /api/real-estate/listings",
+   "category": "GiveGigs API \u2014 Real Estate Workspace",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-real-estate.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_real_estate_listings_2ad3046e_post",
+   "name": "POST /api/real-estate/listings",
+   "category": "GiveGigs API \u2014 Real Estate Workspace",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-real-estate.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_real_estate_listings_id_126f0d60_get",
+   "name": "GET /api/real-estate/listings/{id}",
+   "category": "GiveGigs API \u2014 Real Estate Workspace",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-real-estate.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_real_estate_listings_id_126f0d60_patch",
+   "name": "PATCH /api/real-estate/listings/{id}",
+   "category": "GiveGigs API \u2014 Real Estate Workspace",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-real-estate.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_real_estate_listings_id_126f0d60_delete",
+   "name": "DELETE /api/real-estate/listings/{id}",
+   "category": "GiveGigs API \u2014 Real Estate Workspace",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-real-estate.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_real_estate_listings_id_media_f0a63f00_post",
+   "name": "POST /api/real-estate/listings/{id}/media",
+   "category": "GiveGigs API \u2014 Real Estate Workspace",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-real-estate.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_real_estate_listings_id_media_f0a63f00_patch",
+   "name": "PATCH /api/real-estate/listings/{id}/media",
+   "category": "GiveGigs API \u2014 Real Estate Workspace",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-real-estate.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_real_estate_listings_id_media_f0a63f00_delete",
+   "name": "DELETE /api/real-estate/listings/{id}/media",
+   "category": "GiveGigs API \u2014 Real Estate Workspace",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-real-estate.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_real_estate_organizations_16b4f657_get",
+   "name": "GET /api/real-estate/organizations",
+   "category": "GiveGigs API \u2014 Real Estate Workspace",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-real-estate.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_real_estate_properties_5a695ef3_get",
+   "name": "GET /api/real-estate/properties",
+   "category": "GiveGigs API \u2014 Real Estate Workspace",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-real-estate.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_real_estate_reports_d61ad179_post",
+   "name": "POST /api/real-estate/reports",
+   "category": "GiveGigs API \u2014 Real Estate Workspace",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-real-estate.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_real_estate_saved_searches_624d0998_get",
+   "name": "GET /api/real-estate/saved-searches",
+   "category": "GiveGigs API \u2014 Real Estate Workspace",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-real-estate.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_real_estate_saved_searches_624d0998_post",
+   "name": "POST /api/real-estate/saved-searches",
+   "category": "GiveGigs API \u2014 Real Estate Workspace",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-real-estate.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_real_estate_saved_searches_624d0998_delete",
+   "name": "DELETE /api/real-estate/saved-searches",
+   "category": "GiveGigs API \u2014 Real Estate Workspace",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-real-estate.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_real_estate_scenarios_7e991c31_get",
+   "name": "GET /api/real-estate/scenarios",
+   "category": "GiveGigs API \u2014 Real Estate Workspace",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-real-estate.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_real_estate_scenarios_7e991c31_post",
+   "name": "POST /api/real-estate/scenarios",
+   "category": "GiveGigs API \u2014 Real Estate Workspace",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-real-estate.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_real_estate_scenarios_7e991c31_delete",
+   "name": "DELETE /api/real-estate/scenarios",
+   "category": "GiveGigs API \u2014 Real Estate Workspace",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-real-estate.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_real_estate_viewings_1b4d1155_get",
+   "name": "GET /api/real-estate/viewings",
+   "category": "GiveGigs API \u2014 Real Estate Workspace",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-real-estate.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_real_estate_viewings_1b4d1155_post",
+   "name": "POST /api/real-estate/viewings",
+   "category": "GiveGigs API \u2014 Real Estate Workspace",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-real-estate.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_real_estate_viewings_id_bc00d02c_patch",
+   "name": "PATCH /api/real-estate/viewings/{id}",
+   "category": "GiveGigs API \u2014 Real Estate Workspace",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-real-estate.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_ai_date_d0449a20_get",
+   "name": "GET /api/ai/date",
+   "category": "GiveGigs API \u2014 Opt-in Dating & Voice Profiles",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-dating.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_ai_date_d0449a20_post",
+   "name": "POST /api/ai/date",
+   "category": "GiveGigs API \u2014 Opt-in Dating & Voice Profiles",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-dating.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_date_connections_b1f16e96_get",
+   "name": "GET /api/date/connections",
+   "category": "GiveGigs API \u2014 Opt-in Dating & Voice Profiles",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-dating.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_date_connections_b1f16e96_post",
+   "name": "POST /api/date/connections",
+   "category": "GiveGigs API \u2014 Opt-in Dating & Voice Profiles",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-dating.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_date_media_b2154dff_post",
+   "name": "POST /api/date/media",
+   "category": "GiveGigs API \u2014 Opt-in Dating & Voice Profiles",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-dating.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_date_profile_c0f251a1_get",
+   "name": "GET /api/date/profile",
+   "category": "GiveGigs API \u2014 Opt-in Dating & Voice Profiles",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-dating.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_date_profile_c0f251a1_put",
+   "name": "PUT /api/date/profile",
+   "category": "GiveGigs API \u2014 Opt-in Dating & Voice Profiles",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-dating.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_tools_learn_333cba82_post",
+   "name": "POST /api/tools/learn",
+   "category": "GiveGigs API \u2014 Learning Studio",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-learning.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_wiki_80162a90_get",
+   "name": "GET /api/wiki",
+   "category": "GiveGigs API \u2014 GiveGigs Wiki",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-wiki.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_wiki_80162a90_post",
+   "name": "POST /api/wiki",
+   "category": "GiveGigs API \u2014 GiveGigs Wiki",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-wiki.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_wiki_slug_58f97466_get",
+   "name": "GET /api/wiki/{slug}",
+   "category": "GiveGigs API \u2014 GiveGigs Wiki",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-wiki.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_wiki_slug_58f97466_patch",
+   "name": "PATCH /api/wiki/{slug}",
+   "category": "GiveGigs API \u2014 GiveGigs Wiki",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-wiki.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_wiki_slug_history_dffe71ec_get",
+   "name": "GET /api/wiki/{slug}/history",
+   "category": "GiveGigs API \u2014 GiveGigs Wiki",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-wiki.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_wiki_openapi_8bbe81f7_get",
+   "name": "GET /api/wiki/openapi",
+   "category": "GiveGigs API \u2014 GiveGigs Wiki",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-wiki.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_ai_format_a0aa5269_post",
+   "name": "POST /api/ai/format",
+   "category": "GiveGigs API \u2014 Prompt & AI Formatting Studios",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-ai-studios.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_ai_prompts_positiver_856141eb_post",
+   "name": "POST /api/ai/prompts/positiver",
+   "category": "GiveGigs API \u2014 Prompt & AI Formatting Studios",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-ai-studios.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_ai_prompts_solver_f995d604_post",
+   "name": "POST /api/ai/prompts/solver",
+   "category": "GiveGigs API \u2014 Prompt & AI Formatting Studios",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-ai-studios.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_ai_prompts_mermaider_d56aa4a1_post",
+   "name": "POST /api/ai/prompts/mermaider",
+   "category": "GiveGigs API \u2014 Prompt & AI Formatting Studios",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-ai-studios.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_ai_prompts_mermaider_execute_4788cc85_post",
+   "name": "POST /api/ai/prompts/mermaider/execute",
+   "category": "GiveGigs API \u2014 Prompt & AI Formatting Studios",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-ai-studios.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_ai_prompts_mermaider_repair_f5475153_post",
+   "name": "POST /api/ai/prompts/mermaider/repair",
+   "category": "GiveGigs API \u2014 Prompt & AI Formatting Studios",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-ai-studios.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_feedback_e57e7baf_post",
+   "name": "POST /api/feedback",
+   "category": "GiveGigs API \u2014 Feedback",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_ai_knowledge_77edda62_get",
+   "name": "GET /api/ai/knowledge",
+   "category": "GiveGigs API \u2014 Site Knowledge: Necromancer, Roadmap, About & Stats",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/valley-agent.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_user_delegations_f0e6e589_get",
+   "name": "GET /api/user/delegations",
+   "category": "GiveGigs API \u2014 Account Delegation",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-delegation.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_user_delegations_f0e6e589_post",
+   "name": "POST /api/user/delegations",
+   "category": "GiveGigs API \u2014 Account Delegation",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-delegation.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_user_delegations_id_4b942a2a_patch",
+   "name": "PATCH /api/user/delegations/{id}",
+   "category": "GiveGigs API \u2014 Account Delegation",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-delegation.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_user_delegations_id_4b942a2a_delete",
+   "name": "DELETE /api/user/delegations/{id}",
+   "category": "GiveGigs API \u2014 Account Delegation",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-delegation.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_user_delegations_status_5203e9ee_get",
+   "name": "GET /api/user/delegations/status",
+   "category": "GiveGigs API \u2014 Account Delegation",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-delegation.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_user_delegations_switch_d1c20fc4_post",
+   "name": "POST /api/user/delegations/switch",
+   "category": "GiveGigs API \u2014 Account Delegation",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-delegation.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_user_delegations_exit_08dbe053_post",
+   "name": "POST /api/user/delegations/exit",
+   "category": "GiveGigs API \u2014 Account Delegation",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-delegation.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_agent_mail_claim_7b26682d_post",
+   "name": "POST /api/agent-mail/claim",
+   "category": "GiveGigs API \u2014 Agent Mail",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-mail.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_agent_mail_list_1ddef40f_get",
+   "name": "GET /api/agent-mail/list",
+   "category": "GiveGigs API \u2014 Agent Mail",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-mail.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_agent_mail_thread_ee55390c_get",
+   "name": "GET /api/agent-mail/thread",
+   "category": "GiveGigs API \u2014 Agent Mail",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-mail.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_agent_mail_draft_73bf9263_post",
+   "name": "POST /api/agent-mail/draft",
+   "category": "GiveGigs API \u2014 Agent Mail",
+   "status": "api-backed-manifest",
+   "scope": "write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-mail.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_agent_mail_approve_edfd6936_post",
+   "name": "POST /api/agent-mail/approve",
+   "category": "GiveGigs API \u2014 Agent Mail",
+   "status": "api-backed-manifest",
+   "scope": "mail:send",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-mail.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_agent_mail_attachment_328e2afe_get",
+   "name": "GET /api/agent-mail/attachment",
+   "category": "GiveGigs API \u2014 Agent Mail",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-mail.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_jobs_223f3658_get",
+   "name": "GET /api/jobs",
+   "category": "GiveGigs API \u2014 External Jobs Board",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-jobs.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_jobs_223f3658_post",
+   "name": "POST /api/jobs",
+   "category": "GiveGigs API \u2014 External Jobs Board",
+   "status": "api-backed-manifest",
+   "scope": "jobs:write:external|write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-jobs.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_jobs_slug_17f8a85c_get",
+   "name": "GET /api/jobs/{slug}",
+   "category": "GiveGigs API \u2014 External Jobs Board",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-jobs.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_jobs_slug_17f8a85c_patch",
+   "name": "PATCH /api/jobs/{slug}",
+   "category": "GiveGigs API \u2014 External Jobs Board",
+   "status": "api-backed-manifest",
+   "scope": "jobs:write:external|write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-jobs.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_jobs_slug_apply_03d4c65c_get",
+   "name": "GET /api/jobs/{slug}/apply",
+   "category": "GiveGigs API \u2014 External Jobs Board",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-jobs.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_jobs_slug_verify_6da05053_post",
+   "name": "POST /api/jobs/{slug}/verify",
+   "category": "GiveGigs API \u2014 External Jobs Board",
+   "status": "api-backed-manifest",
+   "scope": "jobs:write:external|write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-jobs.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_jobs_slug_verify_link_b98c0c86_post",
+   "name": "POST /api/jobs/{slug}/verify-link",
+   "category": "GiveGigs API \u2014 External Jobs Board",
+   "status": "api-backed-manifest",
+   "scope": "jobs:write:external|write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-jobs.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_jobs_slug_expire_9dac0c7e_post",
+   "name": "POST /api/jobs/{slug}/expire",
+   "category": "GiveGigs API \u2014 External Jobs Board",
+   "status": "api-backed-manifest",
+   "scope": "jobs:write:external|write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-jobs.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_jobs_slug_reject_adac753b_post",
+   "name": "POST /api/jobs/{slug}/reject",
+   "category": "GiveGigs API \u2014 External Jobs Board",
+   "status": "api-backed-manifest",
+   "scope": "jobs:write:external|write",
+   "confirmationRequired": true,
+   "readOnly": false,
+   "skill": "/skill-jobs.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  },
+  {
+   "id": "givegigs_api_jobs_expire_scheduled_d33d9cba_get",
+   "name": "GET /api/jobs/expire-scheduled",
+   "category": "GiveGigs API \u2014 External Jobs Board",
+   "status": "api-backed-manifest",
+   "scope": "read",
+   "confirmationRequired": false,
+   "readOnly": true,
+   "skill": "/skill-jobs.md",
+   "source": "https://givegigs.com/api/ai/mcp"
+  }
+ ]
+}

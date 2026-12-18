@@ -1,0 +1,1 @@
+{"description":"Zero-dependency local prototype token-budget engine for Valley Forever / GiveGigs","engines":{"node":">=20"},"main":"src/index.js","name":"valley-forever-token-budget","private":true,"scripts":{"demo":"node examples/demo.js","test":"node --test"},"type":"module","version":"0.1.0"}

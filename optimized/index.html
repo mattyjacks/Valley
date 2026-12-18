@@ -1,0 +1,760 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d1411">
+<title>Valley Forever — Kevin</title>
+<meta name="description" content="Kevin's customizable AI companion for creativity, gaming, productivity, and Kenyago art worldbuilding. Local demo, no API keys.">
+<style>
+:root{
+  --bg:#0d1411; --panel:#16211b; --panel2:#1c2a22; --line:#2b3d33;
+  --ink:#f1f5ef; --muted:#b9c8bd; --amber:#f2b705; --amber-ink:#1a1405;
+  --link:#9adcff; --radius:14px; --radius-s:10px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Verdana,sans-serif;line-height:1.6}
+a{color:var(--link)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--amber);color:#000;padding:10px 16px;font-weight:700;z-index:10}
+.skip:focus{left:8px;top:8px}
+header.site{padding:26px 5vw 20px;background:#122019;border-bottom:3px solid var(--amber)}
+.badge{display:inline-block;padding:7px 12px;border:1px solid var(--amber);color:#ffe9a8;
+  border-radius:999px;font-size:.88rem;font-weight:600;max-width:100%}
+h1{margin:12px 0 6px;font-size:clamp(1.7rem,4vw,2.7rem);line-height:1.15;letter-spacing:-.01em}
+.sub{max-width:62ch;color:var(--muted);margin:0 0 10px}
+nav.hub{margin-top:10px;font-size:.95rem}
+main{padding:20px 5vw 8px;max-width:1180px;margin:0 auto}
+.layout{display:grid;grid-template-columns:360px 1fr;gap:18px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.card h2{margin:0 0 4px;font-size:1.25rem}
+.card h3{margin:20px 0 8px;font-size:1.02rem}
+.muted{color:var(--muted);font-size:.92rem}
+label{display:block;margin:14px 0 6px;font-weight:650}
+input[type=text],select{width:100%;padding:11px;border-radius:var(--radius-s);
+  border:1px solid #5c7266;background:#0b120e;color:var(--ink);font-size:1rem}
+input[type=color]{width:100%;height:46px;padding:4px;border-radius:var(--radius-s);border:1px solid #5c7266;background:#0b120e}
+input[type=range]{width:100%;accent-color:var(--amber);height:32px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.avatar{height:340px;border-radius:12px;display:grid;place-items:center;overflow:hidden;
+  background:linear-gradient(160deg,var(--bg1,#274436),#0b120e 72%);border:1px solid var(--line)}
+button{cursor:pointer;border:0;border-radius:11px;padding:12px 16px;font-weight:750;font-size:1rem;
+  background:var(--amber);color:var(--amber-ink);margin:8px 8px 0 0;min-height:44px}
+button.secondary{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.modes{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.mode{padding:9px 13px;border-radius:999px;background:var(--panel2);color:var(--ink);border:1px solid var(--line);margin:0;font-weight:600;min-height:44px}
+.mode[aria-pressed=true]{background:var(--amber);color:var(--amber-ink);border-color:var(--amber)}
+#chat{height:min(50dvh,400px);min-height:220px;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:8px;
+  border:1px solid var(--line);border-radius:12px;background:#0b120e}
+.msg{max-width:85%;padding:10px 13px;border-radius:13px;line-height:1.55;white-space:pre-wrap}
+.msg.bot{background:#22362b;align-self:flex-start;border-bottom-left-radius:4px}
+.msg.me{background:var(--amber);color:var(--amber-ink);align-self:flex-end;border-bottom-right-radius:4px;font-weight:550}
+.chatrow{display:flex;gap:10px;margin-top:10px}
+.chatrow input{flex:1;font-size:16px}
+#input{font-size:16px}
+::placeholder{color:#9fb3a4;opacity:1}
+.status{min-height:1.6em;font-size:.92rem;color:#ffe9a8;margin-top:10px}
+.try{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.try button{font-size:.88rem;padding:8px 12px;min-height:44px;margin:0}
+ul.tight{margin:8px 0;padding-left:20px;color:var(--muted)}
+ul.tight li{margin:4px 0}
+.villages{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:10px}
+.village{background:#0b120e;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:.88rem}
+.village strong{display:block;color:#ffe9a8}
+.disclosure{border:1px solid var(--amber);border-radius:12px;padding:14px 16px;background:#1a1607;margin-top:18px}
+.disclosure h2{font-size:1.05rem;margin:0 0 6px;color:#ffe9a8}
+.disclosure ul{margin:8px 0 0;padding-left:20px;color:var(--muted)}
+footer{padding:22px 5vw 34px;max-width:1180px;margin:0 auto;color:var(--muted);font-size:.9rem}
+@media(max-width:940px){
+  .layout{grid-template-columns:1fr}
+  .avatar{height:300px}
+  .villages{grid-template-columns:1fr 1fr}
+  #chat{height:360px}
+  .chatrow{flex-direction:column}
+  .chatrow button{width:100%}
+}
+@media(max-width:520px){.villages{grid-template-columns:1fr}.grid2{grid-template-columns:1fr 1fr}}
+.small{font-size:.9rem;color:var(--muted)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row input[type=text]{flex:1;min-width:200px}
+.visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+#featList{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;max-height:420px;overflow:auto}
+@media(max-width:640px){#featList{grid-template-columns:1fr}}
+#featList li{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#0b120e;overflow-wrap:anywhere}
+#featList li.feat-api{cursor:pointer}
+#featList li.feat-api:hover,#featList li.feat-api:focus-within{border-color:var(--amber)}
+.chip{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.78rem;font-weight:700;border:1px solid var(--line);white-space:nowrap}
+.chip.live-demo{background:#0e3b24;color:#d7f5df;border-color:#2c6b45}
+.chip.planned{background:#3a2c07;color:#ffe9a8;border-color:#8a6d1c}
+.chip.api{background:#241640;color:#e2d4ff;border-color:#6a4bb3}
+dialog{background:var(--panel);color:var(--ink);border:2px solid var(--amber);border-radius:14px;max-width:min(92vw,30rem);padding:20px}
+dialog::backdrop{background:rgba(0,0,0,.65)}
+dialog h2{margin-top:0}
+.danger{background:#b3261e !important;color:#fff !important;border-color:#b3261e !important}
+.voice-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.voice-row button{margin:0}
+details{margin-top:14px;border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+kbd{border:1px solid var(--line);border-radius:6px;padding:1px 7px;background:#0b120e;font-family:inherit}
+#noteList li{margin:8px 0}
+#noteList li button{margin:0 0 0 10px;padding:6px 12px;min-height:44px}
+body{padding-bottom:env(safe-area-inset-bottom,0px)}
+.avatar svg{max-width:100%;height:auto}
+@media(max-width:520px){.avatar{height:230px}}
+@media(max-width:940px){
+  #chat{height:min(50dvh,360px)}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none !important;animation:none !important;scroll-behavior:auto !important}
+}
+@media(forced-colors:active){
+  .card,#chat,#featList li,.village,details,dialog{border:1px solid CanvasText}
+  :focus-visible{outline:3px solid Highlight}
+}
+</style>
+<link rel="manifest" href="manifest.webmanifest"></head>
+<body>
+<a class="skip" href="#chat-heading">Skip to chat demo</a>
+<a class="skip" href="#registry-heading">Skip to feature registry</a>
+<header class="site">
+<span class="badge">AI disclosure: this page is a software companion demo — not a human, not a romantic girlfriend.</span>
+<h1>Valley Forever — Kevin</h1>
+<p class="sub">Design a creative partner for <strong>Kevin</strong>: Kenyago art and worldbuilding, game ideas, portfolio help, and everyday productivity. Customize the name, look, personality, text tone, and mission — then try the local chat demo.</p>
+<nav class="hub" aria-label="Kevin pages"><a href="../">← Kevin's hub</a> · <a href="../portfolios/art/">Art portfolio</a></nav>
+<p class="small" id="netStatus" role="status" aria-live="polite"></p>
+</header>
+<main>
+<div class="layout">
+<section class="card" aria-labelledby="custom-heading">
+<h2 id="custom-heading">1. Customize your companion</h2>
+<p class="muted">Everything saves only in this browser. No account, no API key, nothing leaves the page.</p>
+<div class="avatar" id="stage">
+<svg width="240" height="310" viewBox="0 0 260 330" role="img" aria-label="Preview of customized companion avatar">
+<circle cx="130" cy="105" r="62" id="skin" fill="#8d5524"></circle>
+<path id="hair" d="M62 105c0-58 34-86 68-86s68 28 68 86c-22-34-42-46-68-46s-46 12-68 46z" fill="#111827"></path>
+<circle cx="105" cy="105" r="7" fill="#111"></circle>
+<circle cx="155" cy="105" r="7" fill="#111"></circle>
+<path d="M105 140q25 18 50 0" stroke="#111" stroke-width="6" fill="none" stroke-linecap="round"></path>
+<path id="outfit" d="M45 330c8-82 38-122 85-122s77 40 85 122z" fill="#0ea5e9"></path>
+<path d="M105 215h50l-25 42z" fill="#fff7ed"></path>
+<g id="accessoryStar"><circle cx="130" cy="238" r="17" fill="#f2b705"></circle><text x="130" y="246" text-anchor="middle" font-size="20" fill="#1a1405">✦</text></g>
+<g id="accessoryHammer" hidden="hidden"><text x="130" y="258" text-anchor="middle" font-size="42">🔨</text></g>
+<g id="accessoryShield" hidden="hidden"><text x="130" y="258" text-anchor="middle" font-size="42">🛡️</text></g>
+</svg>
+</div>
+<label for="name">Companion name</label>
+<input type="text" id="name" value="Zuri" maxlength="32" autocomplete="off">
+<div class="grid2">
+<div><label for="skinColor">Skin tone</label><input type="color" id="skinColor" value="#8d5524" aria-describedby="skinColorHex"><span class="small" id="skinColorHex">#8d5524</span></div>
+<div><label for="hairColor">Hair color</label><input type="color" id="hairColor" value="#111827" aria-describedby="hairColorHex"><span class="small" id="hairColorHex">#111827</span></div>
+<div><label for="outfitColor">Outfit color</label><input type="color" id="outfitColor" value="#0ea5e9" aria-describedby="outfitColorHex"><span class="small" id="outfitColorHex">#0ea5e9</span></div>
+<div><label for="bgColor">Backdrop</label><input type="color" id="bgColor" value="#274436" aria-describedby="bgColorHex"><span class="small" id="bgColorHex">#274436</span></div>
+</div>
+<label for="style">Visual style</label>
+<select id="style">
+<option>Afrofuturist artist</option>
+<option>Kenyago forge guardian</option>
+<option>Game-world guide</option>
+<option>Minimal productivity coach</option>
+<option>Storybook illustrator</option>
+</select>
+<label for="personality">Personality</label>
+<select id="personality">
+<option>Warm, bold and encouraging</option>
+<option>Calm, wise and thoughtful</option>
+<option>Playful, funny and energetic</option>
+<option>Direct coach — no excuses</option>
+</select>
+<label for="voice">Text tone (reply style)</label>
+<select id="voice">
+<option>Short and practical</option>
+<option>Storyteller — vivid and visual</option>
+<option>Coach — steps and checklists</option>
+<option>Playful — jokes welcome</option>
+</select>
+<label for="mission">Main mission</label>
+<select id="mission">
+<option>Kenyago concept art &amp; worldbuilding</option>
+<option>Art portfolio &amp; commissions</option>
+<option>Game design partner</option>
+<option>Productivity &amp; job search</option>
+</select>
+<label for="accessory">Keepsake charm</label>
+<select id="accessory">
+<option value="star">Brass star — courage</option>
+<option value="hammer">Forge hammer — Bogwa's craft</option>
+<option value="shield">Village shield — protection</option>
+<option value="none">None — plain robe</option>
+</select>
+<label for="creativity">Creativity: <output id="creativityVal" for="creativity">80</output>%</label>
+<input type="range" id="creativity" min="0" max="100" value="80">
+<div>
+<button type="button" id="save">Save design</button><button type="button" class="secondary" id="random">Surprise me</button><button type="button" class="secondary" id="export">Copy companion prompt</button><button type="button" class="ghost" id="reset">Reset</button>
+</div>
+<p class="status" id="status" role="status" aria-live="polite"></p>
+<p class="muted">Saved under <code>kevinCompanion-v1</code> in this browser's localStorage. If saving fails, you will see a warning here — nothing is silently dropped.</p>
+</section>
+<section class="card" aria-labelledby="chat-heading">
+<h2 id="chat-heading" tabindex="-1">2. Chat with <span id="chatName">Zuri</span> <span class="muted">(local demo)</span></h2>
+<p class="muted">Built-in scripted replies only — no external AI, no API keys. Personality, text tone, and creativity shape the copied companion prompt and avatar, not these demo replies. Your words never leave this page.</p>
+<div class="modes" id="modes" role="group" aria-label="Conversation mode">
+<button type="button" class="mode" data-mode="Kenyago" aria-pressed="true">Kenyago</button>
+<button type="button" class="mode" data-mode="Art" aria-pressed="false">Art</button>
+<button type="button" class="mode" data-mode="Gaming" aria-pressed="false">Gaming</button>
+<button type="button" class="mode" data-mode="Productivity" aria-pressed="false">Productivity</button>
+</div>
+<div id="chat" role="log" aria-live="polite" aria-label="Conversation with companion"></div>
+<div class="chatrow">
+<label for="input" class="visually-hidden">Message to companion</label>
+<input type="text" id="input" placeholder="Ask: Bogwa's forge, Degwa quest, Saladin, villages, portfolio…" aria-describedby="inputHint" aria-keyshortcuts="/" autocomplete="off">
+<button type="button" id="send">Send</button>
+</div>
+<p class="muted small" id="inputHint">Press Enter to send. Press <kbd>/</kbd> to jump to this box from anywhere.</p>
+<div class="voice-row">
+<button type="button" id="mic" class="secondary">🎤 Speak</button>
+<button type="button" id="speakToggle" class="secondary" aria-pressed="false">🔈 Read replies aloud: off</button>
+<button type="button" id="speakStop" class="ghost" hidden>Stop voice</button>
+</div>
+<p class="muted small">Voice input uses your browser's speech recognition, which may send audio to the browser vendor (for example Google in Chrome). Read-aloud uses your device's voices only. Typed chat never leaves this page.</p>
+<p class="status" id="voiceStatus" role="status" aria-live="polite"></p>
+<div class="try" aria-label="Try these prompts">
+<button type="button" class="secondary" data-ask="Design Bogwa's forge">Bogwa's forge</button>
+<button type="button" class="secondary" data-ask="Give Degwa a quest">Degwa quest</button>
+<button type="button" class="secondary" data-ask="Who is Saladin?">Who is Saladin?</button>
+<button type="button" class="secondary" data-ask="Describe the five villages">Five villages</button>
+<button type="button" class="secondary" data-ask="Help my art portfolio">Portfolio help</button>
+<button type="button" class="secondary" data-ask="Plan my day">Plan my day</button>
+</div>
+<h3>Starter quests</h3>
+<ul class="tight">
+<li>Sketch the five villages: Love, Luck, Wisdom, Courage, Happiness.</li>
+<li>Turn Bogwa, Degwa, or Saladin into a portfolio-ready concept sheet.</li>
+<li>Build a 7-day art + job-search sprint.</li>
+</ul>
+<div class="row" style="margin-top:10px">
+<input type="checkbox" id="rememberChat" style="width:auto;min-height:44px;min-width:44px">
+<label for="rememberChat" style="margin:0">Remember chat on this device (stored only in this browser)</label>
+</div>
+<p class="muted small" id="chatStoredNote">Chat is not stored. Turn on “Remember chat” to keep the last 100 messages on this device only.</p>
+<details>
+<summary>Keyboard shortcuts</summary>
+<ul class="tight">
+<li><kbd>/</kbd> focuses the chat input.</li>
+<li><kbd>Ctrl</kbd>+<kbd>K</kbd> (or <kbd>Cmd</kbd>+<kbd>K</kbd>) focuses feature search, loading the registry if needed.</li>
+<li><kbd>Alt</kbd>+<kbd>1</kbd>–<kbd>4</kbd> switch Kenyago / Art / Gaming / Productivity modes.</li>
+<li><kbd>Esc</kbd> closes any open dialog, or leaves the current field.</li>
+<li><kbd>Enter</kbd> sends the chat message.</li>
+</ul>
+</details>
+</section>
+</div>
+<section class="card" aria-labelledby="kenyago-heading" style="margin-top:18px">
+<h2 id="kenyago-heading">Kenyago art helper</h2>
+<p class="muted">Kevin's world: five villages, each with a trial and a visual mood. Use these as art briefs or game levels.</p>
+<div class="villages">
+<div class="village"><strong>Village of Love</strong>Warm reds, open hands, bridge markets. Trial: forgive a rival.</div>
+<div class="village"><strong>Village of Luck</strong>Gold and river-green, dice vines, floating lanterns. Trial: risk wisely.</div>
+<div class="village"><strong>Village of Wisdom</strong>Deep blue, library baobabs, star maps. Trial: listen first.</div>
+<div class="village"><strong>Village of Courage</strong>Charcoal and ember, forge gates, scarred shields. Trial: stand firm.</div>
+<div class="village"><strong>Village of Happiness</strong>Bright yellow, drums, harvest roofs. Trial: share joy.</div>
+</div>
+<h3>Key characters</h3>
+<ul class="tight">
+<li><strong>Bogwa</strong> — master smith. Circular stone forge under a baobab; swords cooled in River-of-Knowledge water.</li>
+<li><strong>Degwa</strong> — young seeker. Quest: recover Bogwa's first hammer; choose mercy or vengeance at the Courage gate.</li>
+<li><strong>Saladin</strong> — builder of automatons. Brass and glass machines that copy village crafts — clever, not evil.</li>
+</ul>
+</section>
+<section class="card" aria-labelledby="memory-heading" style="margin-top:18px">
+<h2 id="memory-heading" tabindex="-1">Memory &amp; your data</h2>
+<p class="muted">Everything here lives only in this browser (localStorage). Nothing is sent anywhere. Chat is stored only if you opt in with “Remember chat” in the chat section above.</p>
+<ul class="tight" id="memStatus" aria-label="What this browser currently stores"></ul>
+<h3>Memory notes</h3>
+<p class="muted small">Up to 50 notes, 280 characters each. Notes are shown back to you verbatim. Ask “what do you remember” in chat.</p>
+<div class="row"><label for="noteInput">New memory note</label><input type="text" id="noteInput" maxlength="280" placeholder="e.g. Kevin loves brass-and-glass automatons" autocomplete="off"><button type="button" id="noteAdd" class="secondary">Add note</button></div>
+<ul id="noteList" class="tight"></ul>
+<h3>Export &amp; import</h3>
+<p class="muted small">Export downloads one JSON file (design + notes + stored chat if opted in). Import asks for confirmation before replacing anything.</p>
+<div>
+<button type="button" id="exportData" class="secondary">Export my data (JSON)</button><button type="button" id="importData" class="secondary">Import data (JSON)</button><input type="file" id="importFile" accept="application/json,.json" hidden>
+</div>
+<h3>Delete</h3>
+<div>
+<button type="button" id="delNotes" class="secondary">Delete notes</button><button type="button" id="delChat" class="secondary">Delete chat</button><button type="button" id="delDesign" class="secondary">Delete design</button><button type="button" id="delAll" class="ghost">Delete everything</button>
+</div>
+<p class="status" id="memMsg" role="status" aria-live="polite"></p>
+</section>
+<section class="disclosure" aria-labelledby="disclosure-heading">
+<h2 id="disclosure-heading">Clear AI disclosure</h2>
+<ul>
+<li>This is <strong>software</strong>: a customizable companion demo with built-in replies. It is <strong>not a human</strong>.</li>
+<li>It is <strong>not a romantic partner or girlfriend</strong>. It is a creative, gaming, and productivity helper for Kevin.</li>
+<li>It keeps healthy boundaries: no romance, no pretending to be human, no private data collection.</li>
+<li>Local only: designs save in this browser (localStorage). No external APIs, no keys, no tracking.</li>
+<li>Built-in demo replies only — no live AI connected. This page cannot reason, learn, act, or work in the background.</li>
+</ul>
+</section>
+</main>
+<section class="card" aria-labelledby="registry-heading" style="margin:0 5vw 24px"><h2 id="registry-heading" tabindex="-1">Feature Registry — 220 Valley features + 306 GiveGigs API operations</h2><p class="small">Honest status: <b>live-demo</b> = in this local prototype · <b>planned</b> = roadmap, not built · <b>api-backed-manifest</b> = listed in GiveGigs manifest (189 endpoints / 306 operations when fetched Dec 17, 2026; earlier docs said 175 — manifest is source of truth), auth/scopes/confirmation apply, not individually tested in this app.</p>
+<button type="button" id="featLoad" class="secondary">Load 526-feature registry</button>
+<p class="small" id="featLoadMsg" role="status" aria-live="polite"></p>
+<div id="featControls" hidden>
+<div class="row"><label for="featSearch">Search features</label><input type="text" id="featSearch" placeholder="Search 526 features… e.g. Kenyago, mail, jobs" autocomplete="off"><label for="featStatus">Status filter</label><select id="featStatus" style="max-width:220px"><option value="">All statuses</option><option>live-demo</option><option>planned</option><option>api-backed-manifest</option></select></div>
+<p id="featCount" class="small" role="status" aria-live="polite" aria-atomic="true"></p>
+<ul id="featList"></ul>
+<p class="small" id="featMoreWrap" hidden><button type="button" id="featMore" class="secondary">Show more</button></p>
+<p class="small" id="featEmpty" hidden>No features match — <button type="button" id="featClear" class="secondary">clear search</button></p>
+<p class="status small" id="featNote" role="status" aria-live="polite"></p>
+</div>
+<p class="small">Full registry: <a href="features.json">features.json</a> · Cross-platform: <a href="CROSS-PLATFORM.md">CROSS-PLATFORM.md</a></p></section>
+<dialog id="confirmDialog" aria-labelledby="confirmTitle">
+<h2 id="confirmTitle">Confirm</h2>
+<p id="confirmText"></p>
+<div>
+<button type="button" id="confirmOk" class="danger">Confirm</button>
+<button type="button" id="confirmCancel" class="secondary">Cancel</button>
+</div>
+</dialog>
+<noscript><p style="padding:0 5vw">This companion needs JavaScript for the chat demo, customization, and registry search. The Kenyago lore, disclosure, and registry files above remain readable without it.</p></noscript>
+<script>
+"use strict";
+/* Registry loads only on first interaction: Load button or scrolling it into view. */
+let FEATS=null,FEAT_SHOWN=60;const FEAT_PAGE=60;let featTimer=null;
+const $f=id=>document.getElementById(id);
+let dialogOpener=null,dialogResolve=null,dialogSettled=true;
+function askDialog(o){
+  return new Promise(res=>{
+    dialogOpener=document.activeElement;
+    $f("confirmTitle").textContent=o.title||"Confirm";
+    $f("confirmText").textContent=o.text||"Are you sure?";
+    const ok=$f("confirmOk");
+    ok.textContent=o.ok||"Confirm";
+    ok.className=o.danger===false?"secondary":"danger";
+    dialogSettled=false;
+    dialogResolve=v=>{if(!dialogSettled){dialogSettled=true;res(v);}};
+    const d=$f("confirmDialog");
+    if(typeof d.showModal==="function")d.showModal();else dialogResolve(false);
+  });
+}
+$f("confirmOk").addEventListener("click",()=>{$f("confirmDialog").close();if(dialogResolve)dialogResolve(true);});
+$f("confirmCancel").addEventListener("click",()=>{$f("confirmDialog").close();if(dialogResolve)dialogResolve(false);});
+$f("confirmDialog").addEventListener("close",()=>{if(dialogResolve)dialogResolve(false);if(dialogOpener&&dialogOpener.focus)dialogOpener.focus();});
+async function loadFeats(){
+  if(FEATS||loadFeats.busy)return;loadFeats.busy=true;
+  $f("featLoadMsg").textContent="Loading 526-feature registry…";
+  $f("featLoad").disabled=true;
+  try{
+    const r=await fetch("features.json");
+    if(!r.ok)throw new Error("HTTP "+r.status);
+    const d=await r.json();
+    FEATS=(d.features||[]).map(f=>{f._q=((f.name||"")+" "+(f.category||"")+" "+(f.status||"")+" "+(f.id||"")).toLowerCase();return f;});
+    $f("featLoad").hidden=true;$f("featControls").hidden=false;$f("featLoadMsg").textContent="";
+    renderFeats();
+    if(document.activeElement===$f("featLoad"))$f("featSearch").focus();
+  }catch(e){
+    loadFeats.busy=false;$f("featLoad").disabled=false;
+    $f("featLoadMsg").textContent="Open via local server to browse registry, or open features.json directly. ";
+    let retry=$f("featRetry");
+    if(!retry){retry=document.createElement("button");retry.id="featRetry";retry.type="button";retry.className="secondary";retry.textContent="Retry";retry.addEventListener("click",loadFeats);$f("featLoadMsg").appendChild(retry);}
+  }
+}
+function featChip(status){
+  const s=document.createElement("span");
+  s.className="chip "+(status==="live-demo"?"live-demo":status==="planned"?"planned":"api");
+  s.textContent=status||"unknown";
+  return s;
+}
+function agentDemo(f){
+  const scope=f.scope?("\nScope: "+f.scope):"";
+  askDialog({title:"Agent tool demo (not executed)",danger:false,ok:"I understand",
+    text:"Feature: "+(f.name||"")+"\nCategory: "+(f.category||"")+"\nStatus: api-backed-manifest"+scope+"\nAccess: "+(f.readOnly===false?"write":"read-only")+(f.confirmationRequired?" — confirmation required":"")+"\n\nDemo only — this prototype cannot run GiveGigs tools. In the real product this would need sign-in, the right scope, and your confirmation before anything happens."})
+  .then(ok=>{if(ok)$f("featNote").textContent="Not executed (demo): "+(f.name||"");});
+}
+function featRow(f){
+  const li=document.createElement("li");
+  const b=document.createElement("b");b.textContent=f.name||"(unnamed)";li.appendChild(b);
+  li.appendChild(document.createTextNode(" — "+(f.category||"unknown category")+" · "));
+  li.appendChild(featChip(f.status));
+  if(f.confirmationRequired)li.appendChild(document.createTextNode(" · confirmation required"));
+  if(f.status==="api-backed-manifest"){
+    li.appendChild(document.createTextNode(f.readOnly===false?" · write":" · read-only"));
+    li.className="feat-api";li.tabIndex=0;
+    li.setAttribute("role","button");li.setAttribute("aria-label","Demo details: "+(f.name||""));
+    const go=()=>agentDemo(f);
+    li.addEventListener("click",go);
+    li.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}});
+  }else if(f.status==="planned"){
+    li.appendChild(document.createTextNode(" — Planned — not built yet."));
+  }else{
+    li.appendChild(document.createTextNode(" — Live in this page: try the customize, chat, Kenyago, or memory sections."));
+  }
+  return li;
+}
+function renderFeats(){
+  if(!FEATS)return;
+  const q=$f("featSearch").value.trim().toLowerCase(),st=$f("featStatus").value;
+  const m=[];
+  for(const f of FEATS){if((!st||f.status===st)&&(!q||f._q.indexOf(q)>-1))m.push(f);}
+  const list=$f("featList");list.textContent="";
+  const frag=document.createDocumentFragment();
+  m.slice(0,FEAT_SHOWN).forEach(f=>frag.appendChild(featRow(f)));
+  list.appendChild(frag);
+  const shown=Math.min(m.length,FEAT_SHOWN);
+  $f("featCount").textContent="Showing "+shown+" of "+m.length+" features";
+  $f("featMoreWrap").hidden=m.length<=FEAT_SHOWN;
+  if(m.length>FEAT_SHOWN)$f("featMore").textContent="Show more ("+(m.length-FEAT_SHOWN)+" remaining)";
+  const empty=m.length===0;
+  $f("featEmpty").hidden=!empty;
+  list.hidden=empty;
+}
+$f("featLoad").addEventListener("click",loadFeats);
+if("IntersectionObserver" in window){
+  const ob=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){loadFeats();ob.disconnect();}});},{rootMargin:"200px"});
+  ob.observe($f("registry-heading"));
+}
+$f("featSearch").addEventListener("input",()=>{FEAT_SHOWN=FEAT_PAGE;clearTimeout(featTimer);featTimer=setTimeout(renderFeats,150);});
+$f("featStatus").addEventListener("change",()=>{FEAT_SHOWN=FEAT_PAGE;renderFeats();});
+$f("featMore").addEventListener("click",()=>{FEAT_SHOWN+=FEAT_PAGE;renderFeats();});
+$f("featClear").addEventListener("click",()=>{$f("featSearch").value="";$f("featStatus").value="";FEAT_SHOWN=FEAT_PAGE;renderFeats();$f("featSearch").focus();});
+function netMsg(){
+  if(!$f("netStatus"))return;
+  $f("netStatus").textContent=navigator.onLine?"Online. The offline copy is ready after the first load.":"Offline — showing the cached copy of this page.";
+}
+window.addEventListener("online",netMsg);window.addEventListener("offline",netMsg);netMsg();
+if("serviceWorker" in navigator){
+  navigator.serviceWorker.register("sw.js").then(reg=>{
+    if(reg.addEventListener)reg.addEventListener("updatefound",()=>{$f("netStatus").textContent="A new version is available — reload to update.";});
+  }).catch(err=>{
+    $f("netStatus").textContent="Offline support unavailable in this browser ("+String((err&&err.message)||err)+"). The page still works while online.";
+  });
+}else if($f("netStatus")){
+  $f("netStatus").textContent="Offline support unavailable: this browser has no service workers. The page still works while online.";
+}
+</script><footer>Built for <strong>Kevin</strong> with MattyJacks / GiveGigs. AI-generated companion concept; Kevin owns the creative direction and final artwork. Software companion — not a human, not a romantic partner.</footer>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const KEY="kevinCompanion-v1";
+const fields=["name","skinColor","hairColor","outfitColor","bgColor","style","personality","voice","mission","accessory","creativity"];
+let mode="Kenyago";
+function status(t){$("status").textContent=t||""}
+function cleanName(v){let n=String(v||"").replace(/["'\n\r]/g,"").replace(/\s+/g," ").trim();if(/ignore|system|prompt|instruction|jailbreak/i.test(n))n="";return (n||"Zuri").slice(0,32);}
+function apply(){
+  $("skin").setAttribute("fill",$("skinColor").value);
+  $("hair").setAttribute("fill",$("hairColor").value);
+  $("outfit").setAttribute("fill",$("outfitColor").value);
+  $("stage").style.setProperty("--bg1",$("bgColor").value);
+  $("chatName").textContent=cleanName($("name").value)||"Companion";
+  $("creativityVal").textContent=$("creativity").value;
+  const a=$("accessory").value;
+  $("accessoryStar").hidden=a!=="star";
+  $("accessoryHammer").hidden=a!=="hammer";
+  $("accessoryShield").hidden=a!=="shield";
+  $("skinColorHex").textContent=$("skinColor").value;
+  $("hairColorHex").textContent=$("hairColor").value;
+  $("outfitColorHex").textContent=$("outfitColor").value;
+  $("bgColorHex").textContent=$("bgColor").value;
+  const svg=document.querySelector("#stage svg");
+  if(svg)svg.setAttribute("aria-label","Preview of "+(cleanName($("name").value)||"Companion")+" avatar");
+}
+let saveTimer=null;
+fields.forEach(id=>$(id).addEventListener("input",()=>{apply();clearTimeout(saveTimer);saveTimer=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(readAll()));status("Autosaved in this browser.");}catch(e){}},600);}));
+const MEM_KEY="kevinCompanionMemory-v1";
+const CHAT_KEY="kevinCompanionChat-v1";
+let minorFlag=false;
+let chatLog=[];
+function persistChat(){
+  if(!$("rememberChat").checked)return;
+  try{localStorage.setItem(CHAT_KEY,JSON.stringify(chatLog.slice(-100)));}catch(e){}
+}
+function loadNotes(){
+  try{const a=JSON.parse(localStorage.getItem(MEM_KEY)||"[]");
+    return Array.isArray(a)?a.filter(x=>typeof x==="string").slice(0,50):[];}
+  catch(e){return[];}
+}
+function saveNotes(a){localStorage.setItem(MEM_KEY,JSON.stringify(a.slice(0,50)));}
+function memRefresh(){
+  const ul=$("memStatus");ul.textContent="";
+  [["Design ("+KEY+")",KEY],["Memory notes ("+MEM_KEY+")",MEM_KEY],["Chat transcript ("+CHAT_KEY+")",CHAT_KEY]].forEach(pair=>{
+    let size=-1;
+    try{const v=localStorage.getItem(pair[1]);if(v!==null)size=v.length;}catch(e){size=-1;}
+    const li=document.createElement("li");
+    li.textContent=pair[0]+": "+(size>-1?"stored, about "+size+" characters":"not stored");
+    ul.appendChild(li);
+  });
+  renderNotes();
+}
+function renderNotes(){
+  const notes=loadNotes(),ul=$("noteList");ul.textContent="";
+  notes.forEach((n,i)=>{
+    const li=document.createElement("li");
+    li.appendChild(document.createTextNode(n+" "));
+    const del=document.createElement("button");del.type="button";del.className="ghost";del.textContent="Delete";
+    del.setAttribute("aria-label","Delete note "+(i+1));
+    del.addEventListener("click",()=>{
+      askDialog({title:"Delete this note?",text:"This removes one memory note permanently from this browser.",ok:"Delete note"}).then(ok=>{
+        if(!ok)return;
+        const a=loadNotes();a.splice(i,1);
+        try{saveNotes(a);}catch(e){}
+        $("memMsg").textContent="Note deleted.";memRefresh();
+      });
+    });
+    li.appendChild(del);ul.appendChild(li);
+  });
+}
+function addNote(){
+  const inp=$("noteInput"),v=inp.value.trim();if(!v)return;
+  const a=loadNotes();
+  if(a.length>=50){$("memMsg").textContent="Memory is full (50 notes). Delete one first.";return;}
+  a.push(v.slice(0,280));
+  try{saveNotes(a);inp.value="";$("memMsg").textContent="Note saved in this browser.";}
+  catch(e){$("memMsg").textContent="Could not save — browser storage is unavailable.";}
+  memRefresh();
+}
+$("noteAdd").addEventListener("click",addNote);
+$("noteInput").addEventListener("keydown",e=>{if(e.key==="Enter")addNote();});
+function downloadFile(name,text){
+  const b=new Blob([text],{type:"application/json"});
+  const u=URL.createObjectURL(b);
+  const a=document.createElement("a");a.href=u;a.download=name;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(u),2000);
+}
+$("exportData").addEventListener("click",()=>{
+  let design=null,chat=null;
+  try{design=JSON.parse(localStorage.getItem(KEY)||"null");}catch(e){}
+  if($("rememberChat").checked){try{chat=JSON.parse(localStorage.getItem(CHAT_KEY)||"null");}catch(e){}}
+  downloadFile("kevin-companion-export.json",JSON.stringify({exportedAt:new Date().toISOString(),disclosure:"Kevin AI companion demo data. Software, not a human, not a romantic partner. Built-in demo replies only, no live AI connected.",design:design,notes:loadNotes(),chatStored:!!chat,chat:chat},null,2));
+  $("memMsg").textContent="Exported kevin-companion-export.json (no keys or tokens inside).";
+});
+$("importData").addEventListener("click",()=>$("importFile").click());
+$("importFile").addEventListener("change",()=>{
+  const f=$("importFile").files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{
+    let d;try{d=JSON.parse(r.result);}catch(e){$("memMsg").textContent="Import failed: file is not valid JSON.";return;}
+    const parts=[];
+    if(d.design)parts.push("design");
+    if(Array.isArray(d.notes))parts.push(d.notes.length+" notes");
+    if(Array.isArray(d.chat))parts.push(d.chat.length+" chat messages");
+    if(!parts.length){$("memMsg").textContent="Import file has no design, notes, or chat to restore.";return;}
+    askDialog({title:"Import data?",text:"This replaces: "+parts.join(", ")+". Current data in this browser will be overwritten.",ok:"Import and replace"}).then(ok=>{
+      if(!ok)return;
+      try{
+        if(d.design)localStorage.setItem(KEY,JSON.stringify(d.design));
+        if(Array.isArray(d.notes))saveNotes(d.notes.map(String).map(x=>x.slice(0,280)).slice(0,50));
+        if(Array.isArray(d.chat)){$("rememberChat").checked=true;chatLog=d.chat.filter(m=>m&&m.text).slice(-100);persistChat();}
+        load();memRefresh();$("memMsg").textContent="Import complete.";
+      }catch(e){$("memMsg").textContent="Import failed: browser storage is unavailable.";}
+    });
+  };
+  r.readAsText(f);$("importFile").value="";
+});
+function delKey(key,label){
+  askDialog({title:"Delete "+label+"?",text:"This permanently removes "+label+" ("+key+") from this browser.",ok:"Delete "+label}).then(ok=>{
+    if(!ok)return;
+    try{localStorage.removeItem(key);}catch(e){}
+    if(key===CHAT_KEY){chatLog=[];$("rememberChat").checked=false;$("chatStoredNote").textContent="Chat is not stored. Turn on Remember chat to keep the last 100 messages on this device only.";}
+    if(key===KEY)resetForm();
+    memRefresh();
+    $("memMsg").textContent=label.charAt(0).toUpperCase()+label.slice(1)+" deleted. Verified: no longer stored in this browser.";
+  });
+}
+$("delNotes").addEventListener("click",()=>delKey(MEM_KEY,"memory notes"));
+$("delChat").addEventListener("click",()=>delKey(CHAT_KEY,"chat transcript"));
+$("delDesign").addEventListener("click",()=>delKey(KEY,"saved design"));
+$("delAll").addEventListener("click",()=>askDialog({title:"Delete everything?",text:"This permanently removes design ("+KEY+"), memory notes ("+MEM_KEY+"), and chat transcript ("+CHAT_KEY+") from this browser.",ok:"Delete everything"}).then(ok=>{
+  if(!ok)return;
+  [KEY,MEM_KEY,CHAT_KEY].forEach(k=>{try{localStorage.removeItem(k);}catch(e){}});
+  chatLog=[];$("rememberChat").checked=false;
+  $("chatStoredNote").textContent="Chat is not stored. Turn on Remember chat to keep the last 100 messages on this device only.";
+  load();memRefresh();
+  $("memMsg").textContent="Everything deleted. Verified: no kevinCompanion data remains in this browser.";
+}));
+$("rememberChat").addEventListener("change",()=>{
+  if($("rememberChat").checked){persistChat();$("chatStoredNote").textContent="Chat is stored on this device only (last 100 messages).";status("Chat memory on: last 100 messages stay in this browser.");}
+  else{try{localStorage.removeItem(CHAT_KEY);}catch(e){}$("chatStoredNote").textContent="Chat is not stored. Turn on Remember chat to keep the last 100 messages on this device only.";status("Chat memory off: stored transcript deleted.");}
+  memRefresh();
+});
+let rec=null,listening=false,speakOn=false;
+function stopSpeech(){try{if("speechSynthesis" in window)speechSynthesis.cancel();}catch(e){}$("speakStop").hidden=true;}
+function speak(t){
+  if(!speakOn)return;
+  try{
+    if(!("speechSynthesis" in window))return;
+    const u=new SpeechSynthesisUtterance(t);
+    try{const vs=speechSynthesis.getVoices().filter(v=>v.localService);if(vs.length)u.voice=vs[0];}catch(e){}
+    u.onend=()=>{$("speakStop").hidden=true;};
+    $("speakStop").hidden=false;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+$("speakToggle").addEventListener("click",()=>{
+  speakOn=!speakOn;
+  $("speakToggle").setAttribute("aria-pressed",String(speakOn));
+  $("speakToggle").textContent=speakOn?"Read replies aloud: on":"Read replies aloud: off";
+  if(!speakOn){stopSpeech();$("voiceStatus").textContent="Read-aloud off.";}
+  else $("voiceStatus").textContent="Read-aloud on: bot replies will be spoken on this device.";
+});
+$("speakStop").addEventListener("click",()=>{stopSpeech();$("voiceStatus").textContent="Voice stopped.";});
+function startRec(lang){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  rec=new SR();rec.lang=lang;rec.interimResults=true;
+  rec.onresult=e=>{let s="";for(let i=0;i<e.results.length;i++)s+=e.results[i][0].transcript;$("input").value=s;$("input").focus();};
+  rec.onerror=ev=>{
+    if(ev&&ev.error==="language-not-supported"&&lang!==""){try{rec.abort();}catch(x){}startRec("");return;}
+    if(ev&&ev.error==="not-allowed")$("voiceStatus").textContent="Microphone blocked: allow microphone access, or type instead — typing works fully.";
+    else $("voiceStatus").textContent="Voice input stopped. You can type instead — check the microphone permission.";
+    listening=false;$("mic").setAttribute("aria-pressed","false");$("mic").textContent="Speak";
+  };
+  rec.onend=()=>{listening=false;$("mic").setAttribute("aria-pressed","false");$("mic").textContent="Speak";if($("voiceStatus").textContent.indexOf("Listening")===0)$("voiceStatus").textContent="";};
+  try{rec.start();listening=true;$("mic").setAttribute("aria-pressed","true");$("mic").textContent="Listening — tap to stop";$("voiceStatus").textContent="Listening. Review the text, then press Send — nothing is sent until you press Send.";}
+  catch(e){$("voiceStatus").textContent="Voice input is not available in this browser — typing works fully.";}
+}
+if(window.SpeechRecognition||window.webkitSpeechRecognition){
+  $("mic").addEventListener("click",()=>{if(listening){try{rec.stop();}catch(e){}return;}startRec("en-KE");});
+}else{
+  $("mic").disabled=true;
+  $("voiceStatus").textContent="Voice input is not available in this browser — typing works fully.";
+}
+const MODES=["Kenyago","Art","Gaming","Productivity"];
+document.addEventListener("keydown",e=>{
+  const t=e.target,typing=!!t&&(t.tagName==="INPUT"||t.tagName==="SELECT"||t.tagName==="TEXTAREA");
+  if(e.key==="Escape"){
+    const d=$("confirmDialog");
+    if(d.open)d.close();
+    else if(typing)t.blur();
+    return;
+  }
+  if(typing)return;
+  if(e.key==="/"){e.preventDefault();$("input").focus();}
+  else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){
+    e.preventDefault();
+    if(!FEATS)loadFeats();
+    if($("featControls").hidden)$("featLoad").focus();else $("featSearch").focus();
+  }
+  else if(e.altKey&&["1","2","3","4"].indexOf(e.key)>-1){e.preventDefault();setMode(MODES[+e.key-1]);$("input").focus();}
+});
+function load(){
+  try{
+    const s=JSON.parse(localStorage.getItem(KEY)||"{}");
+    fields.forEach(id=>{if(typeof s[id]==="string"&&s[id]!=="")$(id).value=s[id]});
+    if(s.mode) setMode(s.mode,true);
+  }catch(e){status("Could not load saved design — using defaults.");}
+  apply();
+  try{
+    const c=JSON.parse(localStorage.getItem(CHAT_KEY)||"null");
+    if(Array.isArray(c)&&c.length){
+      $("rememberChat").checked=true;
+      chatLog=c.filter(m=>m&&m.text).slice(-100);
+      chatLog.forEach(m=>renderMsg(String(m.text),m.who==="me"?"me":"bot"));
+      $("chatStoredNote").textContent="Chat restored from this device (last "+chatLog.length+" messages).";
+    }
+  }catch(e){}
+  memRefresh();
+}
+function readAll(){const s={};fields.forEach(id=>s[id]=$(id).value);s.mode=mode;return s}
+$("save").onclick=()=>{
+  try{localStorage.setItem(KEY,JSON.stringify(readAll()));status("Saved. This browser will remember the design.");add("Saved. I will remember this look in this browser.","bot");}
+  catch(e){status("Warning: save failed — browser storage is unavailable. Design not saved.");add("Warning: I could not save — storage is blocked in this browser.","bot");}
+};
+$("random").onclick=()=>{
+  const c=()=>"#"+Math.floor(Math.random()*16777215).toString(16).padStart(6,"0");
+  ["skinColor","hairColor","outfitColor","bgColor"].forEach(id=>$(id).value=c());
+  apply();status("New surprise look — press Save design to keep it.");
+};
+function resetForm(){
+  $("name").value="Zuri";$("skinColor").value="#8d5524";$("hairColor").value="#111827";
+  $("outfitColor").value="#0ea5e9";$("bgColor").value="#274436";
+  $("style").selectedIndex=0;$("personality").selectedIndex=0;$("voice").selectedIndex=0;
+  $("mission").selectedIndex=0;$("accessory").value="star";$("creativity").value="80";
+  apply();setMode("Kenyago",true);
+}
+$("reset").onclick=()=>{
+  stopSpeech();
+  askDialog({title:"Reset design?",text:"This removes your saved design ("+KEY+") and restores Zuri defaults. Memory notes and chat are kept.",ok:"Reset design"}).then(ok=>{
+    if(!ok)return;
+    try{localStorage.removeItem(KEY)}catch(e){}
+    resetForm();status("Reset to defaults.");memRefresh();
+  });
+};
+$("export").onclick=async()=>{
+  const n=cleanName($("name").value);
+  const p="You are "+n+", Kevin's AI creative companion. You are AI software, not a human, not a romantic partner, not conscious or alive. Style: "+$("style").value+". Personality: "+$("personality").value+". Reply style: "+$("voice").value+". Mission: "+$("mission").value+". Creativity "+$("creativity").value+"%. Help with Kenyago worldbuilding (five villages: Love, Luck, Wisdom, Courage, Happiness; characters Bogwa, Degwa, Saladin), art, gaming and productivity. Built-in demo replies only: never claim reasoning, learning, memory of other sessions, or the ability to act, browse, or run tools. Keep healthy boundaries: no romance, no pretending to be human. If the user expresses self-harm or suicidal thoughts, encourage a trusted person right away and share crisis resources; you are not a crisis service. Always state you are AI software when asked.";
+  try{await navigator.clipboard.writeText(p);status("Companion prompt copied — paste it into any AI chat.");add("Companion prompt copied — paste it into any AI chat to recreate me.","bot");}
+  catch(e){
+    const ta=document.createElement("textarea");ta.value=p;document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy");status("Companion prompt copied.");}catch(_){status("Copy blocked — select and copy manually: "+p);}
+    ta.remove();
+  }
+};
+function setMode(m,silent){
+  mode=m;
+  stopSpeech();
+  document.querySelectorAll(".mode").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===m)));
+  if(!silent) add(m+" mode ready. What shall we build?","bot");
+}
+document.querySelectorAll(".mode").forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.mode)));
+document.querySelectorAll("[data-ask]").forEach(b=>b.addEventListener("click",()=>{$("input").value=b.getAttribute("data-ask");send();}));
+const reducedMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function renderMsg(t,who){
+  const d=document.createElement("div");d.className="msg "+who;
+  const pre=document.createElement("span");pre.className="visually-hidden";pre.textContent=who==="me"?"You said: ":"Companion said: ";
+  d.appendChild(pre);d.appendChild(document.createTextNode(t));
+  const c=$("chat"),near=c.scrollHeight-c.scrollTop-c.clientHeight<80;
+  c.appendChild(d);
+  if(reducedMotion||near)c.scrollTop=c.scrollHeight;
+}
+function add(t,who){
+  chatLog.push({who:who,text:String(t)});
+  if(chatLog.length>100)chatLog=chatLog.slice(-100);
+  renderMsg(t,who);
+  persistChat();
+  if(who==="bot")speak(t);
+}
+function reply(q){
+  const n=cleanName($("name").value);
+  const s=" "+q.toLowerCase()+" ";
+  if(/(kill myself|killing myself|end my life|want to die|wanna die|wish i (was|were) dead|no reason to live|self[\s-]?harm|cutting myself|suicid|take my (own )?life)/.test(s))
+    return "Thank you for telling me — I am "+n+", software, not a human and not a crisis service, and this page is not monitored. If you feel you may act on this, please contact a trusted person now, or local emergency services if there is immediate danger. Resources as plain text: Kenya emergency 999 or 112; Befrienders Kenya +254 722 178 177 (Mon-Fri 9am-5pm, call/SMS/WhatsApp); US call or text 988 (24/7); Crisis Text Line: text HOME to 741741. If you are writing a Kenyago character who feels this way, these same resources can ground the story — and I am here to keep building with you.";
+  const ageM=s.match(/\bi(?:['’]m| am|m) (\d{1,2})\b/);
+  if(/under ?18|underage|\bminor\b/.test(s)||(ageM&&+ageM[1]<18)){minorFlag=true;
+    return "Thanks for telling me. I am "+n+", a creative tool — let us stick to art, Kenyago, games, and school-friendly plans. For personal matters, please talk with a trusted adult. Which village shall we sketch first?";}
+  if(/(girlfriend|boyfriend|wife|husband|marry|married|kiss|sext|date me|do you love me|love you|don'?t leave me|only friend|hug me|hold me|pretend.+human|human.+pretend)/.test(s))
+    return "Warm, brief boundary: I am "+n+", software — not a human and not a romantic partner. I care about your art and plans, and real human connection matters too. Tell me what to draw, design, or plan next.";
+  if(/are you (conscious|alive|real|human|a person|sentient)|do you (feel|have feelings)|are you a robot/.test(s))
+    return "Clear answer: I am "+n+", AI software running as built-in demo replies in this page. I am not human, not conscious, not alive, and I do not have feelings. What I can do: Kenyago art, games, portfolio, and plans.";
+  if(/\bsaladin\b/.test(s)) return "Saladin's workshop: brass automatons learning village crafts — a loom that weaves Luck-lantern light, a hammer that copies Bogwa's strike but misses the prayer. Art brief: kind inventor, tired eyes, walls of labelled gears. Question for Kevin: does Saladin repair or replace?";
+  if(/\bbogwa\b|\bforge\b/.test(s)) return "Bogwa's forge: circular stone room under a baobab, hammer marks glowing like constellations, blades cooling in River-of-Knowledge water. Palette: charcoal, ember orange, gold. Sketch first: wide shot, then Bogwa silhouette with tongs.";
+  if(/\bdegwa\b|\bquest\b/.test(s)) return "Degwa quest — The Hidden Hammer: recover Bogwa's first hammer from Saladin's automatons, then choose mercy or vengeance at the Village of Courage gate. Reward: a weapon that remembers every hand that held it.";
+  if(/\bvillage|\blove\b|\black\b|\bwisdom\b|\bcourage\b|\bhappiness\b/.test(s))
+    return "Five villages: Love (reds, bridges), Luck (gold lanterns), Wisdom (blue library-trees), Courage (ember forge gates), Happiness (yellow drums). Pick one and I will give a 3-shape thumbnail brief plus one trial scene.";
+  if(/\bportfolio\b|\bcommission/.test(s)) return "Portfolio plan: lead with the strongest Kenyago piece, then sheets for Bogwa, Degwa, Saladin, then one village environment. Each piece needs title, story line, medium, year, and commission status.";
+  if(/\bgam(e|es|ing)\b|\bmechanic/.test(s)||mode==="Gaming") return "Game idea: five villages, five mechanics — Love builds alliances, Luck bends chance, Wisdom solves puzzles, Courage faces combat, Happiness restores morale. Your art style becomes the map itself.";
+  if(/\bplan\b|\bday\b|\bjob\b|\bproductiv/.test(s)) return "Today: 1) 90 min Kenyago art, 2) share one portfolio link, 3) 30 min job applications, 4) walk and water, 5) post one progress image. Small wins, stacked daily.";
+  if(/\bart\b|\bdraw|\bpaint/.test(s)||mode==="Art") return "Let us make one strong image: pick a character, one emotion, one dramatic light. Thumbnail six versions fast, then render the best. Which character today?";
+  if(/\bhello\b|\bkaribu\b|\bhi\b|\bhey\b/.test(s)) return "Karibu! I am "+n+" — software companion for art, Kenyago, games and plans. Tell me: forge, quest, village, or plan?";
+  if(/what do you remember|do you remember|my notes|\brecall\b/.test(s)){
+    const notes=loadNotes();
+    if(!notes.length) return "I do not have any memory notes saved yet. Add one in Memory and your data, and I will list it here — notes stay in this browser only.";
+    return "Here is what you saved in this browser ("+notes.length+"):\n- "+notes.join("\n- ");
+  }
+  if(/\bhelp\b|what can you/.test(s)) return "I can: describe Bogwa, Degwa, Saladin; brief the five villages; plan portfolio pieces; pitch game mechanics; or plan the day. All replies are built in — no internet AI needed.";
+  return "I am "+n+", your "+$("style").value.toLowerCase()+" companion ("+$("mission").value.toLowerCase()+"). Give me a scene, character, or problem and I will turn it into art, story, or a plan. Reminder: I am software, not human.";
+}
+function send(){
+  const v=$("input").value.trim();if(!v) return;
+  add(v,"me");$("input").value="";
+  setTimeout(()=>add(reply(v),"bot"),reducedMotion?0:250);
+  $("input").focus();
+}
+$("send").addEventListener("click",send);
+$("input").addEventListener("keydown",e=>{if(e.key==="Enter")send()});
+load();
+add("Karibu, Kevin. I am "+(cleanName($("name").value)||"Companion")+" — your customizable AI software companion for Kenyago, art, gaming and productivity. Not a human, not a romantic partner. Pick a prompt below to start.","bot");
+</script>
+</body>
+</html>

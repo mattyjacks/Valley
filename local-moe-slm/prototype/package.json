@@ -1,0 +1,1 @@
+{"description":"Zero-dependency steering profile parser + local-first router for Valley Forever local SLM companion","engines":{"node":">=18"},"name":"valley-forever-steerability-routing-prototype","private":true,"scripts":{"demo":"node examples/demo.js","test":"node --test"},"type":"module","version":"0.1.0"}

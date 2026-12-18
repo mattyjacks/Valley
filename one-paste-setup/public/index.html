@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Valley Forever — one-paste setup</title>
+<link rel="stylesheet" href="/valley-avatar.css">
+<style>
+body{font-family:system-ui,sans-serif;max-width:640px;margin:8vh auto;padding:0 20px;line-height:1.5}
+input{width:100%;padding:14px;font-size:16px;box-sizing:border-box}
+button{padding:12px 20px;font-size:16px;margin-top:12px;cursor:pointer}
+.err{color:#b00020}.ok{color:#0a6b2d}code{background:#eee;padding:2px 6px;border-radius:4px}
+pre{background:#111;color:#eee;padding:14px;overflow:auto;border-radius:8px;font-size:13px}
+</style></head><body>
+<h1>Valley Forever</h1>
+<div id="avatar" style="margin:16px auto"></div>
+<button id="hear" type="button">Hear Valley (TTS)</button>
+<p><strong>One setup step:</strong> paste your GiveGigs API key. That's it —
+model, tools, memory, and channels configure themselves.</p>
+<p>Your key is sent once to the local Valley Forever host, validated with
+GiveGigs, and stored in a vault/keyring — never in this page, never in
+browser storage, never logged, never inside the agent container.</p>
+<label for="k">GiveGigs API key</label>
+<input id="k" type="password" autocomplete="off" autocapitalize="off"
+  spellcheck="false" placeholder="givegigs-…">
+<button id="go">Connect Valley Forever</button>
+<p id="msg" role="status" aria-live="polite"></p>
+<div id="result"></div>
+<script src="/valley-avatar.js"></script>
+<script>
+const avatar=ValleyAvatar.mount(document.getElementById('avatar'),{src:'/valley-avatar.webp'});
+document.getElementById('hear').onclick=()=>avatar.speak('Hi, I am Valley. Paste your GiveGigs key and we are forever.');
+const k=document.getElementById('k'),msg=document.getElementById('msg'),
+  result=document.getElementById('result');
+async function showStatus(){
+  const s=await (await fetch('/api/status')).json();
+  if(s.configured) render(s);
+}
+function render(s){
+  msg.className='ok';
+  msg.textContent='Valley Forever is connected as '+s.identity+
+    ' (key fingerprint '+s.fingerprint+').';
+  result.innerHTML='<h2>Auto-configured</h2><pre></pre>'+
+    '<button id="dc">Disconnect &amp; forget key</button>';
+  result.querySelector('pre').textContent=JSON.stringify(s.config,null,2);
+  document.getElementById('dc').onclick=async()=>{
+    await fetch('/api/disconnect',{method:'POST'});
+    result.innerHTML='';msg.className='';msg.textContent='Disconnected. Key forgotten.';
+  };
+}
+document.getElementById('go').onclick=async()=>{
+  const apiKey=k.value.trim(); k.value='';           // clear immediately
+  msg.className=''; msg.textContent='Validating with GiveGigs…'; avatar.setState('thinking');
+  try{
+    const r=await fetch('/api/setup',{method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({apiKey})});
+    const s=await r.json();
+    if(!r.ok){avatar.setState('idle');msg.className='err';msg.textContent=s.error||'Setup failed.';return;}
+    avatar.setState('happy');render(s);
+  }catch{avatar.setState('idle');msg.className='err';msg.textContent='Local host unreachable. Nothing was stored.';}
+};
+k.addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('go').click();});
+showStatus();
+</script></body></html>

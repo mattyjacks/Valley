@@ -1,0 +1,1 @@
+{"engines":{"node":">=18"},"name":"valley-forever-resource-governor","private":true,"scripts":{"demo":"node examples/demo.js","test":"node --test"},"type":"module","version":"0.1.0"}

@@ -1,0 +1,35 @@
+/* Valley Forever animated avatar — CSS/SVG overlay on saved Valley reference.
+   States: idle | listening | thinking | talking | happy. Reduced-motion safe. */
+.va{--mouth:0;position:relative;width:min(320px,80vw);aspect-ratio:1;border-radius:24px;overflow:hidden;background:#0b1020;isolation:isolate;font-family:system-ui,sans-serif}
+.va img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:va-breathe 4.5s ease-in-out infinite;transform-origin:50% 65%}
+.va .va-glow{position:absolute;inset:0;box-shadow:inset 0 0 0 2px rgba(255,80,120,.0),inset 0 -40px 60px rgba(20,0,40,.35);transition:box-shadow .4s;pointer-events:none;z-index:3}
+.va[data-state=listening] .va-glow{box-shadow:inset 0 0 0 3px rgba(80,200,255,.8),inset 0 -40px 60px rgba(0,30,60,.3)}
+.va[data-state=thinking] .va-glow{box-shadow:inset 0 0 0 3px rgba(190,120,255,.8)}
+.va[data-state=talking] .va-glow{box-shadow:inset 0 0 0 3px rgba(255,70,110,.85)}
+.va[data-state=happy] img{animation:va-bob 1.2s ease-in-out infinite}
+/* Eyelid overlays positioned over eyes in reference (1600x1600 coords -> %) */
+.va .va-lid{position:absolute;z-index:2;background:linear-gradient(#f3c6b3,#eebdA6);border-radius:50%;transform:scaleY(0);transform-origin:top;pointer-events:none}
+.va .va-lid.l{left:20.5%;top:42.2%;width:9.5%;height:3.4%}
+.va .va-lid.r{left:38.2%;top:41.6%;width:10.5%;height:3.6%}
+.va.va-blink .va-lid{animation:va-blink .22s ease-in-out}
+@keyframes va-blink{0%,100%{transform:scaleY(0)}45%,60%{transform:scaleY(1)}}
+@keyframes va-breathe{0%,100%{transform:scale(1.02) translateY(0) rotate(-.25deg)}50%{transform:scale(1.045) translateY(-.7%) rotate(.25deg)}}
+@keyframes va-bob{0%,100%{transform:scale(1.04) translateY(0)}50%{transform:scale(1.04) translateY(-1.6%)}}
+/* Mouth overlay: dark ellipse scaled by --mouth (0..1) from TTS/lip-sync */
+.va .va-mouth{position:absolute;z-index:2;left:32.2%;top:58.6%;width:8.6%;height:3.2%;background:radial-gradient(ellipse at center,#7a2e35 0 55%,rgba(122,46,53,0) 72%);border-radius:50%;transform:scaleY(calc(.12 + var(--mouth)*1.15));opacity:calc(.15 + var(--mouth)*.85);pointer-events:none}
+.va .va-badge{position:absolute;z-index:4;left:10px;bottom:10px;background:rgba(8,10,24,.78);color:#fff;padding:5px 10px;border-radius:999px;font-size:12px;letter-spacing:.02em}
+.va .va-dots{position:absolute;z-index:4;right:12px;top:10px;display:none;gap:4px}
+.va[data-state=thinking] .va-dots{display:flex}
+.va .va-dots i{width:8px;height:8px;border-radius:50%;background:#d9b3ff;animation:va-dot 1s infinite}
+.va .va-dots i:nth-child(2){animation-delay:.18s}.va .va-dots i:nth-child(3){animation-delay:.36s}
+@keyframes va-dot{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){.va img,.va .va-dots i{animation:none!important}.va.va-blink .va-lid{animation:none}}
+.va.va-reduced img,.va.va-reduced .va-dots i{animation:none!important}
+/* Picture-in-picture caption, MattyJacks/GiveGigs style */
+.va[data-state=talking] img{animation:va-talk .55s ease-in-out infinite}
+@keyframes va-talk{0%,100%{transform:scale(1.045) translateY(0) rotate(-.4deg)}50%{transform:scale(1.055) translateY(-.9%) rotate(.4deg)}}
+.va .va-caption{position:absolute;z-index:5;left:8px;right:8px;bottom:38px;text-align:center;font-weight:700;font-size:clamp(15px,4.5vw,21px);line-height:1.25;color:#fff;text-shadow:0 2px 8px #000,0 0 2px #000;pointer-events:none}
+.va .va-caption .w{opacity:.55;transition:opacity .12s,color .12s,transform .12s;display:inline-block}
+.va .va-caption .w.on{opacity:1;color:#ffe45e;transform:scale(1.12)}
+.va .va-caption .w.done{opacity:.92}
+.va.va-reduced .va-caption .w{transition:none;transform:none}

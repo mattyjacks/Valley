@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Valley Forever — animated avatar</title>
+<link rel="stylesheet" href="valley-avatar.css">
+<style>body{font-family:system-ui;background:#0b1020;color:#fff;display:grid;place-items:center;min-height:100vh;margin:0}
+main{text-align:center;padding:24px}button{margin:4px;padding:10px 14px;border-radius:999px;border:0;cursor:pointer}</style>
+</head><body><main><h1>Valley Forever</h1><div id="avatar"></div>
+<p><button data-s="idle">Idle</button><button data-s="listening">Listening</button>
+<button data-s="thinking">Thinking</button><button data-s="happy">Happy</button>
+<button id="talk">Speak (TTS lip-sync)</button><button id="rm">Reduced motion</button></p>
+<script src="valley-avatar.js"></script><script>
+const a=ValleyAvatar.mount(document.getElementById('avatar'),{src:'valley-avatar.webp'});
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>a.setState(b.dataset.s));
+document.getElementById('talk').onclick=()=>a.speak('Hi, I am Valley, your AI companion. Valley Forever.');
+document.getElementById('rm').onclick=()=>document.getElementById('avatar').classList.toggle('va-reduced');
+const q=new URLSearchParams(location.search); if(q.get('state'))a.setState(q.get('state'));
+if(q.get('mouth')){a.setState('talking');a.setMouth(parseFloat(q.get('mouth')));}
+</script></main></body></html>
