@@ -52,13 +52,36 @@ jobs:
         if: matrix.os == 'ubuntu-latest'
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y ./dist/*.deb
+          # Fresh-Ubuntu simulation: wipe apt lists, installer must recover.
+          sudo rm -rf /var/lib/apt/lists/*
+          sh scripts/install-ubuntu.sh "$(ls dist/*.deb)"
           valley version
           test -x "/opt/Valley Forever/valley-forever"
+          test "$(stat -c '%U:%a' '/opt/Valley Forever/chrome-sandbox')" = "root:4755"
+          test -f /etc/apparmor.d/valley-forever
+          # GUI launch test under Xvfb: must stay alive, no SIGTRAP.
+          sudo apt-get install -y xvfb
+          VALLEY_CI_XVFB=1 timeout 25 xvfb-run -a "/opt/Valley Forever/valley-forever" > /tmp/valley-gui.log 2>&1 &
+          GUI_PID=$!
+          sleep 15
+          kill -0 $GUI_PID
+          ! grep -qi "sigtrap\|trace/breakpoint" /tmp/valley-gui.log
+          kill $GUI_PID || true
+          cat /tmp/valley-gui.log
           chmod +x dist/*.AppImage
           ./dist/*.AppImage --appimage-extract > /dev/null
           ./squashfs-root/resources/cli/valley version
+          # AppImage GUI launch (CI-only --no-sandbox: AppImage mount cannot
+          # present root-owned setuid sandbox; deb is primary on Ubuntu).
+          VALLEY_CI_XVFB=1 timeout 25 xvfb-run -a ./dist/*.AppImage --no-sandbox > /tmp/valley-appimage.log 2>&1 &
+          APP_PID=$!
+          sleep 15
+          kill -0 $APP_PID
+          ! grep -qi "sigtrap\|trace/breakpoint" /tmp/valley-appimage.log
+          kill $APP_PID || true
+          cat /tmp/valley-appimage.log
           rm -rf squashfs-root
+          cp scripts/install-ubuntu.sh dist/ValleyForever-Ubuntu-Install.sh
       - uses: actions/upload-artifact@v4
         with:
           name: valley-${{ matrix.os }}
@@ -66,6 +89,7 @@ jobs:
             desktop/dist/*.exe
             desktop/dist/*.deb
             desktop/dist/*.AppImage
+            desktop/dist/*.sh
           if-no-files-found: error
   release:
     needs: build
@@ -78,7 +102,7 @@ jobs:
         with: { path: artifacts, merge-multiple: true }
       - name: Checksums and notes
         run: |
-          VERSION=$(python3 -c "import json;print(json.load(open('desktop/package.json'))['version'])")
+          VERSION=$(python3 -c "import json;d=json.load(open('desktop/package.json'));print(d.get('valleyDisplayVersion',d['version']))")
           export VERSION
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
           cd artifacts && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt

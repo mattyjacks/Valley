@@ -1,10 +1,15 @@
 'use strict';
 const assert = require('assert');
 const crypto = require('crypto');
-const { compareVersion, pickAsset, verifyManifestSignature } = require('./updater');
+const { compareVersion, displayVersion, pickAsset, verifyManifestSignature } = require('./updater');
 assert(compareVersion('1.4.1', '1.4.0') > 0);
 assert(compareVersion('1.4.20', '1.4.2') > 0);
 assert.strictEqual(compareVersion('v1.4.1', '1.4.1'), 0);
+assert(compareVersion('1.4.3.1', '1.4.3') > 0);
+assert(compareVersion('1.4.3-1', '1.4.3') > 0);
+assert(compareVersion('1.4.4', '1.4.3.1') > 0);
+assert.strictEqual(displayVersion('1.4.3-1'), '1.4.3.1');
+assert.strictEqual(displayVersion('1.4.3.1'), '1.4.3.1');
 const assets = [{name:'ValleyForever-1.4.1-amd64.deb'},{name:'ValleyForever-1.4.1-x86_64.AppImage'},{name:'ValleyForever-Setup-1.4.1.exe'}];
 assert.strictEqual(pickAsset(assets,'linux',{}).name.endsWith('.deb'), true);
 assert.strictEqual(pickAsset(assets,'linux',{APPIMAGE:'/x'}).name.endsWith('.AppImage'), true);

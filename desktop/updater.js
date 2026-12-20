@@ -20,12 +20,17 @@ const RELEASES_API = 'https://api.github.com/repos/mattyjacks/Valley/releases/la
 const UPDATE_PUBLIC_KEY_PEM = process.env.VALLEY_UPDATE_PUBLIC_KEY || '';
 
 function parseVersion(v) {
-  const m = String(v || '').replace(/^v/, '').match(/^(\d+)\.(\d+)\.(\d+)/);
-  return m ? [Number(m[1]), Number(m[2]), Number(m[3])] : [0, 0, 0];
+  // Four-part display versions (1.4.3.1) map to internal semver 1.4.3-1.
+  const m = String(v || '').replace(/^v/, '').match(/^(\d+)\.(\d+)\.(\d+)(?:[.\-](\d+))?/);
+  return m ? [Number(m[1]), Number(m[2]), Number(m[3]), Number(m[4] || 0)] : [0, 0, 0, 0];
+}
+function displayVersion(v) {
+  const p = parseVersion(v);
+  return p[3] ? p.join('.') : p.slice(0, 3).join('.');
 }
 function compareVersion(a, b) {
   const x = parseVersion(a), y = parseVersion(b);
-  for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] - y[i];
+  for (let i = 0; i < 4; i++) if (x[i] !== y[i]) return x[i] - y[i];
   return 0;
 }
 function pickAsset(assets, platform, env) {
@@ -78,7 +83,7 @@ function verifyManifestSignature(manifestText, signatureB64, publicKeyPem) {
 
 function createUpdater(deps) {
   const { app, loadSettings, saveSettings, onStatus } = deps;
-  const currentVersion = app.getVersion();
+  const currentVersion = displayVersion(app.getVersion());
   let status = { state: 'idle', currentVersion, northStar: '1.4.20',
     message: `Valley ${currentVersion}. Updates check automatically.` };
   let timer = null;
@@ -197,4 +202,4 @@ function createUpdater(deps) {
     status: () => status, currentVersion };
 }
 
-module.exports = { createUpdater, parseVersion, compareVersion, pickAsset, verifyManifestSignature };
+module.exports = { createUpdater, parseVersion, displayVersion, compareVersion, pickAsset, verifyManifestSignature };

@@ -5,13 +5,30 @@
 // menu (consent), token required, token file readable only by local user.
 const { app, BrowserWindow, Menu, Tray, nativeImage, dialog, shell, ipcMain, safeStorage, screen, globalShortcut } = require('electron');
 const { createPet } = require('./pet/pet');
-const { createUpdater } = require('./updater');
+const { createUpdater, displayVersion } = require('./updater');
 const valleyAuth = require('./auth');
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const { execFile, spawn } = require('child_process');
+
+// Linux integrated-GPU fallback (Ubuntu 26.04 SIGTRAP fix): opt-in env,
+// CI/Xvfb software path, and auto-disable after a recorded GPU crash.
+try {
+  const gpuMarker = require('path').join(app.getPath('userData'), 'gpu-crash.marker');
+  if (process.env.VALLEY_DISABLE_GPU === '1' || process.env.VALLEY_CI_XVFB === '1' ||
+      require('fs').existsSync(gpuMarker)) app.disableHardwareAcceleration();
+  app.on('gpu-process-crashed', () => {
+    try { require('fs').mkdirSync(require('path').dirname(gpuMarker), { recursive: true });
+      require('fs').writeFileSync(gpuMarker, new Date().toISOString()); } catch {}
+  });
+  app.on('child-process-gone', (e, d) => {
+    if (d && d.type === 'GPU') { try {
+      require('fs').mkdirSync(require('path').dirname(gpuMarker), { recursive: true });
+      require('fs').writeFileSync(gpuMarker, new Date().toISOString()); } catch {} }
+  });
+} catch {}
 
 const HOME_URL = process.env.VALLEY_URL || 'http://127.0.0.1:8765';
 const API_PORT = 8766;
@@ -66,8 +83,8 @@ function setVoiceMuted(muted) {
 function toggleVoiceMute() { return setVoiceMuted(!voiceMuted()); }
 function updateStatus() {
   return updater ? updater.status()
-    : { state: 'idle', currentVersion: app.getVersion(), northStar: '1.4.20',
-        message: 'Valley ' + app.getVersion() };
+    : { state: 'idle', currentVersion: displayVersion(app.getVersion()), northStar: '1.4.20',
+        message: 'Valley ' + displayVersion(app.getVersion()) };
 }
 function refreshChrome() { try { buildMenu(); } catch {} try { rebuildTrayMenu(); } catch {} }
 function injectStatusBar() {
