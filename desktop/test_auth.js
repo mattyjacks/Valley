@@ -1,5 +1,5 @@
 const http=require('http'); const fs=require('fs'); const os=require('os'); const path=require('path');
-const auth=require('../electron-app/auth');
+const auth=require('./auth');
 (async()=>{
   const srv=http.createServer((req,res)=>{
     if(req.headers.authorization==='Bearer givegigs-goodkey'){res.writeHead(200,{'Content-Type':'application/json'});res.end(JSON.stringify({agent:{name:'TestAgent',scopes:['read']}}));}

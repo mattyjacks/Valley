@@ -5,12 +5,12 @@ API key only setup, local + cloud, casual/business modes, super
 token-efficient, local SLM with resource governor.
 See VALLEY-FOREVER-PROTOCOL.md, NANOCLAW-BASE.md, local-cloud-hybrid.md.
 
-## Current release: v1.4.3.1
+## Current release: v1.4.3.2
 
 Download: https://givegigs.com/valley or
 https://github.com/mattyjacks/Valley/releases/latest
 
-Four-part display version 1.4.3.1 (internal semver 1.4.3-1), climbing patch
+Four-part display version 1.4.3.2 (internal semver 1.4.3-2), climbing patch
 by patch toward the 1.4.20 North Star permanent self-updating release.
 
 ### Fresh Ubuntu, one download
@@ -30,8 +30,25 @@ SIGTRAP crash from Ubuntu's unprivileged-userns restriction. The AppImage
 cannot install that profile and is sandbox-limited on those releases.
 
 Windows: Setup installer or Portable from the same release. First run on
-every platform: log in on GiveGigs.com or paste a GiveGigs API key. No Edge,
-no Microsoft/Google sign-in, ever.
+every platform: GiveGigs OAuth, email + password, or paste a GiveGigs API
+key (password is sent once over HTTPS and never stored). No Edge, no
+Microsoft/Google sign-in, ever.
+
+### Uninstall (Ubuntu)
+
+In-app: Valley Forever menu > Uninstall Valley Forever (Ubuntu), or
+`valley uninstall` (keep settings) / `valley uninstall --purge` (delete
+settings and saved credential too), or download
+`ValleyForever-Ubuntu-Uninstall.sh` from the release and run it. It stops
+Valley, removes the package, autostart, CLI links, and AppArmor profile.
+
+### Video calls + Micro Money
+
+Menu > Video call with Valley: real-time camera/mic call (permission only
+after you press Start, nothing recorded, audio-only fallback, low-CPU pose
+video). Talk to Valley spends Micro Money: 1,000,000 mM = $1, $5/hour =
+5,000,000 mM/hour metered per second, $100 max pack, $250 balance cap.
+Stripe sells Micro Money only; everything Shopify-allowed stays on Shopify.
 
 ### What is in it
 

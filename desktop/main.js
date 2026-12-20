@@ -3,7 +3,7 @@
 // WebGL, gamepad, keyboard, DevTools (F12) all native Chromium.
 // Automation API: localhost only, OFF by default, user toggles it in the
 // menu (consent), token required, token file readable only by local user.
-const { app, BrowserWindow, Menu, Tray, nativeImage, dialog, shell, ipcMain, safeStorage, screen, globalShortcut } = require('electron');
+const { app, BrowserWindow, Menu, Tray, nativeImage, dialog, shell, ipcMain, safeStorage, screen, globalShortcut, session } = require('electron');
 const { createPet } = require('./pet/pet');
 const { createUpdater, displayVersion } = require('./updater');
 const valleyAuth = require('./auth');
@@ -349,6 +349,7 @@ function rebuildTrayMenu() {
     { label: updateStatus().message, enabled: false },
     { label: 'Open Valley Forever', click: showWindow },
     { label: 'Desktop pet: show / hide', click: () => pet && pet.toggle() },
+    { label: 'Video call with Valley', click: () => openCallWindow() },
     { label: voiceMuted() ? 'Unmute Valley voice (Ctrl+Shift+M)' : 'Mute Valley voice (Ctrl+Shift+M)',
       click: () => toggleVoiceMute() },
     { label: 'Check for updates now', click: async () => { if (updater) await updater.checkAndStage(); refreshChrome(); injectStatusBar(); } },
@@ -382,6 +383,8 @@ function buildMenu() {
       { label: 'GiveGigs Games', click: () => win && win.loadURL('https://games.givegigs.com') },
       { label: 'GiveGigs account (login / API key)...', click: () => openFirstRun(true) },
       { label: 'Desktop pet: show / hide (Ctrl+Shift+V)', click: () => pet && pet.toggle() },
+      { label: 'Video call with Valley (Micro Money)', click: () => openCallWindow() },
+      { label: 'Uninstall Valley Forever (Ubuntu)...', click: () => uninstallValley() },
       { label: voiceMuted() ? 'Unmute Valley voice' : 'Mute Valley voice',
         accelerator: 'CmdOrCtrl+Shift+M', click: () => toggleVoiceMute() },
       { label: updateStatus().message, enabled: false },
@@ -424,6 +427,73 @@ function buildMenu() {
 }
 
 
+
+// ---- Media permissions: allowlist only (v1.4.3.2) ------------------------
+// Camera/mic only for our own call window and local backend origin.
+// Everything else (notifications, geolocation, midi, usb, serial, hid,
+// clipboard-read, fullscreen from remote pages) is denied by default.
+function installPermissionHandlers() {
+  const allowedOrigin = (url) => {
+    try { const u = new URL(url);
+      return u.protocol === 'file:' || u.hostname === '127.0.0.1' || u.hostname === 'localhost';
+    } catch { return false; }
+  };
+  session.defaultSession.setPermissionRequestHandler((wc, permission, cb, details) => {
+    const url = (details && details.requestingUrl) || wc.getURL();
+    const ownWindow = (callWin && !callWin.isDestroyed() && wc.id === callWin.webContents.id) ||
+      (pet && pet.webContentsId && wc.id === pet.webContentsId());
+    if (permission === 'media' && ownWindow && allowedOrigin(url)) return cb(true);
+    return cb(false);
+  });
+  session.defaultSession.setPermissionCheckHandler((wc, permission, origin) => {
+    if (permission === 'media') return allowedOrigin(origin || '');
+    return false;
+  });
+  // Block remote navigation hijacking the app window; external links go to browser.
+  app.on('web-contents-created', (e, contents) => {
+    contents.on('will-navigate', (ev, url) => {
+      try { const u = new URL(url);
+        if (!['file:', 'http:', 'https:'].includes(u.protocol)) ev.preventDefault();
+      } catch { ev.preventDefault(); }
+    });
+  });
+}
+let callWin = null;
+function openCallWindow() {
+  if (callWin && !callWin.isDestroyed()) { callWin.show(); callWin.focus(); return { ok: true }; }
+  callWin = new BrowserWindow({ width: 980, height: 820, title: 'Valley Forever - Video Call',
+    icon: ICON_PATH, backgroundColor: '#0b0b12', skipTaskbar: false, show: true, center: true,
+    webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true,
+      preload: path.join(__dirname, 'preload.js') } });
+  callWin.on('closed', () => { callWin = null; });
+  callWin.loadFile(path.join(__dirname, 'call.html'));
+  return { ok: true };
+}
+ipcMain.handle('valley:open-call', () => openCallWindow());
+// ---- Ubuntu uninstaller (v1.4.3.2) ---------------------------------------
+async function uninstallValley() {
+  if (process.platform !== 'linux') {
+    await dialog.showMessageBox(win, { message: 'On Windows, uninstall Valley Forever from Settings > Apps > Valley Forever.' });
+    return { ok: false, error: 'windows-settings' };
+  }
+  const r = await dialog.showMessageBox(win, { type: 'warning', title: 'Uninstall Valley Forever?',
+    message: 'Remove Valley Forever from this Ubuntu machine?',
+    detail: 'Keep settings lets a reinstall restore your account, pet, and mute choices. Purge deletes settings and the saved GiveGigs credential too.',
+    buttons: ['Cancel', 'Uninstall, keep settings', 'Uninstall and purge settings'],
+    defaultId: 0, cancelId: 0 });
+  if (r.response === 0) return { ok: false, error: 'cancelled' };
+  const mode = r.response === 2 ? '--purge' : '--keep';
+  const script = app.isPackaged
+    ? path.join(process.resourcesPath, 'scripts', 'uninstall-ubuntu.sh')
+    : path.join(__dirname, 'scripts', 'uninstall-ubuntu.sh');
+  // Detached so it survives this app quitting; sudo prompt happens in script.
+  try { spawn('sh', [script, mode, '--yes'], { detached: true, stdio: 'ignore' }).unref(); }
+  catch (e) { return { ok: false, error: String(e) }; }
+  setTimeout(() => { shuttingOff = true; app.quit(); }, 800);
+  return { ok: true, mode };
+}
+ipcMain.handle('valley:uninstall', () => uninstallValley());
+
 // ---- First-run GiveGigs account setup ------------------------------------
 // Prompt on first run: log in on GiveGigs.com in the browser, or paste a
 // GiveGigs API key. Key is validated (GET /api/ai/me) before storage in
@@ -437,14 +507,18 @@ function openFirstRun(force) {
     width: 640, height: 720, title: 'Valley Forever - Connect GiveGigs',
     icon: ICON_PATH, backgroundColor: '#0b0b12', skipTaskbar: false,
     show: true, center: true,
-    webPreferences: { contextIsolation: true, nodeIntegration: false,
+    webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true,
       preload: path.join(__dirname, 'preload.js') },
   });
   firstRunWin.on('closed', () => { firstRunWin = null; });
   firstRunWin.loadFile(path.join(__dirname, 'first-run.html'));
 }
 function authSenderOk(e) {
-  try { return e.senderFrame.url.includes('first-run.html'); } catch { return false; }
+  try {
+    if (!firstRunWin || firstRunWin.isDestroyed() || e.sender.id !== firstRunWin.webContents.id) return false;
+    const u = new URL(e.senderFrame.url);
+    return u.protocol === 'file:' && decodeURIComponent(u.pathname).endsWith('/first-run.html');
+  } catch { return false; }
 }
 ipcMain.handle('auth:status', (e) => authSenderOk(e) ? authStatus() : { configured: false });
 ipcMain.handle('auth:open-login', async (e) => {
@@ -459,6 +533,35 @@ ipcMain.handle('auth:save-key', async (e, key) => {
   const meta = valleyAuth.saveCredential(app.getPath('userData'), key, safeStorage, v.identity);
   setTimeout(() => { if (firstRunWin) firstRunWin.close(); if (!win) createWindow(); else showWindow(); }, 900);
   return { ok: true, identity: v.identity, storage: meta.storage };
+});
+let pendingPkce = null;
+try { app.setAsDefaultProtocolClient('valleyforever'); } catch {}
+async function handleOAuthCallback(urlStr) {
+  try {
+    const u = new URL(urlStr);
+    if (u.protocol !== 'valleyforever:' || !pendingPkce) return;
+    if (u.searchParams.get('state') !== pendingPkce.state) return;
+    const code = u.searchParams.get('code'); if (!code) return;
+    const r = await valleyAuth.exchangeOAuthCode(code, pendingPkce.verifier);
+    pendingPkce = null;
+    if (r.ok) { valleyAuth.saveCredential(app.getPath('userData'), r.token, safeStorage, r.identity);
+      if (firstRunWin) firstRunWin.close(); if (!win) createWindow(); else showWindow(); }
+  } catch {}
+}
+app.on('open-url', (e, url) => { e.preventDefault(); handleOAuthCallback(url); });
+ipcMain.handle('auth:open-oauth', async (e) => {
+  if (!authSenderOk(e)) return { ok: false, error: 'Blocked.' };
+  pendingPkce = valleyAuth.pkcePair();
+  await shell.openExternal(valleyAuth.oauthAuthorizeUrl(pendingPkce));
+  return { ok: true };
+});
+ipcMain.handle('auth:login-password', async (e, email, password) => {
+  if (!authSenderOk(e)) return { ok: false, error: 'Blocked.' };
+  const r = await valleyAuth.loginWithPassword(email, password);
+  if (!r.ok) return r;
+  const meta = valleyAuth.saveCredential(app.getPath('userData'), r.token, safeStorage, r.identity);
+  setTimeout(() => { if (firstRunWin) firstRunWin.close(); if (!win) createWindow(); else showWindow(); }, 900);
+  return { ok: true, identity: r.identity, storage: meta.storage, method: r.method };
 });
 ipcMain.handle('auth:skip', (e) => {
   if (!authSenderOk(e)) return { ok: false };
@@ -485,7 +588,7 @@ async function createWindow() {
     skipTaskbar: false,
     show: true,
     center: true,
-    webPreferences: { contextIsolation: true, nodeIntegration: false,
+    webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true,
       preload: path.join(__dirname, 'preload.js') },
   });
   win.webContents.on('console-message', (e, level, message) => {
@@ -536,10 +639,12 @@ if (process.argv.includes('--valley-admin-helper')) {
   else {
     app.on('second-instance', (e, argv) => {
       if (argv.includes('--shut-off')) shutOffEverything();
+      else if (argv.some(a => a.startsWith('valleyforever://'))) handleOAuthCallback(argv.find(a => a.startsWith('valleyforever://')));
       else if (argv.includes('--pet')) { initPet(); pet.toggle(); }
       else showWindow();
     });
     app.whenReady().then(async () => {
+      installPermissionHandlers();
       updater = createUpdater({ app, loadSettings, saveSettings,
         onStatus: () => { refreshChrome(); injectStatusBar();
           if (pet && pet.syncUpdate) pet.syncUpdate(updateStatus()); } });

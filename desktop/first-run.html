@@ -23,7 +23,12 @@
   GiveGigs website, or paste an API key you already have. Your key is
   validated with GiveGigs, then stored encrypted in your operating system
   keychain. It never leaves this computer except to GiveGigs itself.</p>
-  <button class="primary" id="login">Log in on GiveGigs.com</button>
+  <button class="primary" id="oauth">Log in with GiveGigs (OAuth)</button>
+  <button class="ghost" id="login">Log in on GiveGigs.com in browser</button>
+  <p class="or">Or use your GiveGigs email and password (sent once over HTTPS, never stored):</p>
+  <input id="email" type="email" placeholder="you@example.com" autocomplete="username" spellcheck="false">
+  <input id="password" type="password" placeholder="Password" autocomplete="current-password">
+  <button class="primary" id="pwlogin">Log in with email and password</button>
   <p class="or">After logging in, generate an API key in your dashboard, then paste it here:</p>
   <input id="key" type="password" placeholder="givegigs-..." autocomplete="off" spellcheck="false">
   <button class="primary" id="save">Validate and save</button>
@@ -36,12 +41,24 @@
 <script>
   const msg = document.getElementById('msg');
   const show = (t, cls) => { msg.textContent = t; msg.className = cls || ''; };
+  document.getElementById('oauth').onclick = async () => {
+    const r = await window.valleyAuth.openOAuth();
+    show(r.ok ? 'GiveGigs OAuth opened in your browser. Approve there to connect Valley Forever.' : (r.error||'OAuth unavailable yet. Use email/password or an API key.'), r.ok?'':'err');
+  };
+  document.getElementById('pwlogin').onclick = async () => {
+    const email=document.getElementById('email').value;
+    const pwEl=document.getElementById('password'); const password=pwEl.value; pwEl.value='';
+    show('Logging in with GiveGigs...');
+    const r = await window.valleyAuth.loginPassword(email, password);
+    if (r.ok) show('Connected. Starting Valley Forever...', 'ok');
+    else show(r.error || 'Login failed.', 'err');
+  };
   document.getElementById('login').onclick = async () => {
     await window.valleyAuth.openLogin();
     show('GiveGigs opened in your browser. Log in, generate an API key in your dashboard, and paste it above.');
   };
   document.getElementById('save').onclick = async () => {
-    const key = document.getElementById('key').value;
+    const keyEl=document.getElementById('key'); const key=keyEl.value; keyEl.value='';
     show('Validating with GiveGigs...');
     const r = await window.valleyAuth.saveKey(key);
     if (r.ok) show('Connected' + (r.identity && r.identity.name ? ' as ' + r.identity.name : '') + '. Starting Valley Forever...', 'ok');

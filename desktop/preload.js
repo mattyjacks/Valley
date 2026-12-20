@@ -11,6 +11,8 @@ contextBridge.exposeInMainWorld('valleyAuth', {
   status: () => ipcRenderer.invoke('auth:status'),
   openLogin: () => ipcRenderer.invoke('auth:open-login'),
   saveKey: (key) => ipcRenderer.invoke('auth:save-key', key),
+  loginPassword: (email, password) => ipcRenderer.invoke('auth:login-password', email, password),
+  openOAuth: () => ipcRenderer.invoke('auth:open-oauth'),
   skip: () => ipcRenderer.invoke('auth:skip'),
 });
 contextBridge.exposeInMainWorld('valleyDesktop', {
@@ -21,5 +23,7 @@ contextBridge.exposeInMainWorld('valleyDesktop', {
   checkUpdates: () => ipcRenderer.invoke('valley:update-check'),
   installUpdate: () => ipcRenderer.invoke('valley:update-install'),
   rollbackUpdate: () => ipcRenderer.invoke('valley:update-rollback'),
+  openCall: () => ipcRenderer.invoke('valley:open-call'),
+  uninstall: () => ipcRenderer.invoke('valley:uninstall'),
   onVoiceMuted: (fn) => ipcRenderer.on('valley:voice-muted', (e, v) => fn(v)),
 });

@@ -226,13 +226,13 @@ async function setMode(m){let r=await fetch('/api/resource-mode',{method:'POST',
 headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:m})});
 mode.textContent=r.ok?'Mode set: '+m:'Bridge offline, mode unchanged on desktop';loadMode()}
 async function saveKey(){let k=key.value.trim();if(!k){keymsg.textContent='Paste a key first.';return}
-localStorage.setItem('givegigs_api_key',k);key.value='';
+window._ggKey=k;key.value='';
 try{let r=await fetch('https://givegigs.com/api/ai/me',{headers:{Authorization:'Bearer '+k}});
-keymsg.textContent=r.ok?'Verified with GiveGigs. Light mode ready.':'GiveGigs returned '+r.status+'. Key saved on device; check it is valid.'}
-catch(e){keymsg.textContent='Saved on device. Could not reach givegigs.com to verify.'}}
-function forgetKey(){localStorage.removeItem('givegigs_api_key');keymsg.textContent='Key removed from this device.'}
+keymsg.textContent=r.ok?'Verified with GiveGigs. Light mode ready (key kept in memory only).':'GiveGigs returned '+r.status+'. Check the key is valid.'}
+catch(e){keymsg.textContent='Could not reach givegigs.com to verify. Key kept in memory only.'}}
+function forgetKey(){window._ggKey=null;localStorage.removeItem('givegigs_api_key');keymsg.textContent='Key removed from this device.'}
 async function chat(){let m=msg.value.trim();if(!m)return;reply.textContent='thinking...';
-let k=localStorage.getItem('givegigs_api_key');
+let k=window._ggKey||null;
 // 1) Cloud first in Light: GiveGigs compute chat if available for this key.
 if(k){try{let r=await fetch('https://givegigs.com/api/ai/chat',{method:'POST',
 headers:{'Content-Type':'application/json',Authorization:'Bearer '+k},

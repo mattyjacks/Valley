@@ -13,7 +13,7 @@
     "dist:win": "electron-builder --win portable nsis",
     "dist:linux": "electron-builder --linux AppImage deb"
   },
-  "version": "1.4.3-1",
+  "version": "1.4.3-2",
   "productName": "Valley Forever",
   "author": {
     "name": "MattyJacks",
@@ -32,7 +32,9 @@
       "icon.png",
       "cli/**",
       "pet/**",
-      "updater.js"
+      "updater.js",
+      "call.html",
+      "micromoney.js"
     ],
     "extraResources": [
       {
@@ -46,6 +48,10 @@
       {
         "from": "build/valley-forever.apparmor",
         "to": "apparmor/valley-forever"
+      },
+      {
+        "from": "scripts",
+        "to": "scripts"
       }
     ],
     "win": {
@@ -55,13 +61,13 @@
       ],
       "icon": "icon.png",
       "requestedExecutionLevel": "asInvoker",
-      "artifactName": "ValleyForever-${target}-1.4.3.1.${ext}"
+      "artifactName": "ValleyForever-${target}-1.4.3.2.${ext}"
     },
     "portable": {
-      "artifactName": "ValleyForever-Portable-1.4.3.1.${ext}"
+      "artifactName": "ValleyForever-Portable-1.4.3.2.${ext}"
     },
     "nsis": {
-      "artifactName": "ValleyForever-Setup-1.4.3.1.${ext}",
+      "artifactName": "ValleyForever-Setup-1.4.3.2.${ext}",
       "oneClick": false,
       "perMachine": false,
       "allowElevation": false,
@@ -79,7 +85,7 @@
       ],
       "icon": "icon.png",
       "category": "Utility",
-      "artifactName": "ValleyForever-1.4.3.1-${arch}.${ext}",
+      "artifactName": "ValleyForever-1.4.3.2-${arch}.${ext}",
       "synopsis": "Valley Forever AI companion by MattyJacks",
       "description": "Valley Forever desktop companion. First run: log in on GiveGigs.com or paste a GiveGigs API key. Requires python3 for the bundled local backend.",
       "maintainer": "MattyJacks <ai@givegigs.com>"
@@ -135,5 +141,5 @@
   "bin": {
     "valley": "cli/valley.py"
   },
-  "valleyDisplayVersion": "1.4.3.1"
+  "valleyDisplayVersion": "1.4.3.2"
 }

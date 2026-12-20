@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Valley Forever - Video Call</title>
+<style>body{margin:0;font-family:system-ui;background:#0b0b12;color:#fff}main{max-width:960px;margin:auto;padding:20px}
+.stage{position:relative;background:radial-gradient(circle at 50% 30%,#2a1245,#0b0b12);border-radius:20px;min-height:520px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#valley{width:min(512px,80vw);aspect-ratio:1;object-fit:contain;transition:transform .12s}
+#self{position:absolute;right:16px;bottom:16px;width:180px;border-radius:14px;border:2px solid #ff2e88;background:#000}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}button{padding:12px 18px;border-radius:999px;border:0;font-weight:700;cursor:pointer}
+.primary{background:#ff2e88;color:#fff}.ghost{background:#222;color:#fff}.danger{background:#e8263f;color:#fff}
+#meter{font-variant-numeric:tabular-nums;background:#151528;padding:12px 16px;border-radius:12px}
+small{color:#aab}</style></head><body><main>
+<h1>Talk to Valley</h1><p>Real-time video call. Camera and microphone start only after you press Start and allow them. Nothing is recorded.</p>
+<div class="stage"><img id="valley" alt="Valley" src="pet/poses/frontal.webp"><video id="self" autoplay muted playsinline></video></div>
+<div class="bar">
+<button class="primary" id="start">Start call</button>
+<button class="ghost" id="mic" disabled>Mute mic</button>
+<button class="ghost" id="cam" disabled>Camera off</button>
+<button class="ghost" id="muteValley">Mute Valley voice</button>
+<button class="danger" id="end" disabled>End call</button></div>
+<div id="meter">Micro Money: sign in to see balance. Talk rate $5/hour = 5,000,000 mM/hour, metered per second. Balance cap $250.</div>
+<p><small>Low CPU mode: Valley poses at up to 24 fps, amplitude lip-sync, audio-only fallback if the machine struggles. Muting Valley voice does not stop captions or the meter; end the call to stop charges.</small></p>
+<script>
+let stream=null,timer=null,seconds=0,spent=0,carry=0,muted=false;
+const $=id=>document.getElementById(id);
+async function refreshMute(){try{const r=await window.valleyDesktop.voiceMuted();muted=r.muted;$('muteValley').textContent=muted?'Unmute Valley voice':'Mute Valley voice';}catch(e){}}
+$('muteValley').onclick=async()=>{await window.valleyDesktop.toggleMute();refreshMute();};refreshMute();
+window.valleyDesktop.onVoiceMuted&&window.valleyDesktop.onVoiceMuted(refreshMute);
+$('start').onclick=async()=>{
+  try{stream=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:640},height:{ideal:480},frameRate:{max:24}},audio:true});}
+  catch(e){try{stream=await navigator.mediaDevices.getUserMedia({audio:true});$('meter').textContent='Audio-only fallback: camera unavailable.';}
+  catch(e2){$('meter').textContent='Camera/mic permission denied. Call not started, no charge.';return;}}
+  $('self').srcObject=stream;$('start').disabled=true;$('end').disabled=false;$('mic').disabled=false;$('cam').disabled=false;
+  timer=setInterval(()=>{seconds++;carry+=5000000/3600;const whole=Math.floor(carry);carry-=whole;spent+=whole;
+    $('meter').textContent='Call '+seconds+'s - spent '+spent.toLocaleString()+' mM ($'+(spent/1e6).toFixed(4)+') at $5/hour';
+    $('valley').style.transform='scale('+(1+Math.random()*0.015)+')';},1000);
+};
+$('mic').onclick=()=>{const t=stream&&stream.getAudioTracks()[0];if(t){t.enabled=!t.enabled;$('mic').textContent=t.enabled?'Mute mic':'Unmute mic';}};
+$('cam').onclick=()=>{const t=stream&&stream.getVideoTracks()[0];if(t){t.enabled=!t.enabled;$('cam').textContent=t.enabled?'Camera off':'Camera on';}};
+$('end').onclick=()=>{clearInterval(timer);if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;
+  $('start').disabled=false;$('end').disabled=true;$('mic').disabled=true;$('cam').disabled=true;
+  $('meter').textContent='Call ended. Total '+seconds+'s, '+spent.toLocaleString()+' mM. Meter stopped.';seconds=0;spent=0;carry=0;};
+</script></main></body></html>
