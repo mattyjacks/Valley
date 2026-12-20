@@ -1,0 +1,75 @@
+name: Release Valley Forever
+# Publishes Windows + Ubuntu binaries with the built-in GITHUB_TOKEN.
+# No gh auth, no manual upload, no secret-scanning prompts:
+# push a version bump (desktop/package.json), push a v* tag, or run manually.
+on:
+  push:
+    branches: [main]
+    paths: ["desktop/**", ".github/workflows/release.yml", "releases/**"]
+    tags: ["v*"]
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: release
+  cancel-in-progress: false
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            cmd: npx electron-builder --win portable nsis --publish never
+          - os: ubuntu-latest
+            cmd: npx electron-builder --linux AppImage deb --publish never
+    runs-on: ${{ matrix.os }}
+    defaults: { run: { working-directory: desktop } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Generate binary art missing from UTF-8 snapshot pushes
+        run: |
+          python -m pip install --quiet pillow || true
+          python scripts/make-icon.py
+      - name: CLI smoke test
+        run: |
+          python cli/valley.py version
+          python cli/valley.py help
+      - run: npm install --no-audit --no-fund
+      - name: Build installers
+        run: ${{ matrix.cmd }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: valley-${{ matrix.os }}
+          path: |
+            desktop/dist/*.exe
+            desktop/dist/*.deb
+            desktop/dist/*.AppImage
+          if-no-files-found: error
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: artifacts, merge-multiple: true }
+      - name: Checksums and notes
+        run: |
+          VERSION=$(python3 -c "import json;print(json.load(open('desktop/package.json'))['version'])")
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          cd artifacts && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt
+          NOTES="../releases/v$VERSION/RELEASE-NOTES-v$VERSION.md"
+          if [ -f "$NOTES" ]; then cp "$NOTES" ../notes.md;
+          else printf '# Valley Forever v%s\n\nWindows installer/portable + Ubuntu deb/AppImage + valley CLI.\nFirst run: log in on GiveGigs.com or paste a GiveGigs API key.\nCLI: valley help | valley status | valley auth login | valley doctor\nFree relationships. Paid computation. DIE TRYING!!!\n' "$VERSION" > ../notes.md; fi
+      - name: Publish GitHub Release (creates tag, uploads binaries)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ env.VERSION }}
+          name: Valley Forever v${{ env.VERSION }}
+          body_path: notes.md
+          files: artifacts/*
+          fail_on_unmatched_files: true
