@@ -68,6 +68,8 @@ jobs:
           kill -0 $GUI_PID
           ! grep -qi "sigtrap\|trace/breakpoint" /tmp/valley-gui.log
           kill $GUI_PID || true
+          pkill -f valley-forever || true
+          sleep 3
           cat /tmp/valley-gui.log
           chmod +x dist/*.AppImage
           ./dist/*.AppImage --appimage-extract > /dev/null
@@ -77,10 +79,11 @@ jobs:
           VALLEY_CI_XVFB=1 timeout 25 xvfb-run -a ./dist/*.AppImage --no-sandbox > /tmp/valley-appimage.log 2>&1 &
           APP_PID=$!
           sleep 15
+          cat /tmp/valley-appimage.log
           kill -0 $APP_PID
           ! grep -qi "sigtrap\|trace/breakpoint" /tmp/valley-appimage.log
           kill $APP_PID || true
-          cat /tmp/valley-appimage.log
+          pkill -f valley-forever || true
           rm -rf squashfs-root
           cp scripts/install-ubuntu.sh dist/ValleyForever-Ubuntu-Install.sh
       - uses: actions/upload-artifact@v4
