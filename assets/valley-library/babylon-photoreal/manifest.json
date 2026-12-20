@@ -1,0 +1,1342 @@
+{
+  "pack_id": "valley-babylon-photoreal",
+  "version": 1,
+  "status": "partial_quota_paused",
+  "updated_at": "2026-12-20T01:07:00-05:00",
+  "canvas": {
+    "width": 512,
+    "height": 512,
+    "coordinate_space": "512x512, origin top-left, x right, y down"
+  },
+  "identity": "Adult 21, long dry straight blonde hair with center-parted fringe, glowing red almond eyes, no freckles ever, black gaming headset with mic boom, white leather buckle dog collar in BOTH casual and business outfits; photoreal-leaning semi-realistic mature rendering.",
+  "references": {
+    "drive_folder": "https://drive.google.com/drive/folders/1jgHnr5huHErFw0AFMLGV8pnbSWYoj2GA",
+    "drive_zip": "https://drive.google.com/file/d/16lQj_t04n5Ll_sjTpDlvUhq3NS5sVp9T/view",
+    "download_status": "downloaded_ok (102 zip entries / 97 images)",
+    "files_opened": [
+      "reference-manifest.json",
+      "canonical/valley-casual-canonical.webp",
+      "canonical/valley-business-canonical.webp",
+      "poses/valley_vast5_126_hearthands_waist.webp",
+      "poses/valley_vast5_013_waving_waist.webp",
+      "poses/existing-006.webp",
+      "poses/existing-007.webp",
+      "poses/existing-008.webp",
+      "poses/existing-009.webp",
+      "poses/existing-010.webp",
+      "poses/existing-012.webp",
+      "poses/existing-017.webp",
+      "poses/existing-018.webp",
+      "poses/existing-019.webp",
+      "poses/existing-021.webp",
+      "poses/existing-022.webp",
+      "poses/existing-023.webp",
+      "backgrounds/fantasy-castle-night.webp",
+      "backgrounds/scifi-neon-city-rain.webp",
+      "backgrounds/nature-cherry-blossom.webp",
+      "backgrounds/abstract-black-gold-waves.webp",
+      "repo:assets/valley-library/manifest.json",
+      "repo:assets/valley-library/QC-REPORT.md",
+      "repo:assets/valley-library/poses/pass/valley-pose-001-open-mouth-talking-one-hand-joyful.webp",
+      "repo:assets/valley-library/poses/pass/valley-pose-061-pointing-viewer-business.webp",
+      "repo:desktop/pet/poses/frontal.webp"
+    ],
+    "section_3_overrides": [
+      "canonical/valley-business-canonical.webp omits white collar; Section 3 wins \u2014 white collar mandatory in BOTH outfits.",
+      "poses/valley_vast5_* use an older off-model style; use Section 3 + canonical/existing-006..023 + valley-pose-001 as identity authority."
+    ]
+  },
+  "framing": {
+    "figure_top_y": 6,
+    "figure_bottom_y": 510,
+    "heart_bbox": null,
+    "heart_bbox_note": "pose-061 is business outfit (no belly heart). Casual heart_bbox will be measured from Tier 1 casual plates post-quota.",
+    "measured_from": "poses/pose-061-business-pointing-viewer.webp"
+  },
+  "expressions": [],
+  "poses": [
+    {
+      "id": "pose-061-business-pointing-viewer",
+      "file": "poses/pose-061-business-pointing-viewer.webp",
+      "gesture": "right-index-pointing-viewer-left-hand-hip",
+      "outfit": "business",
+      "bytes": 25662,
+      "sha256": "0ab0c25f3390376f3b0918a8925ab7ddeccc5a92f9df02e5f5eed9b44f91882c",
+      "webp_quality": 74,
+      "revision": 1,
+      "mouth_anchor": [
+        248,
+        165
+      ],
+      "eye_anchors": [
+        [
+          229,
+          118
+        ],
+        [
+          279,
+          126
+        ]
+      ],
+      "head_roll_deg": 9.09,
+      "skin_color": [
+        243,
+        212,
+        192
+      ],
+      "lip_color": [
+        186,
+        114,
+        104
+      ],
+      "visemes": [
+        {
+          "id": "rest",
+          "file": "poses/overlays/pose-061-viseme-rest.webp",
+          "box": [
+            215,
+            148,
+            67,
+            39
+          ],
+          "bytes": 958,
+          "sha256": "2c0c85a9280de0768a1c296c73047de084c8820722740a1ed3918bcd245a2a29",
+          "webp_quality": 74,
+          "over_hard_cap": false,
+          "source_layer": "desktop/pet/poses/frontal.webp"
+        },
+        {
+          "id": "slight",
+          "file": "poses/overlays/pose-061-viseme-slight.webp",
+          "box": [
+            215,
+            148,
+            67,
+            39
+          ],
+          "bytes": 938,
+          "sha256": "dc24cb511a2ae1fd1ad359b5cb87fa758e27c684ea5f8fe701fde683ced4e418",
+          "webp_quality": 74,
+          "over_hard_cap": false,
+          "source_layer": "assets/valley-library/poses/pass/valley-pose-008-counting-three-fingers-calm.webp"
+        },
+        {
+          "id": "ah",
+          "file": "poses/overlays/pose-061-viseme-ah.webp",
+          "box": [
+            215,
+            148,
+            67,
+            39
+          ],
+          "bytes": 1136,
+          "sha256": "e2aa4eb4bfd2a3f1f88c34ffaf1643f090eb79ae0ecca9c6398d84f5e54b664d",
+          "webp_quality": 74,
+          "over_hard_cap": false,
+          "source_layer": "assets/valley-library/poses/pass/valley-pose-001-open-mouth-talking-one-hand-joyful.webp"
+        },
+        {
+          "id": "ee",
+          "file": "poses/overlays/pose-061-viseme-ee.webp",
+          "box": [
+            215,
+            148,
+            67,
+            39
+          ],
+          "bytes": 1066,
+          "sha256": "ff6da655bd5b74b64cf96f452466c90dd7130d43ee831ca8d83dfc4f5a6bd0a3",
+          "webp_quality": 74,
+          "over_hard_cap": false,
+          "source_layer": "assets/valley-library/poses/pass/valley-pose-006-pointing-right-captions-joyful.webp"
+        }
+      ],
+      "eyelids": [
+        {
+          "id": "half",
+          "file": "poses/overlays/pose-061-eyelid-half.webp",
+          "box": [
+            207,
+            101,
+            95,
+            31
+          ],
+          "bytes": 826,
+          "sha256": "47969e7510515a1ca2aa3504962f5645c6ff8caf3f677c9bc1ba6016853a1736",
+          "webp_quality": 74,
+          "over_hard_cap": false
+        },
+        {
+          "id": "blink",
+          "file": "poses/overlays/pose-061-eyelid-blink.webp",
+          "box": [
+            204,
+            101,
+            101,
+            43
+          ],
+          "bytes": 1664,
+          "sha256": "45bd26f24c3c5ccccf869bba015f1c49602b7c3e5ea8325da0d6bd0c2e0cf431",
+          "webp_quality": 74,
+          "over_hard_cap": false
+        }
+      ]
+    }
+  ],
+  "backgrounds": [
+    {
+      "id": "bg-fantasy-001-enchanted-forest-clearing",
+      "file": "backgrounds/bg-fantasy-001-enchanted-forest-clearing.webp",
+      "theme": "fantasy",
+      "bytes": 45212,
+      "sha256": "76dc83a8a563fcf0e81d92e0725ca41ae3ece34fc3bb6391247000f03f852410"
+    },
+    {
+      "id": "bg-scifi-001-neon-city-street",
+      "file": "backgrounds/bg-scifi-001-neon-city-street.webp",
+      "theme": "scifi",
+      "bytes": 32272,
+      "sha256": "fd326dee41c61dfd02a56cb78cfd0661277242a6ab5de40ed1d6045a28694799"
+    }
+  ],
+  "mannequin": [
+    {
+      "id": "pose-061-business-pointing-viewer",
+      "outfit": "business",
+      "file": "mannequin/pose-061-business-pointing-viewer.webp",
+      "bytes": 41676,
+      "sha256": "d0d3dae5525b966f9293112abf3e935fc1e763bf49ef9595e96d67c848e6b14a",
+      "revision": 1,
+      "face": {
+        "cx": 251,
+        "cy": 127,
+        "rx": 44,
+        "ry": 60,
+        "eye_y": 122,
+        "eyes_x": [
+          229,
+          279
+        ],
+        "head_roll_deg": 9.09,
+        "mouth": [
+          248,
+          165
+        ],
+        "mouth_width": 44,
+        "chin_y": 190,
+        "hairline_y": 63,
+        "collar_y": 205,
+        "skin_rgb": [
+          243,
+          212,
+          192
+        ],
+        "blank_audit": {
+          "core_px": 5641,
+          "mean_rgb": [
+            243.0,
+            212.0,
+            192.99
+          ],
+          "std_rgb": [
+            0.084,
+            0.042,
+            0.13
+          ],
+          "max_dev": 2.0
+        }
+      }
+    }
+  ],
+  "face_layers": [
+    {
+      "id": "eyes-open",
+      "kind": "eyes",
+      "state": "open",
+      "file": "face/eyes-open.webp",
+      "bytes": 1738,
+      "sha256": "0f20e85ed2cc219de9a8320e548ba0a78845be34b5f0cb93c2b5abbb7f22e435",
+      "revision": 1,
+      "box": [
+        209,
+        111,
+        85,
+        21
+      ],
+      "anchor": [
+        251,
+        122
+      ],
+      "optional": false,
+      "source": "desktop/pet/poses/frontal.webp",
+      "mirror_of": null,
+      "derived_from": null,
+      "webp_quality": 78,
+      "over_target": false,
+      "over_hard_cap": false,
+      "note_interim": "Extracted from existing repo Valley art; awaiting post-quota master-plate re-extraction."
+    },
+    {
+      "id": "eyes-half-lid",
+      "kind": "eyes",
+      "state": "half-lid",
+      "file": "face/eyes-half-lid.webp",
+      "bytes": 1148,
+      "sha256": "3ece4af17ac8cc800fd13216f51722abf029b17e670fb8d9dfb1e67cb732a387",
+      "revision": 1,
+      "box": [
+        214,
+        116,
+        75,
+        15
+      ],
+      "anchor": [
+        251,
+        123
+      ],
+      "optional": false,
+      "source": "assets/valley-library/poses/pass/valley-pose-010-thumbs-down-playful-smirk.webp",
+      "mirror_of": null,
+      "derived_from": null,
+      "webp_quality": 78,
+      "over_target": false,
+      "over_hard_cap": false,
+      "notes": "Viewer-left eye mirrored for full unclipped symmetry.",
+      "note_interim": "Extracted from existing repo Valley art; awaiting post-quota master-plate re-extraction."
+    },
+    {
+      "id": "eyes-wink-left",
+      "kind": "eyes",
+      "state": "wink-left",
+      "file": "face/eyes-wink-left.webp",
+      "bytes": 1728,
+      "sha256": "fe502d78d4b3cb827ff509d929fedb55b9ecc17109ba80b4b77ae98880741575",
+      "revision": 1,
+      "box": [
+        204,
+        105,
+        90,
+        32
+      ],
+      "anchor": [
+        251,
+        122
+      ],
+      "optional": false,
+      "source": "assets/valley-library/poses/pass/valley-pose-012-wave-goodbye-wink-playful.webp",
+      "mirror_of": null,
+      "derived_from": null,
+      "webp_quality": 78,
+      "over_target": false,
+      "over_hard_cap": false,
+      "notes": "Includes opaque skin_rgb lid cover over closed eye so zero red iris peeks.",
+      "note_interim": "Extracted from existing repo Valley art; awaiting post-quota master-plate re-extraction."
+    },
+    {
+      "id": "eyes-wink-right",
+      "kind": "eyes",
+      "state": "wink-right",
+      "file": "face/eyes-wink-right.webp",
+      "bytes": 1660,
+      "sha256": "0022c81be80ffd8f184194106ee97dbe04334ebe000c56f1e70b64e5f1cad6e1",
+      "revision": 1,
+      "box": [
+        209,
+        105,
+        91,
+        32
+      ],
+      "anchor": [
+        251,
+        122
+      ],
+      "optional": false,
+      "source": "derived",
+      "mirror_of": "eyes-wink-left",
+      "derived_from": null,
+      "webp_quality": 78,
+      "over_target": false,
+      "over_hard_cap": false,
+      "notes": "Horizontal mirror of eyes-wink-left with matching opaque lid cover.",
+      "note_interim": "Extracted from existing repo Valley art; awaiting post-quota master-plate re-extraction."
+    },
+    {
+      "id": "eyes-blink",
+      "kind": "eyes",
+      "state": "blink",
+      "file": "face/eyes-blink.webp",
+      "bytes": 1230,
+      "sha256": "0e47f23eac4729b46aaace867ffe274a0836a516ce04f558ef8df657308cff4f",
+      "revision": 1,
+      "box": [
+        204,
+        105,
+        96,
+        32
+      ],
+      "anchor": [
+        251,
+        122
+      ],
+      "optional": false,
+      "source": "derived",
+      "mirror_of": null,
+      "derived_from": "pose-012 closed eye",
+      "webp_quality": 78,
+      "over_target": false,
+      "over_hard_cap": false,
+      "notes": "Full skin_rgb lid coverage guarantees 0% red iris peeking when layered over eyes-open.",
+      "note_interim": "Extracted from existing repo Valley art; awaiting post-quota master-plate re-extraction."
+    },
+    {
+      "id": "eyes-sclera-open",
+      "kind": "eyes",
+      "state": "sclera-sublayer",
+      "file": "face/eyes-sclera-open.webp",
+      "bytes": 1754,
+      "sha256": "0c44f294ab5a54be59f030fba097f1071d154e1b32fe775129e673b3f1bc8270",
+      "revision": 1,
+      "box": [
+        209,
+        111,
+        85,
+        21
+      ],
+      "anchor": [
+        251,
+        122
+      ],
+      "optional": false,
+      "source": "desktop/pet/poses/frontal.webp",
+      "mirror_of": null,
+      "derived_from": "eyes-open",
+      "webp_quality": 78,
+      "over_target": false,
+      "over_hard_cap": false,
+      "notes": "Sclera + lash frame with red irises separated for live gaze offset.",
+      "note_interim": "Extracted from existing repo Valley art; awaiting post-quota master-plate re-extraction."
+    },
+    {
+      "id": "eyes-iris-left",
+      "kind": "eyes",
+      "state": "iris-left-sublayer",
+      "file": "face/eyes-iris-left.webp",
+      "bytes": 300,
+      "sha256": "a2b4ace207762d3e99baa1d5e50c0c4ddbbd7d39011cffc3e8183b3388061fbd",
+      "revision": 1,
+      "box": [
+        220,
+        119,
+        15,
+        11
+      ],
+      "anchor": [
+        226,
+        122
+      ],
+      "optional": false,
+      "source": "desktop/pet/poses/frontal.webp",
+      "mirror_of": null,
+      "derived_from": "eyes-open",
+      "webp_quality": 78,
+      "over_target": false,
+      "over_hard_cap": false,
+      "note_interim": "Extracted from existing repo Valley art; awaiting post-quota master-plate re-extraction."
+    },
+    {
+      "id": "eyes-iris-right",
+      "kind": "eyes",
+      "state": "iris-right-sublayer",
+      "file": "face/eyes-iris-right.webp",
+      "bytes": 292,
+      "sha256": "f3546351f62539212f9bc68b2d68525ade847f6ec5eb114d217ba9b293747b9b",
+      "revision": 1,
+      "box": [
+        264,
+        119,
+        16,
+        11
+      ],
+      "anchor": [
+        276,
+        122
+      ],
+      "optional": false,
+      "source": "desktop/pet/poses/frontal.webp",
+      "mirror_of": null,
+      "derived_from": "eyes-open",
+      "webp_quality": 78,
+      "over_target": false,
+      "over_hard_cap": false,
+      "note_interim": "Extracted from existing repo Valley art; awaiting post-quota master-plate re-extraction."
+    },
+    {
+      "id": "brows-neutral",
+      "kind": "brows",
+      "state": "neutral",
+      "file": "face/brows-neutral.webp",
+      "bytes": 932,
+      "sha256": "35ff50579fda5693a4359017f36b40527e813a14f00c314a6e1b3bd799ff832a",
+      "revision": 1,
+      "box": [
+        212,
+        98,
+        79,
+        11
+      ],
+      "anchor": [
+        251,
+        103
+      ],
+      "optional": false,
+      "source": "desktop/pet/poses/frontal.webp",
+      "mirror_of": null,
+      "derived_from": null,
+      "webp_quality": 78,
+      "over_target": false,
+      "over_hard_cap": false,
+      "note_interim": "Extracted from existing repo Valley art; awaiting post-quota master-plate re-extraction."
+    },
+    {
+      "id": "brows-soft",
+      "kind": "brows",
+      "state": "soft",
+      "file": "face/brows-soft.webp",
+      "bytes": 1010,
+      "sha256": "5dd719b50c85633e44bbbfe5d160439b8a74bb15c0d6948263dedf975dfa58fc",
+      "revision": 1,
+      "box": [
+        211,
+        98,
+        79,
+        12
+      ],
+      "anchor": [
+        251,
+        104
+      ],
+      "optional": false,
+      "source": "assets/valley-library/poses/pass/valley-pose-008-counting-three-fingers-calm.webp",
+      "mirror_of": null,
+      "derived_from": null,
+      "webp_quality": 78,
+      "over_target": false,
+      "over_hard_cap": false,
+      "note_interim": "Extracted from existing repo Valley art; awaiting post-quota master-plate re-extraction."
+    },
+    {
+      "id": "brows-raised",
+      "kind": "brows",
+      "state": "raised",
+      "file": "face/brows-raised.webp",
+      "bytes": 1066,
+      "sha256": "c97c6c1c1676a9db88c5a6d83d1594e73fd4d3b6b752862854414f604c21bc9c",
+      "revision": 1,
+      "box": [
+        210,
+        95,
+        82,
+        13
+      ],
+      "anchor": [
+        251,
+        100
+      ],
+      "optional": false,
+      "source": "assets/valley-library/poses/pass/valley-pose-009-thumbs-up-grin-joyful.webp",
+      "mirror_of": null,
+      "derived_from": null,
+      "webp_quality": 78,
+      "over_target": false,
+      "over_hard_cap": false,
+      "note_interim": "Extracted from existing repo Valley art; awaiting post-quota master-plate re-extraction."
+    },
+    {
+      "id": "brows-focused",
+      "kind": "brows",
+      "state": "focused",
+      "file": "face/brows-focused.webp",
+      "bytes": 700,
+      "sha256": "17fdadbec9e42314b0aa1600a2ca3107d9514c9b211fdeb09d595d7eb62090ae",
+      "revision": 1,
+      "box": [
+        216,
+        101,
+        70,
+        8
+      ],
+      "anchor": [
+        251,
+        105
+      ],
+      "optional": false,
+      "source": "assets/valley-library/poses/pass/valley-pose-010-thumbs-down-playful-smirk.webp",
+      "mirror_of": null,
+      "derived_from": null,
+      "webp_quality": 78,
+      "over_target": false,
+      "over_hard_cap": false,
+      "notes": "Viewer-left brow mirrored for full unclipped pair.",
+      "note_interim": "Extracted from existing repo Valley art; awaiting post-quota master-plate re-extraction."
+    },
+    {
+      "id": "nose-neutral",
+      "kind": "nose",
+      "state": "neutral",
+      "file": "face/nose-neutral.webp",
+      "bytes": 504,
+      "sha256": "d0974c1dc0c706eb10cf6e40a482528b97e11dbcf90a31e0f5ba409e859b26d8",
+      "revision": 1,
+      "box": [
+        240,
+        141,
+        20,
+        15
+      ],
+      "anchor": [
+        251,
+        148
+      ],
+      "optional": false,
+      "source": "desktop/pet/poses/frontal.webp",
+      "mirror_of": null,
+      "derived_from": null,
+      "webp_quality": 78,
+      "over_target": false,
+      "over_hard_cap": false,
+      "note_interim": "Extracted from existing repo Valley art; awaiting post-quota master-plate re-extraction."
+    },
+    {
+      "id": "mouth-viseme-rest",
+      "kind": "mouth_viseme",
+      "state": "rest",
+      "file": "face/mouth-viseme-rest.webp",
+      "bytes": 706,
+      "sha256": "017bcef142cbd3aac354c80fae394bd7d2a9e2a75e4c4044e82e3bd0f808a339",
+      "revision": 1,
+      "box": [
+        230,
+        157,
+        39,
+        16
+      ],
+      "anchor": [
+        251,
+        165
+      ],
+      "optional": false,
+      "source": "desktop/pet/poses/frontal.webp",
+      "mirror_of": null,
+      "derived_from": null,
+      "webp_quality": 78,
+      "over_target": false,
+      "over_hard_cap": false,
+      "note_interim": "Extracted from existing repo Valley art; awaiting post-quota master-plate re-extraction."
+    },
+    {
+      "id": "mouth-viseme-slight",
+      "kind": "mouth_viseme",
+      "state": "slight",
+      "file": "face/mouth-viseme-slight.webp",
+      "bytes": 698,
+      "sha256": "be7fe528979e8d73625b304442dca808cdb117184730de2cbf6893ff268873be",
+      "revision": 1,
+      "box": [
+        232,
+        159,
+        39,
+        13
+      ],
+      "anchor": [
+        251,
+        165
+      ],
+      "optional": false,
+      "source": "assets/valley-library/poses/pass/valley-pose-008-counting-three-fingers-calm.webp",
+      "mirror_of": null,
+      "derived_from": null,
+      "webp_quality": 78,
+      "over_target": false,
+      "over_hard_cap": false,
+      "note_interim": "Extracted from existing repo Valley art; awaiting post-quota master-plate re-extraction."
+    },
+    {
+      "id": "mouth-viseme-ah",
+      "kind": "mouth_viseme",
+      "state": "ah",
+      "file": "face/mouth-viseme-ah.webp",
+      "bytes": 1094,
+      "sha256": "507b4b57be57195d1180096321832bb42c323e3152888d31c461b09528de710c",
+      "revision": 1,
+      "box": [
+        232,
+        154,
+        40,
+        22
+      ],
+      "anchor": [
+        251,
+        165
+      ],
+      "optional": false,
+      "source": "assets/valley-library/poses/pass/valley-pose-001-open-mouth-talking-one-hand-joyful.webp",
+      "mirror_of": null,
+      "derived_from": null,
+      "webp_quality": 78,
+      "over_target": false,
+      "over_hard_cap": false,
+      "note_interim": "Extracted from existing repo Valley art; awaiting post-quota master-plate re-extraction."
+    },
+    {
+      "id": "mouth-viseme-ee",
+      "kind": "mouth_viseme",
+      "state": "ee",
+      "file": "face/mouth-viseme-ee.webp",
+      "bytes": 958,
+      "sha256": "71684d8836802100a6cf29d475206a40d2cee0b1e0ca8b1cf9fdaad8bb791020",
+      "revision": 1,
+      "box": [
+        231,
+        157,
+        40,
+        18
+      ],
+      "anchor": [
+        251,
+        165
+      ],
+      "optional": false,
+      "source": "assets/valley-library/poses/pass/valley-pose-006-pointing-right-captions-joyful.webp",
+      "mirror_of": null,
+      "derived_from": null,
+      "webp_quality": 78,
+      "over_target": false,
+      "over_hard_cap": false,
+      "note_interim": "Extracted from existing repo Valley art; awaiting post-quota master-plate re-extraction."
+    },
+    {
+      "id": "mouth-expr-grin",
+      "kind": "mouth_expression",
+      "state": "grin",
+      "file": "face/mouth-expr-grin.webp",
+      "bytes": 1132,
+      "sha256": "3cf66e64c5c49633633410d05bf743eb25fdc4780526a231063faa9c835435f8",
+      "revision": 1,
+      "box": [
+        229,
+        156,
+        44,
+        18
+      ],
+      "anchor": [
+        251,
+        165
+      ],
+      "optional": false,
+      "source": "assets/valley-library/poses/pass/valley-pose-009-thumbs-up-grin-joyful.webp",
+      "mirror_of": null,
+      "derived_from": null,
+      "webp_quality": 78,
+      "over_target": false,
+      "over_hard_cap": false,
+      "note_interim": "Extracted from existing repo Valley art; awaiting post-quota master-plate re-extraction."
+    },
+    {
+      "id": "mouth-expr-soft-smile",
+      "kind": "mouth_expression",
+      "state": "soft-smile",
+      "file": "face/mouth-expr-soft-smile.webp",
+      "bytes": 820,
+      "sha256": "604a9de0ba294d64636898c43f1bfbe0d8603e262cfff2f9ec865f5416bb6083",
+      "revision": 1,
+      "box": [
+        231,
+        156,
+        40,
+        19
+      ],
+      "anchor": [
+        251,
+        165
+      ],
+      "optional": false,
+      "source": "assets/valley-library/poses/pass/valley-pose-061-pointing-viewer-business.webp",
+      "mirror_of": null,
+      "derived_from": null,
+      "webp_quality": 78,
+      "over_target": false,
+      "over_hard_cap": false,
+      "note_interim": "Extracted from existing repo Valley art; awaiting post-quota master-plate re-extraction."
+    },
+    {
+      "id": "mouth-expr-smirk",
+      "kind": "mouth_expression",
+      "state": "smirk",
+      "file": "face/mouth-expr-smirk.webp",
+      "bytes": 708,
+      "sha256": "619ab73953e2cfa22aca5e31dc1d5beb0bf608b59e9a78496511a504dc7caf6e",
+      "revision": 1,
+      "box": [
+        231,
+        158,
+        40,
+        14
+      ],
+      "anchor": [
+        251,
+        165
+      ],
+      "optional": false,
+      "source": "assets/valley-library/poses/pass/valley-pose-010-thumbs-down-playful-smirk.webp",
+      "mirror_of": null,
+      "derived_from": null,
+      "webp_quality": 78,
+      "over_target": false,
+      "over_hard_cap": false,
+      "note_interim": "Extracted from existing repo Valley art; awaiting post-quota master-plate re-extraction."
+    },
+    {
+      "id": "extra-blush-left",
+      "kind": "extra",
+      "state": "blush-left",
+      "file": "face/extra-blush-left.webp",
+      "bytes": 376,
+      "sha256": "24066fa6346abc109b2ab85a59fe39a0207069a8fd0411cbaec631dd75c37e0a",
+      "revision": 1,
+      "box": [
+        194,
+        126,
+        54,
+        34
+      ],
+      "anchor": [
+        221,
+        143
+      ],
+      "optional": true,
+      "source": "procedural_soft_feather",
+      "mirror_of": null,
+      "derived_from": null,
+      "webp_quality": 78,
+      "over_target": false,
+      "over_hard_cap": false,
+      "note_interim": "Extracted from existing repo Valley art; awaiting post-quota master-plate re-extraction."
+    },
+    {
+      "id": "extra-blush-right",
+      "kind": "extra",
+      "state": "blush-right",
+      "file": "face/extra-blush-right.webp",
+      "bytes": 376,
+      "sha256": "24066fa6346abc109b2ab85a59fe39a0207069a8fd0411cbaec631dd75c37e0a",
+      "revision": 1,
+      "box": [
+        254,
+        126,
+        54,
+        34
+      ],
+      "anchor": [
+        281,
+        143
+      ],
+      "optional": true,
+      "source": "procedural_soft_feather",
+      "mirror_of": null,
+      "derived_from": null,
+      "webp_quality": 78,
+      "over_target": false,
+      "over_hard_cap": false,
+      "note_interim": "Extracted from existing repo Valley art; awaiting post-quota master-plate re-extraction."
+    },
+    {
+      "id": "extra-eye-shine",
+      "kind": "extra",
+      "state": "eye-shine",
+      "file": "face/extra-eye-shine.webp",
+      "bytes": 148,
+      "sha256": "4b5ac723908bd909aeb4762fa270792a410a0e90c48e80935b22d5d84081a10f",
+      "revision": 1,
+      "box": [
+        223,
+        120,
+        53,
+        8
+      ],
+      "anchor": [
+        251,
+        122
+      ],
+      "optional": true,
+      "source": "procedural_catchlights",
+      "mirror_of": null,
+      "derived_from": "eyes-open",
+      "webp_quality": 78,
+      "over_target": false,
+      "over_hard_cap": false,
+      "note_interim": "Extracted from existing repo Valley art; awaiting post-quota master-plate re-extraction."
+    }
+  ],
+  "face_layers_note": "Interim puppet/rig layers extracted from existing repo Valley art; NOT Track A shipping expressions. Post-quota master-plate re-extraction queued in Tier 3.",
+  "parts": [],
+  "babylon": {
+    "scene": "babylon-scene.json",
+    "live_node_count": 10,
+    "planned_track_b_blueprint_count": 97,
+    "draw_call_budget": 90,
+    "live_draw_calls": 6,
+    "proof": "babylon-proof/index.html",
+    "proof_run": true,
+    "proof_fps": 60,
+    "proof_screenshots": [
+      "qc/babylon-proof-live.webp",
+      "qc/babylon-proof-blink.webp",
+      "qc/babylon-proof-talk.webp"
+    ]
+  },
+  "pose_pack_api": {
+    "catalog": "/api/valley/pose-packs/babylon-photoreal"
+  },
+  "totals": {
+    "expressions_bytes": 0,
+    "poses_bytes": 32250,
+    "parts_bytes": 0,
+    "face_bytes": 21078,
+    "mannequin_bytes": 41676,
+    "backgrounds_bytes": 77484
+  },
+  "qc_sheets": [
+    "qc/qc-pose-viseme-sheet.webp",
+    "qc/qc-mannequin-sheet.webp",
+    "qc/qc-face-composite-sheet.webp",
+    "qc/qc-face-library-sheet.webp",
+    "qc/qc-landmark-sheet.webp",
+    "qc/qc-background-pair-sheet.webp",
+    "qc/babylon-proof-live.webp",
+    "qc/babylon-proof-blink.webp",
+    "qc/babylon-proof-talk.webp"
+  ],
+  "resume_queue": [
+    {
+      "id": "expr-neutral",
+      "tier": "tier_1_expressions",
+      "reason": "HTTP 429 RESOURCE_EXHAUSTED (resets after 2h53m24s from 2026-12-20T01:03 EST)",
+      "exact_prompt": "Photoreal-leaning, semi-realistic, mature character illustration of Valley Net (adult woman, 21), almond glowing red eyes, strong natural dark brows, defined nose, natural soft rose lips, real jawline and chin volume, soft realistic skin shading, detailed dry straight blonde hair strands past shoulders with center-parted fringe. NOT chibi, NOT huge round anime eyes, NOT flat sticker, NOT sketch/lineart. Black gaming headset with thin microphone boom on viewer's right cheek/jaw. White leather buckle dog collar/choker snug around neck in BOTH casual and business outfits. Clean smooth warm peach skin (#F3D4C0), ABSOLUTELY NO freckles anywhere. Solid flat pure bright chroma-key green (#00FF00) background, zero shadow/gradient. NO text, NO watermark, NO logo, NO orb/sphere/globe/crystal ball, NO laptop/phone, NO star prop, NO school uniform, NO sailor collar, NO pleated skirt. Adult, tasteful, SFW. CASUAL OUTFIT: White cropped tank top underneath continuous black fishnet sleeves and chest overlay. Bare midriff showing small red heart tattoo centered on lower belly. Top edge of white shorts waistband visible at bottom edge (uniform waist-up y=5..8 to y=508..512 on 512x512 canvas). Expression/pose: Calm, soft closed-mouth smile, listening, looking straight at viewer."
+    },
+    {
+      "id": "expr-warm-smile",
+      "tier": "tier_1_expressions",
+      "reason": "HTTP 429 RESOURCE_EXHAUSTED (resets after 2h53m24s from 2026-12-20T01:03 EST)",
+      "exact_prompt": "Photoreal-leaning, semi-realistic, mature character illustration of Valley Net (adult woman, 21), almond glowing red eyes, strong natural dark brows, defined nose, natural soft rose lips, real jawline and chin volume, soft realistic skin shading, detailed dry straight blonde hair strands past shoulders with center-parted fringe. NOT chibi, NOT huge round anime eyes, NOT flat sticker, NOT sketch/lineart. Black gaming headset with thin microphone boom on viewer's right cheek/jaw. White leather buckle dog collar/choker snug around neck in BOTH casual and business outfits. Clean smooth warm peach skin (#F3D4C0), ABSOLUTELY NO freckles anywhere. Solid flat pure bright chroma-key green (#00FF00) background, zero shadow/gradient. NO text, NO watermark, NO logo, NO orb/sphere/globe/crystal ball, NO laptop/phone, NO star prop, NO school uniform, NO sailor collar, NO pleated skirt. Adult, tasteful, SFW. CASUAL OUTFIT: White cropped tank top underneath continuous black fishnet sleeves and chest overlay. Bare midriff showing small red heart tattoo centered on lower belly. Top edge of white shorts waistband visible at bottom edge (uniform waist-up y=5..8 to y=508..512 on 512x512 canvas). Expression/pose: Warm welcoming hello smile, soft happy eyes."
+    },
+    {
+      "id": "expr-big-laugh",
+      "tier": "tier_1_expressions",
+      "reason": "HTTP 429 RESOURCE_EXHAUSTED (resets after 2h53m24s from 2026-12-20T01:03 EST)",
+      "exact_prompt": "Photoreal-leaning, semi-realistic, mature character illustration of Valley Net (adult woman, 21), almond glowing red eyes, strong natural dark brows, defined nose, natural soft rose lips, real jawline and chin volume, soft realistic skin shading, detailed dry straight blonde hair strands past shoulders with center-parted fringe. NOT chibi, NOT huge round anime eyes, NOT flat sticker, NOT sketch/lineart. Black gaming headset with thin microphone boom on viewer's right cheek/jaw. White leather buckle dog collar/choker snug around neck in BOTH casual and business outfits. Clean smooth warm peach skin (#F3D4C0), ABSOLUTELY NO freckles anywhere. Solid flat pure bright chroma-key green (#00FF00) background, zero shadow/gradient. NO text, NO watermark, NO logo, NO orb/sphere/globe/crystal ball, NO laptop/phone, NO star prop, NO school uniform, NO sailor collar, NO pleated skirt. Adult, tasteful, SFW. CASUAL OUTFIT: White cropped tank top underneath continuous black fishnet sleeves and chest overlay. Bare midriff showing small red heart tattoo centered on lower belly. Top edge of white shorts waistband visible at bottom edge (uniform waist-up y=5..8 to y=508..512 on 512x512 canvas). Expression/pose: Big joyful laugh, natural subtle teeth, happy squint eyes."
+    },
+    {
+      "id": "expr-talking-open",
+      "tier": "tier_1_expressions",
+      "reason": "HTTP 429 RESOURCE_EXHAUSTED (resets after 2h53m24s from 2026-12-20T01:03 EST)",
+      "exact_prompt": "Photoreal-leaning, semi-realistic, mature character illustration of Valley Net (adult woman, 21), almond glowing red eyes, strong natural dark brows, defined nose, natural soft rose lips, real jawline and chin volume, soft realistic skin shading, detailed dry straight blonde hair strands past shoulders with center-parted fringe. NOT chibi, NOT huge round anime eyes, NOT flat sticker, NOT sketch/lineart. Black gaming headset with thin microphone boom on viewer's right cheek/jaw. White leather buckle dog collar/choker snug around neck in BOTH casual and business outfits. Clean smooth warm peach skin (#F3D4C0), ABSOLUTELY NO freckles anywhere. Solid flat pure bright chroma-key green (#00FF00) background, zero shadow/gradient. NO text, NO watermark, NO logo, NO orb/sphere/globe/crystal ball, NO laptop/phone, NO star prop, NO school uniform, NO sailor collar, NO pleated skirt. Adult, tasteful, SFW. CASUAL OUTFIT: White cropped tank top underneath continuous black fishnet sleeves and chest overlay. Bare midriff showing small red heart tattoo centered on lower belly. Top edge of white shorts waistband visible at bottom edge (uniform waist-up y=5..8 to y=508..512 on 512x512 canvas). Expression/pose: Mid-sentence talking, mouth open naturally, one hand subtly raised."
+    },
+    {
+      "id": "expr-talking-ee",
+      "tier": "tier_1_expressions",
+      "reason": "HTTP 429 RESOURCE_EXHAUSTED (resets after 2h53m24s from 2026-12-20T01:03 EST)",
+      "exact_prompt": "Photoreal-leaning, semi-realistic, mature character illustration of Valley Net (adult woman, 21), almond glowing red eyes, strong natural dark brows, defined nose, natural soft rose lips, real jawline and chin volume, soft realistic skin shading, detailed dry straight blonde hair strands past shoulders with center-parted fringe. NOT chibi, NOT huge round anime eyes, NOT flat sticker, NOT sketch/lineart. Black gaming headset with thin microphone boom on viewer's right cheek/jaw. White leather buckle dog collar/choker snug around neck in BOTH casual and business outfits. Clean smooth warm peach skin (#F3D4C0), ABSOLUTELY NO freckles anywhere. Solid flat pure bright chroma-key green (#00FF00) background, zero shadow/gradient. NO text, NO watermark, NO logo, NO orb/sphere/globe/crystal ball, NO laptop/phone, NO star prop, NO school uniform, NO sailor collar, NO pleated skirt. Adult, tasteful, SFW. CASUAL OUTFIT: White cropped tank top underneath continuous black fishnet sleeves and chest overlay. Bare midriff showing small red heart tattoo centered on lower belly. Top edge of white shorts waistband visible at bottom edge (uniform waist-up y=5..8 to y=508..512 on 512x512 canvas). Expression/pose: Wide EE smile-talk mouth shape, expressive eyes."
+    },
+    {
+      "id": "expr-talking-oh",
+      "tier": "tier_1_expressions",
+      "reason": "HTTP 429 RESOURCE_EXHAUSTED (resets after 2h53m24s from 2026-12-20T01:03 EST)",
+      "exact_prompt": "Photoreal-leaning, semi-realistic, mature character illustration of Valley Net (adult woman, 21), almond glowing red eyes, strong natural dark brows, defined nose, natural soft rose lips, real jawline and chin volume, soft realistic skin shading, detailed dry straight blonde hair strands past shoulders with center-parted fringe. NOT chibi, NOT huge round anime eyes, NOT flat sticker, NOT sketch/lineart. Black gaming headset with thin microphone boom on viewer's right cheek/jaw. White leather buckle dog collar/choker snug around neck in BOTH casual and business outfits. Clean smooth warm peach skin (#F3D4C0), ABSOLUTELY NO freckles anywhere. Solid flat pure bright chroma-key green (#00FF00) background, zero shadow/gradient. NO text, NO watermark, NO logo, NO orb/sphere/globe/crystal ball, NO laptop/phone, NO star prop, NO school uniform, NO sailor collar, NO pleated skirt. Adult, tasteful, SFW. CASUAL OUTFIT: White cropped tank top underneath continuous black fishnet sleeves and chest overlay. Bare midriff showing small red heart tattoo centered on lower belly. Top edge of white shorts waistband visible at bottom edge (uniform waist-up y=5..8 to y=508..512 on 512x512 canvas). Expression/pose: Rounded medium OH talking mouth shape, brows gently raised."
+    },
+    {
+      "id": "expr-talking-oo",
+      "tier": "tier_1_expressions",
+      "reason": "HTTP 429 RESOURCE_EXHAUSTED (resets after 2h53m24s from 2026-12-20T01:03 EST)",
+      "exact_prompt": "Photoreal-leaning, semi-realistic, mature character illustration of Valley Net (adult woman, 21), almond glowing red eyes, strong natural dark brows, defined nose, natural soft rose lips, real jawline and chin volume, soft realistic skin shading, detailed dry straight blonde hair strands past shoulders with center-parted fringe. NOT chibi, NOT huge round anime eyes, NOT flat sticker, NOT sketch/lineart. Black gaming headset with thin microphone boom on viewer's right cheek/jaw. White leather buckle dog collar/choker snug around neck in BOTH casual and business outfits. Clean smooth warm peach skin (#F3D4C0), ABSOLUTELY NO freckles anywhere. Solid flat pure bright chroma-key green (#00FF00) background, zero shadow/gradient. NO text, NO watermark, NO logo, NO orb/sphere/globe/crystal ball, NO laptop/phone, NO star prop, NO school uniform, NO sailor collar, NO pleated skirt. Adult, tasteful, SFW. CASUAL OUTFIT: White cropped tank top underneath continuous black fishnet sleeves and chest overlay. Bare midriff showing small red heart tattoo centered on lower belly. Top edge of white shorts waistband visible at bottom edge (uniform waist-up y=5..8 to y=508..512 on 512x512 canvas). Expression/pose: Small pursed OO talking mouth shape, curious eyes."
+    },
+    {
+      "id": "expr-surprised",
+      "tier": "tier_1_expressions",
+      "reason": "HTTP 429 RESOURCE_EXHAUSTED (resets after 2h53m24s from 2026-12-20T01:03 EST)",
+      "exact_prompt": "Photoreal-leaning, semi-realistic, mature character illustration of Valley Net (adult woman, 21), almond glowing red eyes, strong natural dark brows, defined nose, natural soft rose lips, real jawline and chin volume, soft realistic skin shading, detailed dry straight blonde hair strands past shoulders with center-parted fringe. NOT chibi, NOT huge round anime eyes, NOT flat sticker, NOT sketch/lineart. Black gaming headset with thin microphone boom on viewer's right cheek/jaw. White leather buckle dog collar/choker snug around neck in BOTH casual and business outfits. Clean smooth warm peach skin (#F3D4C0), ABSOLUTELY NO freckles anywhere. Solid flat pure bright chroma-key green (#00FF00) background, zero shadow/gradient. NO text, NO watermark, NO logo, NO orb/sphere/globe/crystal ball, NO laptop/phone, NO star prop, NO school uniform, NO sailor collar, NO pleated skirt. Adult, tasteful, SFW. CASUAL OUTFIT: White cropped tank top underneath continuous black fishnet sleeves and chest overlay. Bare midriff showing small red heart tattoo centered on lower belly. Top edge of white shorts waistband visible at bottom edge (uniform waist-up y=5..8 to y=508..512 on 512x512 canvas). Expression/pose: Brows raised high, wide glowing red eyes, small O gasp mouth."
+    },
+    {
+      "id": "expr-wink",
+      "tier": "tier_1_expressions",
+      "reason": "HTTP 429 RESOURCE_EXHAUSTED (resets after 2h53m24s from 2026-12-20T01:03 EST)",
+      "exact_prompt": "Photoreal-leaning, semi-realistic, mature character illustration of Valley Net (adult woman, 21), almond glowing red eyes, strong natural dark brows, defined nose, natural soft rose lips, real jawline and chin volume, soft realistic skin shading, detailed dry straight blonde hair strands past shoulders with center-parted fringe. NOT chibi, NOT huge round anime eyes, NOT flat sticker, NOT sketch/lineart. Black gaming headset with thin microphone boom on viewer's right cheek/jaw. White leather buckle dog collar/choker snug around neck in BOTH casual and business outfits. Clean smooth warm peach skin (#F3D4C0), ABSOLUTELY NO freckles anywhere. Solid flat pure bright chroma-key green (#00FF00) background, zero shadow/gradient. NO text, NO watermark, NO logo, NO orb/sphere/globe/crystal ball, NO laptop/phone, NO star prop, NO school uniform, NO sailor collar, NO pleated skirt. Adult, tasteful, SFW. CASUAL OUTFIT: White cropped tank top underneath continuous black fishnet sleeves and chest overlay. Bare midriff showing small red heart tattoo centered on lower belly. Top edge of white shorts waistband visible at bottom edge (uniform waist-up y=5..8 to y=508..512 on 512x512 canvas). Expression/pose: One eye cleanly winked, playful warm smile (no tongue required)."
+    },
+    {
+      "id": "expr-sleepy",
+      "tier": "tier_1_expressions",
+      "reason": "HTTP 429 RESOURCE_EXHAUSTED (resets after 2h53m24s from 2026-12-20T01:03 EST)",
+      "exact_prompt": "Photoreal-leaning, semi-realistic, mature character illustration of Valley Net (adult woman, 21), almond glowing red eyes, strong natural dark brows, defined nose, natural soft rose lips, real jawline and chin volume, soft realistic skin shading, detailed dry straight blonde hair strands past shoulders with center-parted fringe. NOT chibi, NOT huge round anime eyes, NOT flat sticker, NOT sketch/lineart. Black gaming headset with thin microphone boom on viewer's right cheek/jaw. White leather buckle dog collar/choker snug around neck in BOTH casual and business outfits. Clean smooth warm peach skin (#F3D4C0), ABSOLUTELY NO freckles anywhere. Solid flat pure bright chroma-key green (#00FF00) background, zero shadow/gradient. NO text, NO watermark, NO logo, NO orb/sphere/globe/crystal ball, NO laptop/phone, NO star prop, NO school uniform, NO sailor collar, NO pleated skirt. Adult, tasteful, SFW. CASUAL OUTFIT: White cropped tank top underneath continuous black fishnet sleeves and chest overlay. Bare midriff showing small red heart tattoo centered on lower belly. Top edge of white shorts waistband visible at bottom edge (uniform waist-up y=5..8 to y=508..512 on 512x512 canvas). Expression/pose: Half-lidded relaxed eyes, soft cozy sleepy smile (no yawn)."
+    },
+    {
+      "id": "expr-sad",
+      "tier": "tier_1_expressions",
+      "reason": "HTTP 429 RESOURCE_EXHAUSTED (resets after 2h53m24s from 2026-12-20T01:03 EST)",
+      "exact_prompt": "Photoreal-leaning, semi-realistic, mature character illustration of Valley Net (adult woman, 21), almond glowing red eyes, strong natural dark brows, defined nose, natural soft rose lips, real jawline and chin volume, soft realistic skin shading, detailed dry straight blonde hair strands past shoulders with center-parted fringe. NOT chibi, NOT huge round anime eyes, NOT flat sticker, NOT sketch/lineart. Black gaming headset with thin microphone boom on viewer's right cheek/jaw. White leather buckle dog collar/choker snug around neck in BOTH casual and business outfits. Clean smooth warm peach skin (#F3D4C0), ABSOLUTELY NO freckles anywhere. Solid flat pure bright chroma-key green (#00FF00) background, zero shadow/gradient. NO text, NO watermark, NO logo, NO orb/sphere/globe/crystal ball, NO laptop/phone, NO star prop, NO school uniform, NO sailor collar, NO pleated skirt. Adult, tasteful, SFW. CASUAL OUTFIT: White cropped tank top underneath continuous black fishnet sleeves and chest overlay. Bare midriff showing small red heart tattoo centered on lower belly. Top edge of white shorts waistband visible at bottom edge (uniform waist-up y=5..8 to y=508..512 on 512x512 canvas). Expression/pose: Gentle sad expression, soft tilted brows, small downturned mouth."
+    },
+    {
+      "id": "expr-determined",
+      "tier": "tier_1_expressions",
+      "reason": "HTTP 429 RESOURCE_EXHAUSTED (resets after 2h53m24s from 2026-12-20T01:03 EST)",
+      "exact_prompt": "Photoreal-leaning, semi-realistic, mature character illustration of Valley Net (adult woman, 21), almond glowing red eyes, strong natural dark brows, defined nose, natural soft rose lips, real jawline and chin volume, soft realistic skin shading, detailed dry straight blonde hair strands past shoulders with center-parted fringe. NOT chibi, NOT huge round anime eyes, NOT flat sticker, NOT sketch/lineart. Black gaming headset with thin microphone boom on viewer's right cheek/jaw. White leather buckle dog collar/choker snug around neck in BOTH casual and business outfits. Clean smooth warm peach skin (#F3D4C0), ABSOLUTELY NO freckles anywhere. Solid flat pure bright chroma-key green (#00FF00) background, zero shadow/gradient. NO text, NO watermark, NO logo, NO orb/sphere/globe/crystal ball, NO laptop/phone, NO star prop, NO school uniform, NO sailor collar, NO pleated skirt. Adult, tasteful, SFW. CASUAL OUTFIT: White cropped tank top underneath continuous black fishnet sleeves and chest overlay. Bare midriff showing small red heart tattoo centered on lower belly. Top edge of white shorts waistband visible at bottom edge (uniform waist-up y=5..8 to y=508..512 on 512x512 canvas). Expression/pose: Focused confident expression, brows set, determined slight smile."
+    },
+    {
+      "id": "expr-curious",
+      "tier": "tier_1_expressions",
+      "reason": "HTTP 429 RESOURCE_EXHAUSTED (resets after 2h53m24s from 2026-12-20T01:03 EST)",
+      "exact_prompt": "Photoreal-leaning, semi-realistic, mature character illustration of Valley Net (adult woman, 21), almond glowing red eyes, strong natural dark brows, defined nose, natural soft rose lips, real jawline and chin volume, soft realistic skin shading, detailed dry straight blonde hair strands past shoulders with center-parted fringe. NOT chibi, NOT huge round anime eyes, NOT flat sticker, NOT sketch/lineart. Black gaming headset with thin microphone boom on viewer's right cheek/jaw. White leather buckle dog collar/choker snug around neck in BOTH casual and business outfits. Clean smooth warm peach skin (#F3D4C0), ABSOLUTELY NO freckles anywhere. Solid flat pure bright chroma-key green (#00FF00) background, zero shadow/gradient. NO text, NO watermark, NO logo, NO orb/sphere/globe/crystal ball, NO laptop/phone, NO star prop, NO school uniform, NO sailor collar, NO pleated skirt. Adult, tasteful, SFW. CASUAL OUTFIT: White cropped tank top underneath continuous black fishnet sleeves and chest overlay. Bare midriff showing small red heart tattoo centered on lower belly. Top edge of white shorts waistband visible at bottom edge (uniform waist-up y=5..8 to y=508..512 on 512x512 canvas). Expression/pose: Slight head tilt, brows gently raised, interested attentive smile."
+    },
+    {
+      "id": "expr-thinking",
+      "tier": "tier_1_expressions",
+      "reason": "HTTP 429 RESOURCE_EXHAUSTED (resets after 2h53m24s from 2026-12-20T01:03 EST)",
+      "exact_prompt": "Photoreal-leaning, semi-realistic, mature character illustration of Valley Net (adult woman, 21), almond glowing red eyes, strong natural dark brows, defined nose, natural soft rose lips, real jawline and chin volume, soft realistic skin shading, detailed dry straight blonde hair strands past shoulders with center-parted fringe. NOT chibi, NOT huge round anime eyes, NOT flat sticker, NOT sketch/lineart. Black gaming headset with thin microphone boom on viewer's right cheek/jaw. White leather buckle dog collar/choker snug around neck in BOTH casual and business outfits. Clean smooth warm peach skin (#F3D4C0), ABSOLUTELY NO freckles anywhere. Solid flat pure bright chroma-key green (#00FF00) background, zero shadow/gradient. NO text, NO watermark, NO logo, NO orb/sphere/globe/crystal ball, NO laptop/phone, NO star prop, NO school uniform, NO sailor collar, NO pleated skirt. Adult, tasteful, SFW. CASUAL OUTFIT: White cropped tank top underneath continuous black fishnet sleeves and chest overlay. Bare midriff showing small red heart tattoo centered on lower belly. Top edge of white shorts waistband visible at bottom edge (uniform waist-up y=5..8 to y=508..512 on 512x512 canvas). Expression/pose: Gaze slightly up and aside, thoughtful pursed neutral mouth."
+    },
+    {
+      "id": "expr-heart-hands",
+      "tier": "tier_1_expressions",
+      "reason": "HTTP 429 RESOURCE_EXHAUSTED (resets after 2h53m24s from 2026-12-20T01:03 EST)",
+      "exact_prompt": "Photoreal-leaning, semi-realistic, mature character illustration of Valley Net (adult woman, 21), almond glowing red eyes, strong natural dark brows, defined nose, natural soft rose lips, real jawline and chin volume, soft realistic skin shading, detailed dry straight blonde hair strands past shoulders with center-parted fringe. NOT chibi, NOT huge round anime eyes, NOT flat sticker, NOT sketch/lineart. Black gaming headset with thin microphone boom on viewer's right cheek/jaw. White leather buckle dog collar/choker snug around neck in BOTH casual and business outfits. Clean smooth warm peach skin (#F3D4C0), ABSOLUTELY NO freckles anywhere. Solid flat pure bright chroma-key green (#00FF00) background, zero shadow/gradient. NO text, NO watermark, NO logo, NO orb/sphere/globe/crystal ball, NO laptop/phone, NO star prop, NO school uniform, NO sailor collar, NO pleated skirt. Adult, tasteful, SFW. CASUAL OUTFIT: White cropped tank top underneath continuous black fishnet sleeves and chest overlay. Bare midriff showing small red heart tattoo centered on lower belly. Top edge of white shorts waistband visible at bottom edge (uniform waist-up y=5..8 to y=508..512 on 512x512 canvas). Expression/pose: Both hands forming a heart at her chest (hands only, no floating heart graphic), warm smile, 5 fingers each."
+    },
+    {
+      "id": "expr-thumbs-up",
+      "tier": "tier_1_expressions",
+      "reason": "HTTP 429 RESOURCE_EXHAUSTED (resets after 2h53m24s from 2026-12-20T01:03 EST)",
+      "exact_prompt": "Photoreal-leaning, semi-realistic, mature character illustration of Valley Net (adult woman, 21), almond glowing red eyes, strong natural dark brows, defined nose, natural soft rose lips, real jawline and chin volume, soft realistic skin shading, detailed dry straight blonde hair strands past shoulders with center-parted fringe. NOT chibi, NOT huge round anime eyes, NOT flat sticker, NOT sketch/lineart. Black gaming headset with thin microphone boom on viewer's right cheek/jaw. White leather buckle dog collar/choker snug around neck in BOTH casual and business outfits. Clean smooth warm peach skin (#F3D4C0), ABSOLUTELY NO freckles anywhere. Solid flat pure bright chroma-key green (#00FF00) background, zero shadow/gradient. NO text, NO watermark, NO logo, NO orb/sphere/globe/crystal ball, NO laptop/phone, NO star prop, NO school uniform, NO sailor collar, NO pleated skirt. Adult, tasteful, SFW. CASUAL OUTFIT: White cropped tank top underneath continuous black fishnet sleeves and chest overlay. Bare midriff showing small red heart tattoo centered on lower belly. Top edge of white shorts waistband visible at bottom edge (uniform waist-up y=5..8 to y=508..512 on 512x512 canvas). Expression/pose: Right hand thumbs-up near chest/shoulder, big grin, waist-up (never bust-close), 5 fingers."
+    },
+    {
+      "id": "expr-pointing-own-mouth",
+      "tier": "tier_1_expressions",
+      "reason": "HTTP 429 RESOURCE_EXHAUSTED (resets after 2h53m24s from 2026-12-20T01:03 EST)",
+      "exact_prompt": "Photoreal-leaning, semi-realistic, mature character illustration of Valley Net (adult woman, 21), almond glowing red eyes, strong natural dark brows, defined nose, natural soft rose lips, real jawline and chin volume, soft realistic skin shading, detailed dry straight blonde hair strands past shoulders with center-parted fringe. NOT chibi, NOT huge round anime eyes, NOT flat sticker, NOT sketch/lineart. Black gaming headset with thin microphone boom on viewer's right cheek/jaw. White leather buckle dog collar/choker snug around neck in BOTH casual and business outfits. Clean smooth warm peach skin (#F3D4C0), ABSOLUTELY NO freckles anywhere. Solid flat pure bright chroma-key green (#00FF00) background, zero shadow/gradient. NO text, NO watermark, NO logo, NO orb/sphere/globe/crystal ball, NO laptop/phone, NO star prop, NO school uniform, NO sailor collar, NO pleated skirt. Adult, tasteful, SFW. CASUAL OUTFIT: White cropped tank top underneath continuous black fishnet sleeves and chest overlay. Bare midriff showing small red heart tattoo centered on lower belly. Top edge of white shorts waistband visible at bottom edge (uniform waist-up y=5..8 to y=508..512 on 512x512 canvas). Expression/pose: Index finger pointing playfully right at her own mouth (not chin), 5 fingers."
+    },
+    {
+      "id": "expr-wave-hello",
+      "tier": "tier_1_expressions",
+      "reason": "HTTP 429 RESOURCE_EXHAUSTED (resets after 2h53m24s from 2026-12-20T01:03 EST)",
+      "exact_prompt": "Photoreal-leaning, semi-realistic, mature character illustration of Valley Net (adult woman, 21), almond glowing red eyes, strong natural dark brows, defined nose, natural soft rose lips, real jawline and chin volume, soft realistic skin shading, detailed dry straight blonde hair strands past shoulders with center-parted fringe. NOT chibi, NOT huge round anime eyes, NOT flat sticker, NOT sketch/lineart. Black gaming headset with thin microphone boom on viewer's right cheek/jaw. White leather buckle dog collar/choker snug around neck in BOTH casual and business outfits. Clean smooth warm peach skin (#F3D4C0), ABSOLUTELY NO freckles anywhere. Solid flat pure bright chroma-key green (#00FF00) background, zero shadow/gradient. NO text, NO watermark, NO logo, NO orb/sphere/globe/crystal ball, NO laptop/phone, NO star prop, NO school uniform, NO sailor collar, NO pleated skirt. Adult, tasteful, SFW. CASUAL OUTFIT: White cropped tank top underneath continuous black fishnet sleeves and chest overlay. Bare midriff showing small red heart tattoo centered on lower belly. Top edge of white shorts waistband visible at bottom edge (uniform waist-up y=5..8 to y=508..512 on 512x512 canvas). Expression/pose: Friendly open-palm wave hello, warm smile, 5 clearly separated fingers."
+    },
+    {
+      "id": "expr-business-smile",
+      "tier": "tier_1_expressions",
+      "reason": "HTTP 429 RESOURCE_EXHAUSTED (resets after 2h53m24s from 2026-12-20T01:03 EST)",
+      "exact_prompt": "Photoreal-leaning, semi-realistic, mature character illustration of Valley Net (adult woman, 21), almond glowing red eyes, strong natural dark brows, defined nose, natural soft rose lips, real jawline and chin volume, soft realistic skin shading, detailed dry straight blonde hair strands past shoulders with center-parted fringe. NOT chibi, NOT huge round anime eyes, NOT flat sticker, NOT sketch/lineart. Black gaming headset with thin microphone boom on viewer's right cheek/jaw. White leather buckle dog collar/choker snug around neck in BOTH casual and business outfits. Clean smooth warm peach skin (#F3D4C0), ABSOLUTELY NO freckles anywhere. Solid flat pure bright chroma-key green (#00FF00) background, zero shadow/gradient. NO text, NO watermark, NO logo, NO orb/sphere/globe/crystal ball, NO laptop/phone, NO star prop, NO school uniform, NO sailor collar, NO pleated skirt. Adult, tasteful, SFW. BUSINESS OUTFIT: Tailored all-white suit jacket/blazer buttoned at waist over white tank top, WHITE BUCKLE COLLAR retained, NO fishnet (uniform waist-up y=5..8 to y=508..512 on 512x512 canvas). Expression/pose: Business white suit + white collar, confident professional smile."
+    },
+    {
+      "id": "expr-business-presenting",
+      "tier": "tier_1_expressions",
+      "reason": "HTTP 429 RESOURCE_EXHAUSTED (resets after 2h53m24s from 2026-12-20T01:03 EST)",
+      "exact_prompt": "Photoreal-leaning, semi-realistic, mature character illustration of Valley Net (adult woman, 21), almond glowing red eyes, strong natural dark brows, defined nose, natural soft rose lips, real jawline and chin volume, soft realistic skin shading, detailed dry straight blonde hair strands past shoulders with center-parted fringe. NOT chibi, NOT huge round anime eyes, NOT flat sticker, NOT sketch/lineart. Black gaming headset with thin microphone boom on viewer's right cheek/jaw. White leather buckle dog collar/choker snug around neck in BOTH casual and business outfits. Clean smooth warm peach skin (#F3D4C0), ABSOLUTELY NO freckles anywhere. Solid flat pure bright chroma-key green (#00FF00) background, zero shadow/gradient. NO text, NO watermark, NO logo, NO orb/sphere/globe/crystal ball, NO laptop/phone, NO star prop, NO school uniform, NO sailor collar, NO pleated skirt. Adult, tasteful, SFW. BUSINESS OUTFIT: Tailored all-white suit jacket/blazer buttoned at waist over white tank top, WHITE BUCKLE COLLAR retained, NO fishnet (uniform waist-up y=5..8 to y=508..512 on 512x512 canvas). Expression/pose: Business white suit + white collar, presenting open palm outward, 5 clear fingers."
+    },
+    {
+      "id": "master-casual-plate",
+      "tier": "tier_1_puppet",
+      "reason": "HTTP 429 RESOURCE_EXHAUSTED (resets after 2h53m24s from 2026-12-20T01:03 EST)",
+      "exact_prompt": "Photoreal-leaning, semi-realistic, mature character illustration of Valley Net (adult woman, 21), almond glowing red eyes, strong natural dark brows, defined nose, natural soft rose lips, real jawline and chin volume, soft realistic skin shading, detailed dry straight blonde hair strands past shoulders with center-parted fringe. NOT chibi, NOT huge round anime eyes, NOT flat sticker, NOT sketch/lineart. Black gaming headset with thin microphone boom on viewer's right cheek/jaw. White leather buckle dog collar/choker snug around neck in BOTH casual and business outfits. Clean smooth warm peach skin (#F3D4C0), ABSOLUTELY NO freckles anywhere. Solid flat pure bright chroma-key green (#00FF00) background, zero shadow/gradient. NO text, NO watermark, NO logo, NO orb/sphere/globe/crystal ball, NO laptop/phone, NO star prop, NO school uniform, NO sailor collar, NO pleated skirt. Adult, tasteful, SFW. CASUAL OUTFIT: White cropped tank top underneath continuous black fishnet sleeves and chest overlay. Bare midriff showing small red heart tattoo centered on lower belly. Top edge of white shorts waistband visible at bottom edge (uniform waist-up y=5..8 to y=508..512 on 512x512 canvas). Real face with real jaw shading. Neutral riggable front-facing A-pose, elbows slightly bent, arms angled 25-30 degrees away from torso, open 5-finger hands clearly separated inside frame."
+    },
+    {
+      "id": "master-business-plate",
+      "tier": "tier_1_puppet",
+      "reason": "HTTP 429 RESOURCE_EXHAUSTED (resets after 2h53m24s from 2026-12-20T01:03 EST)",
+      "exact_prompt": "Photoreal-leaning, semi-realistic, mature character illustration of Valley Net (adult woman, 21), almond glowing red eyes, strong natural dark brows, defined nose, natural soft rose lips, real jawline and chin volume, soft realistic skin shading, detailed dry straight blonde hair strands past shoulders with center-parted fringe. NOT chibi, NOT huge round anime eyes, NOT flat sticker, NOT sketch/lineart. Black gaming headset with thin microphone boom on viewer's right cheek/jaw. White leather buckle dog collar/choker snug around neck in BOTH casual and business outfits. Clean smooth warm peach skin (#F3D4C0), ABSOLUTELY NO freckles anywhere. Solid flat pure bright chroma-key green (#00FF00) background, zero shadow/gradient. NO text, NO watermark, NO logo, NO orb/sphere/globe/crystal ball, NO laptop/phone, NO star prop, NO school uniform, NO sailor collar, NO pleated skirt. Adult, tasteful, SFW. BUSINESS OUTFIT: Tailored all-white suit jacket/blazer buttoned at waist over white tank top, WHITE BUCKLE COLLAR retained, NO fishnet (uniform waist-up y=5..8 to y=508..512 on 512x512 canvas). Real face matching casual master plate. Same A-pose geometry, arms angled away from torso, open 5-finger hands separated inside frame."
+    },
+    {
+      "id": "hands-sprite-sheet-lr",
+      "tier": "tier_1_puppet",
+      "reason": "HTTP 429 RESOURCE_EXHAUSTED (resets after 2h53m24s from 2026-12-20T01:03 EST)",
+      "exact_prompt": "Evenly spaced grid on solid #00FF00 background showing Valley Net's semi-realistic slender hands (EXACTLY 5 fingers each, clean wrists) for BOTH left & right: open relaxed, peace, thumbs-up, pointing, heart-half, presenting open palm, wave."
+    },
+    {
+      "id": "pose-061-remaining-5-visemes",
+      "tier": "tier_2_poses",
+      "reason": "HTTP 429 RESOURCE_EXHAUSTED (resets after 2h53m24s from 2026-12-20T01:03 EST)",
+      "exact_prompt": "Generate clean mouth viseme patches matching pose-061 skin/lip tone for: mbp (M/B/P closed press), fv (F/V teeth on lip), eh (medium EH), oh (rounded OH), oo (small pursed OO)."
+    },
+    {
+      "id": "pose-001-talking-one-hand",
+      "tier": "tier_2_poses",
+      "reason": "HTTP 429 RESOURCE_EXHAUSTED (resets after 2h53m24s from 2026-12-20T01:03 EST)",
+      "exact_prompt": "Photoreal-leaning, semi-realistic, mature character illustration of Valley Net (adult woman, 21), almond glowing red eyes, strong natural dark brows, defined nose, natural soft rose lips, real jawline and chin volume, soft realistic skin shading, detailed dry straight blonde hair strands past shoulders with center-parted fringe. NOT chibi, NOT huge round anime eyes, NOT flat sticker, NOT sketch/lineart. Black gaming headset with thin microphone boom on viewer's right cheek/jaw. White leather buckle dog collar/choker snug around neck in BOTH casual and business outfits. Clean smooth warm peach skin (#F3D4C0), ABSOLUTELY NO freckles anywhere. Solid flat pure bright chroma-key green (#00FF00) background, zero shadow/gradient. NO text, NO watermark, NO logo, NO orb/sphere/globe/crystal ball, NO laptop/phone, NO star prop, NO school uniform, NO sailor collar, NO pleated skirt. Adult, tasteful, SFW. CASUAL OUTFIT: White cropped tank top underneath continuous black fishnet sleeves and chest overlay. Bare midriff showing small red heart tattoo centered on lower belly. Top edge of white shorts waistband visible at bottom edge (uniform waist-up y=5..8 to y=508..512 on 512x512 canvas). Gesture: Joyful talking, one hand open-palm explaining."
+    },
+    {
+      "id": "pose-009-thumbs-up",
+      "tier": "tier_2_poses",
+      "reason": "HTTP 429 RESOURCE_EXHAUSTED (resets after 2h53m24s from 2026-12-20T01:03 EST)",
+      "exact_prompt": "Photoreal-leaning, semi-realistic, mature character illustration of Valley Net (adult woman, 21), almond glowing red eyes, strong natural dark brows, defined nose, natural soft rose lips, real jawline and chin volume, soft realistic skin shading, detailed dry straight blonde hair strands past shoulders with center-parted fringe. NOT chibi, NOT huge round anime eyes, NOT flat sticker, NOT sketch/lineart. Black gaming headset with thin microphone boom on viewer's right cheek/jaw. White leather buckle dog collar/choker snug around neck in BOTH casual and business outfits. Clean smooth warm peach skin (#F3D4C0), ABSOLUTELY NO freckles anywhere. Solid flat pure bright chroma-key green (#00FF00) background, zero shadow/gradient. NO text, NO watermark, NO logo, NO orb/sphere/globe/crystal ball, NO laptop/phone, NO star prop, NO school uniform, NO sailor collar, NO pleated skirt. Adult, tasteful, SFW. CASUAL OUTFIT: White cropped tank top underneath continuous black fishnet sleeves and chest overlay. Bare midriff showing small red heart tattoo centered on lower belly. Top edge of white shorts waistband visible at bottom edge (uniform waist-up y=5..8 to y=508..512 on 512x512 canvas). Gesture: Thumbs up grin, 5 clear unmerged fingers."
+    },
+    {
+      "id": "pose-pointing-own-mouth",
+      "tier": "tier_2_poses",
+      "reason": "HTTP 429 RESOURCE_EXHAUSTED (resets after 2h53m24s from 2026-12-20T01:03 EST)",
+      "exact_prompt": "Photoreal-leaning, semi-realistic, mature character illustration of Valley Net (adult woman, 21), almond glowing red eyes, strong natural dark brows, defined nose, natural soft rose lips, real jawline and chin volume, soft realistic skin shading, detailed dry straight blonde hair strands past shoulders with center-parted fringe. NOT chibi, NOT huge round anime eyes, NOT flat sticker, NOT sketch/lineart. Black gaming headset with thin microphone boom on viewer's right cheek/jaw. White leather buckle dog collar/choker snug around neck in BOTH casual and business outfits. Clean smooth warm peach skin (#F3D4C0), ABSOLUTELY NO freckles anywhere. Solid flat pure bright chroma-key green (#00FF00) background, zero shadow/gradient. NO text, NO watermark, NO logo, NO orb/sphere/globe/crystal ball, NO laptop/phone, NO star prop, NO school uniform, NO sailor collar, NO pleated skirt. Adult, tasteful, SFW. CASUAL OUTFIT: White cropped tank top underneath continuous black fishnet sleeves and chest overlay. Bare midriff showing small red heart tattoo centered on lower belly. Top edge of white shorts waistband visible at bottom edge (uniform waist-up y=5..8 to y=508..512 on 512x512 canvas). Gesture: Index finger touching/pointing right at mouth (not chin)."
+    },
+    {
+      "id": "waifu-01-peace-overhead",
+      "tier": "tier_2_poses",
+      "reason": "HTTP 429 RESOURCE_EXHAUSTED (resets after 2h53m24s from 2026-12-20T01:03 EST)",
+      "exact_prompt": "Photoreal-leaning, semi-realistic, mature character illustration of Valley Net (adult woman, 21), almond glowing red eyes, strong natural dark brows, defined nose, natural soft rose lips, real jawline and chin volume, soft realistic skin shading, detailed dry straight blonde hair strands past shoulders with center-parted fringe. NOT chibi, NOT huge round anime eyes, NOT flat sticker, NOT sketch/lineart. Black gaming headset with thin microphone boom on viewer's right cheek/jaw. White leather buckle dog collar/choker snug around neck in BOTH casual and business outfits. Clean smooth warm peach skin (#F3D4C0), ABSOLUTELY NO freckles anywhere. Solid flat pure bright chroma-key green (#00FF00) background, zero shadow/gradient. NO text, NO watermark, NO logo, NO orb/sphere/globe/crystal ball, NO laptop/phone, NO star prop, NO school uniform, NO sailor collar, NO pleated skirt. Adult, tasteful, SFW. CASUAL OUTFIT: White cropped tank top underneath continuous black fishnet sleeves and chest overlay. Bare midriff showing small red heart tattoo centered on lower belly. Top edge of white shorts waistband visible at bottom edge (uniform waist-up y=5..8 to y=508..512 on 512x512 canvas). Gesture: One arm raised high peace sign above head (natural finger length)."
+    },
+    {
+      "id": "waifu-03-side-lean-peace",
+      "tier": "tier_2_poses",
+      "reason": "HTTP 429 RESOURCE_EXHAUSTED (resets after 2h53m24s from 2026-12-20T01:03 EST)",
+      "exact_prompt": "Photoreal-leaning, semi-realistic, mature character illustration of Valley Net (adult woman, 21), almond glowing red eyes, strong natural dark brows, defined nose, natural soft rose lips, real jawline and chin volume, soft realistic skin shading, detailed dry straight blonde hair strands past shoulders with center-parted fringe. NOT chibi, NOT huge round anime eyes, NOT flat sticker, NOT sketch/lineart. Black gaming headset with thin microphone boom on viewer's right cheek/jaw. White leather buckle dog collar/choker snug around neck in BOTH casual and business outfits. Clean smooth warm peach skin (#F3D4C0), ABSOLUTELY NO freckles anywhere. Solid flat pure bright chroma-key green (#00FF00) background, zero shadow/gradient. NO text, NO watermark, NO logo, NO orb/sphere/globe/crystal ball, NO laptop/phone, NO star prop, NO school uniform, NO sailor collar, NO pleated skirt. Adult, tasteful, SFW. CASUAL OUTFIT: White cropped tank top underneath continuous black fishnet sleeves and chest overlay. Bare midriff showing small red heart tattoo centered on lower belly. Top edge of white shorts waistband visible at bottom edge (uniform waist-up y=5..8 to y=508..512 on 512x512 canvas). Gesture: Side lean peace sign near temple, ~58px right-edge margin, other hand on hip."
+    },
+    {
+      "id": "waifu-04-wink-peace-cheek",
+      "tier": "tier_2_poses",
+      "reason": "HTTP 429 RESOURCE_EXHAUSTED (resets after 2h53m24s from 2026-12-20T01:03 EST)",
+      "exact_prompt": "Photoreal-leaning, semi-realistic, mature character illustration of Valley Net (adult woman, 21), almond glowing red eyes, strong natural dark brows, defined nose, natural soft rose lips, real jawline and chin volume, soft realistic skin shading, detailed dry straight blonde hair strands past shoulders with center-parted fringe. NOT chibi, NOT huge round anime eyes, NOT flat sticker, NOT sketch/lineart. Black gaming headset with thin microphone boom on viewer's right cheek/jaw. White leather buckle dog collar/choker snug around neck in BOTH casual and business outfits. Clean smooth warm peach skin (#F3D4C0), ABSOLUTELY NO freckles anywhere. Solid flat pure bright chroma-key green (#00FF00) background, zero shadow/gradient. NO text, NO watermark, NO logo, NO orb/sphere/globe/crystal ball, NO laptop/phone, NO star prop, NO school uniform, NO sailor collar, NO pleated skirt. Adult, tasteful, SFW. CASUAL OUTFIT: White cropped tank top underneath continuous black fishnet sleeves and chest overlay. Bare midriff showing small red heart tattoo centered on lower belly. Top edge of white shorts waistband visible at bottom edge (uniform waist-up y=5..8 to y=508..512 on 512x512 canvas). Gesture: Big open smile, wink, peace sign beside cheek."
+    },
+    {
+      "id": "waifu-05-double-peace",
+      "tier": "tier_2_poses",
+      "reason": "HTTP 429 RESOURCE_EXHAUSTED (resets after 2h53m24s from 2026-12-20T01:03 EST)",
+      "exact_prompt": "Photoreal-leaning, semi-realistic, mature character illustration of Valley Net (adult woman, 21), almond glowing red eyes, strong natural dark brows, defined nose, natural soft rose lips, real jawline and chin volume, soft realistic skin shading, detailed dry straight blonde hair strands past shoulders with center-parted fringe. NOT chibi, NOT huge round anime eyes, NOT flat sticker, NOT sketch/lineart. Black gaming headset with thin microphone boom on viewer's right cheek/jaw. White leather buckle dog collar/choker snug around neck in BOTH casual and business outfits. Clean smooth warm peach skin (#F3D4C0), ABSOLUTELY NO freckles anywhere. Solid flat pure bright chroma-key green (#00FF00) background, zero shadow/gradient. NO text, NO watermark, NO logo, NO orb/sphere/globe/crystal ball, NO laptop/phone, NO star prop, NO school uniform, NO sailor collar, NO pleated skirt. Adult, tasteful, SFW. CASUAL OUTFIT: White cropped tank top underneath continuous black fishnet sleeves and chest overlay. Bare midriff showing small red heart tattoo centered on lower belly. Top edge of white shorts waistband visible at bottom edge (uniform waist-up y=5..8 to y=508..512 on 512x512 canvas). Gesture: Both hands peace signs framing face at cheek height, waist-up (never top-down)."
+    },
+    {
+      "id": "waifu-06-chin-hands-dreamy",
+      "tier": "tier_2_poses",
+      "reason": "HTTP 429 RESOURCE_EXHAUSTED (resets after 2h53m24s from 2026-12-20T01:03 EST)",
+      "exact_prompt": "Photoreal-leaning, semi-realistic, mature character illustration of Valley Net (adult woman, 21), almond glowing red eyes, strong natural dark brows, defined nose, natural soft rose lips, real jawline and chin volume, soft realistic skin shading, detailed dry straight blonde hair strands past shoulders with center-parted fringe. NOT chibi, NOT huge round anime eyes, NOT flat sticker, NOT sketch/lineart. Black gaming headset with thin microphone boom on viewer's right cheek/jaw. White leather buckle dog collar/choker snug around neck in BOTH casual and business outfits. Clean smooth warm peach skin (#F3D4C0), ABSOLUTELY NO freckles anywhere. Solid flat pure bright chroma-key green (#00FF00) background, zero shadow/gradient. NO text, NO watermark, NO logo, NO orb/sphere/globe/crystal ball, NO laptop/phone, NO star prop, NO school uniform, NO sailor collar, NO pleated skirt. Adult, tasteful, SFW. CASUAL OUTFIT: White cropped tank top underneath continuous black fishnet sleeves and chest overlay. Bare midriff showing small red heart tattoo centered on lower belly. Top edge of white shorts waistband visible at bottom edge (uniform waist-up y=5..8 to y=508..512 on 512x512 canvas). Gesture: Both hands cupping cleanly under chin (elbows tucked, torso full height, hands NOT merged into cheeks)."
+    },
+    {
+      "id": "waifu-07-heart-hands",
+      "tier": "tier_2_poses",
+      "reason": "HTTP 429 RESOURCE_EXHAUSTED (resets after 2h53m24s from 2026-12-20T01:03 EST)",
+      "exact_prompt": "Photoreal-leaning, semi-realistic, mature character illustration of Valley Net (adult woman, 21), almond glowing red eyes, strong natural dark brows, defined nose, natural soft rose lips, real jawline and chin volume, soft realistic skin shading, detailed dry straight blonde hair strands past shoulders with center-parted fringe. NOT chibi, NOT huge round anime eyes, NOT flat sticker, NOT sketch/lineart. Black gaming headset with thin microphone boom on viewer's right cheek/jaw. White leather buckle dog collar/choker snug around neck in BOTH casual and business outfits. Clean smooth warm peach skin (#F3D4C0), ABSOLUTELY NO freckles anywhere. Solid flat pure bright chroma-key green (#00FF00) background, zero shadow/gradient. NO text, NO watermark, NO logo, NO orb/sphere/globe/crystal ball, NO laptop/phone, NO star prop, NO school uniform, NO sailor collar, NO pleated skirt. Adult, tasteful, SFW. CASUAL OUTFIT: White cropped tank top underneath continuous black fishnet sleeves and chest overlay. Bare midriff showing small red heart tattoo centered on lower belly. Top edge of white shorts waistband visible at bottom edge (uniform waist-up y=5..8 to y=508..512 on 512x512 canvas). Gesture: Both hands forming clean heart at chest, separated fingertips."
+    },
+    {
+      "id": "standing-01-arms-down",
+      "tier": "tier_2_poses",
+      "reason": "HTTP 429 RESOURCE_EXHAUSTED (resets after 2h53m24s from 2026-12-20T01:03 EST)",
+      "exact_prompt": "Photoreal-leaning, semi-realistic, mature character illustration of Valley Net (adult woman, 21), almond glowing red eyes, strong natural dark brows, defined nose, natural soft rose lips, real jawline and chin volume, soft realistic skin shading, detailed dry straight blonde hair strands past shoulders with center-parted fringe. NOT chibi, NOT huge round anime eyes, NOT flat sticker, NOT sketch/lineart. Black gaming headset with thin microphone boom on viewer's right cheek/jaw. White leather buckle dog collar/choker snug around neck in BOTH casual and business outfits. Clean smooth warm peach skin (#F3D4C0), ABSOLUTELY NO freckles anywhere. Solid flat pure bright chroma-key green (#00FF00) background, zero shadow/gradient. NO text, NO watermark, NO logo, NO orb/sphere/globe/crystal ball, NO laptop/phone, NO star prop, NO school uniform, NO sailor collar, NO pleated skirt. Adult, tasteful, SFW. CASUAL OUTFIT: White cropped tank top underneath continuous black fishnet sleeves and chest overlay. Bare midriff showing small red heart tattoo centered on lower belly. Top edge of white shorts waistband visible at bottom edge (uniform waist-up y=5..8 to y=508..512 on 512x512 canvas). Gesture: Neutral standing casual, arms down along sides."
+    },
+    {
+      "id": "standing-02-arms-crossed",
+      "tier": "tier_2_poses",
+      "reason": "HTTP 429 RESOURCE_EXHAUSTED (resets after 2h53m24s from 2026-12-20T01:03 EST)",
+      "exact_prompt": "Photoreal-leaning, semi-realistic, mature character illustration of Valley Net (adult woman, 21), almond glowing red eyes, strong natural dark brows, defined nose, natural soft rose lips, real jawline and chin volume, soft realistic skin shading, detailed dry straight blonde hair strands past shoulders with center-parted fringe. NOT chibi, NOT huge round anime eyes, NOT flat sticker, NOT sketch/lineart. Black gaming headset with thin microphone boom on viewer's right cheek/jaw. White leather buckle dog collar/choker snug around neck in BOTH casual and business outfits. Clean smooth warm peach skin (#F3D4C0), ABSOLUTELY NO freckles anywhere. Solid flat pure bright chroma-key green (#00FF00) background, zero shadow/gradient. NO text, NO watermark, NO logo, NO orb/sphere/globe/crystal ball, NO laptop/phone, NO star prop, NO school uniform, NO sailor collar, NO pleated skirt. Adult, tasteful, SFW. CASUAL OUTFIT: White cropped tank top underneath continuous black fishnet sleeves and chest overlay. Bare midriff showing small red heart tattoo centered on lower belly. Top edge of white shorts waistband visible at bottom edge (uniform waist-up y=5..8 to y=508..512 on 512x512 canvas). Gesture: Arms crossed below bust keeping red belly heart visible, clear fingers."
+    },
+    {
+      "id": "standing-03-hand-on-hip",
+      "tier": "tier_2_poses",
+      "reason": "HTTP 429 RESOURCE_EXHAUSTED (resets after 2h53m24s from 2026-12-20T01:03 EST)",
+      "exact_prompt": "Photoreal-leaning, semi-realistic, mature character illustration of Valley Net (adult woman, 21), almond glowing red eyes, strong natural dark brows, defined nose, natural soft rose lips, real jawline and chin volume, soft realistic skin shading, detailed dry straight blonde hair strands past shoulders with center-parted fringe. NOT chibi, NOT huge round anime eyes, NOT flat sticker, NOT sketch/lineart. Black gaming headset with thin microphone boom on viewer's right cheek/jaw. White leather buckle dog collar/choker snug around neck in BOTH casual and business outfits. Clean smooth warm peach skin (#F3D4C0), ABSOLUTELY NO freckles anywhere. Solid flat pure bright chroma-key green (#00FF00) background, zero shadow/gradient. NO text, NO watermark, NO logo, NO orb/sphere/globe/crystal ball, NO laptop/phone, NO star prop, NO school uniform, NO sailor collar, NO pleated skirt. Adult, tasteful, SFW. CASUAL OUTFIT: White cropped tank top underneath continuous black fishnet sleeves and chest overlay. Bare midriff showing small red heart tattoo centered on lower belly. Top edge of white shorts waistband visible at bottom edge (uniform waist-up y=5..8 to y=508..512 on 512x512 canvas). Gesture: One hand on hip, relaxed casual stance."
+    },
+    {
+      "id": "standing-04-hands-clasped",
+      "tier": "tier_2_poses",
+      "reason": "HTTP 429 RESOURCE_EXHAUSTED (resets after 2h53m24s from 2026-12-20T01:03 EST)",
+      "exact_prompt": "Photoreal-leaning, semi-realistic, mature character illustration of Valley Net (adult woman, 21), almond glowing red eyes, strong natural dark brows, defined nose, natural soft rose lips, real jawline and chin volume, soft realistic skin shading, detailed dry straight blonde hair strands past shoulders with center-parted fringe. NOT chibi, NOT huge round anime eyes, NOT flat sticker, NOT sketch/lineart. Black gaming headset with thin microphone boom on viewer's right cheek/jaw. White leather buckle dog collar/choker snug around neck in BOTH casual and business outfits. Clean smooth warm peach skin (#F3D4C0), ABSOLUTELY NO freckles anywhere. Solid flat pure bright chroma-key green (#00FF00) background, zero shadow/gradient. NO text, NO watermark, NO logo, NO orb/sphere/globe/crystal ball, NO laptop/phone, NO star prop, NO school uniform, NO sailor collar, NO pleated skirt. Adult, tasteful, SFW. CASUAL OUTFIT: White cropped tank top underneath continuous black fishnet sleeves and chest overlay. Bare midriff showing small red heart tattoo centered on lower belly. Top edge of white shorts waistband visible at bottom edge (uniform waist-up y=5..8 to y=508..512 on 512x512 canvas). Gesture: Hands lightly clasped at waist without hiding red belly heart."
+    },
+    {
+      "id": "standing-05-hand-in-hair",
+      "tier": "tier_2_poses",
+      "reason": "HTTP 429 RESOURCE_EXHAUSTED (resets after 2h53m24s from 2026-12-20T01:03 EST)",
+      "exact_prompt": "Photoreal-leaning, semi-realistic, mature character illustration of Valley Net (adult woman, 21), almond glowing red eyes, strong natural dark brows, defined nose, natural soft rose lips, real jawline and chin volume, soft realistic skin shading, detailed dry straight blonde hair strands past shoulders with center-parted fringe. NOT chibi, NOT huge round anime eyes, NOT flat sticker, NOT sketch/lineart. Black gaming headset with thin microphone boom on viewer's right cheek/jaw. White leather buckle dog collar/choker snug around neck in BOTH casual and business outfits. Clean smooth warm peach skin (#F3D4C0), ABSOLUTELY NO freckles anywhere. Solid flat pure bright chroma-key green (#00FF00) background, zero shadow/gradient. NO text, NO watermark, NO logo, NO orb/sphere/globe/crystal ball, NO laptop/phone, NO star prop, NO school uniform, NO sailor collar, NO pleated skirt. Adult, tasteful, SFW. CASUAL OUTFIT: White cropped tank top underneath continuous black fishnet sleeves and chest overlay. Bare midriff showing small red heart tattoo centered on lower belly. Top edge of white shorts waistband visible at bottom edge (uniform waist-up y=5..8 to y=508..512 on 512x512 canvas). Gesture: One hand gently brushing through blonde hair."
+    },
+    {
+      "id": "business-01-hands-on-hips",
+      "tier": "tier_2_poses",
+      "reason": "HTTP 429 RESOURCE_EXHAUSTED (resets after 2h53m24s from 2026-12-20T01:03 EST)",
+      "exact_prompt": "Photoreal-leaning, semi-realistic, mature character illustration of Valley Net (adult woman, 21), almond glowing red eyes, strong natural dark brows, defined nose, natural soft rose lips, real jawline and chin volume, soft realistic skin shading, detailed dry straight blonde hair strands past shoulders with center-parted fringe. NOT chibi, NOT huge round anime eyes, NOT flat sticker, NOT sketch/lineart. Black gaming headset with thin microphone boom on viewer's right cheek/jaw. White leather buckle dog collar/choker snug around neck in BOTH casual and business outfits. Clean smooth warm peach skin (#F3D4C0), ABSOLUTELY NO freckles anywhere. Solid flat pure bright chroma-key green (#00FF00) background, zero shadow/gradient. NO text, NO watermark, NO logo, NO orb/sphere/globe/crystal ball, NO laptop/phone, NO star prop, NO school uniform, NO sailor collar, NO pleated skirt. Adult, tasteful, SFW. BUSINESS OUTFIT: Tailored all-white suit jacket/blazer buttoned at waist over white tank top, WHITE BUCKLE COLLAR retained, NO fishnet (uniform waist-up y=5..8 to y=508..512 on 512x512 canvas). Gesture: Both hands on hips, confident professional stance."
+    },
+    {
+      "id": "business-02-arms-crossed",
+      "tier": "tier_2_poses",
+      "reason": "HTTP 429 RESOURCE_EXHAUSTED (resets after 2h53m24s from 2026-12-20T01:03 EST)",
+      "exact_prompt": "Photoreal-leaning, semi-realistic, mature character illustration of Valley Net (adult woman, 21), almond glowing red eyes, strong natural dark brows, defined nose, natural soft rose lips, real jawline and chin volume, soft realistic skin shading, detailed dry straight blonde hair strands past shoulders with center-parted fringe. NOT chibi, NOT huge round anime eyes, NOT flat sticker, NOT sketch/lineart. Black gaming headset with thin microphone boom on viewer's right cheek/jaw. White leather buckle dog collar/choker snug around neck in BOTH casual and business outfits. Clean smooth warm peach skin (#F3D4C0), ABSOLUTELY NO freckles anywhere. Solid flat pure bright chroma-key green (#00FF00) background, zero shadow/gradient. NO text, NO watermark, NO logo, NO orb/sphere/globe/crystal ball, NO laptop/phone, NO star prop, NO school uniform, NO sailor collar, NO pleated skirt. Adult, tasteful, SFW. BUSINESS OUTFIT: Tailored all-white suit jacket/blazer buttoned at waist over white tank top, WHITE BUCKLE COLLAR retained, NO fishnet (uniform waist-up y=5..8 to y=508..512 on 512x512 canvas). Gesture: Arms crossed cleanly over white suit jacket waist."
+    },
+    {
+      "id": "business-03-presenting-open-palm",
+      "tier": "tier_2_poses",
+      "reason": "HTTP 429 RESOURCE_EXHAUSTED (resets after 2h53m24s from 2026-12-20T01:03 EST)",
+      "exact_prompt": "Photoreal-leaning, semi-realistic, mature character illustration of Valley Net (adult woman, 21), almond glowing red eyes, strong natural dark brows, defined nose, natural soft rose lips, real jawline and chin volume, soft realistic skin shading, detailed dry straight blonde hair strands past shoulders with center-parted fringe. NOT chibi, NOT huge round anime eyes, NOT flat sticker, NOT sketch/lineart. Black gaming headset with thin microphone boom on viewer's right cheek/jaw. White leather buckle dog collar/choker snug around neck in BOTH casual and business outfits. Clean smooth warm peach skin (#F3D4C0), ABSOLUTELY NO freckles anywhere. Solid flat pure bright chroma-key green (#00FF00) background, zero shadow/gradient. NO text, NO watermark, NO logo, NO orb/sphere/globe/crystal ball, NO laptop/phone, NO star prop, NO school uniform, NO sailor collar, NO pleated skirt. Adult, tasteful, SFW. BUSINESS OUTFIT: Tailored all-white suit jacket/blazer buttoned at waist over white tank top, WHITE BUCKLE COLLAR retained, NO fishnet (uniform waist-up y=5..8 to y=508..512 on 512x512 canvas). Gesture: Presenting open palm attached cleanly at wrist, 5 separated fingers."
+    },
+    {
+      "id": "business-04-hands-clasped",
+      "tier": "tier_2_poses",
+      "reason": "HTTP 429 RESOURCE_EXHAUSTED (resets after 2h53m24s from 2026-12-20T01:03 EST)",
+      "exact_prompt": "Photoreal-leaning, semi-realistic, mature character illustration of Valley Net (adult woman, 21), almond glowing red eyes, strong natural dark brows, defined nose, natural soft rose lips, real jawline and chin volume, soft realistic skin shading, detailed dry straight blonde hair strands past shoulders with center-parted fringe. NOT chibi, NOT huge round anime eyes, NOT flat sticker, NOT sketch/lineart. Black gaming headset with thin microphone boom on viewer's right cheek/jaw. White leather buckle dog collar/choker snug around neck in BOTH casual and business outfits. Clean smooth warm peach skin (#F3D4C0), ABSOLUTELY NO freckles anywhere. Solid flat pure bright chroma-key green (#00FF00) background, zero shadow/gradient. NO text, NO watermark, NO logo, NO orb/sphere/globe/crystal ball, NO laptop/phone, NO star prop, NO school uniform, NO sailor collar, NO pleated skirt. Adult, tasteful, SFW. BUSINESS OUTFIT: Tailored all-white suit jacket/blazer buttoned at waist over white tank top, WHITE BUCKLE COLLAR retained, NO fishnet (uniform waist-up y=5..8 to y=508..512 on 512x512 canvas). Gesture: Polite professional hands clasped at waist."
+    },
+    {
+      "id": "business-05-hand-on-hip",
+      "tier": "tier_2_poses",
+      "reason": "HTTP 429 RESOURCE_EXHAUSTED (resets after 2h53m24s from 2026-12-20T01:03 EST)",
+      "exact_prompt": "Photoreal-leaning, semi-realistic, mature character illustration of Valley Net (adult woman, 21), almond glowing red eyes, strong natural dark brows, defined nose, natural soft rose lips, real jawline and chin volume, soft realistic skin shading, detailed dry straight blonde hair strands past shoulders with center-parted fringe. NOT chibi, NOT huge round anime eyes, NOT flat sticker, NOT sketch/lineart. Black gaming headset with thin microphone boom on viewer's right cheek/jaw. White leather buckle dog collar/choker snug around neck in BOTH casual and business outfits. Clean smooth warm peach skin (#F3D4C0), ABSOLUTELY NO freckles anywhere. Solid flat pure bright chroma-key green (#00FF00) background, zero shadow/gradient. NO text, NO watermark, NO logo, NO orb/sphere/globe/crystal ball, NO laptop/phone, NO star prop, NO school uniform, NO sailor collar, NO pleated skirt. Adult, tasteful, SFW. BUSINESS OUTFIT: Tailored all-white suit jacket/blazer buttoned at waist over white tank top, WHITE BUCKLE COLLAR retained, NO fishnet (uniform waist-up y=5..8 to y=508..512 on 512x512 canvas). Gesture: One hand on hip, professional confident smile."
+    },
+    {
+      "id": "pose-006-pointing-right",
+      "tier": "tier_2_blocked_five",
+      "reason": "Previously safety-blocked; now HTTP 429 RESOURCE_EXHAUSTED (resets after 2h53m24s from 2026-12-20T01:03 EST)",
+      "exact_prompt": "Photoreal-leaning, semi-realistic, mature character illustration of Valley Net (adult woman, 21), almond glowing red eyes, strong natural dark brows, defined nose, natural soft rose lips, real jawline and chin volume, soft realistic skin shading, detailed dry straight blonde hair strands past shoulders with center-parted fringe. NOT chibi, NOT huge round anime eyes, NOT flat sticker, NOT sketch/lineart. Black gaming headset with thin microphone boom on viewer's right cheek/jaw. White leather buckle dog collar/choker snug around neck in BOTH casual and business outfits. Clean smooth warm peach skin (#F3D4C0), ABSOLUTELY NO freckles anywhere. Solid flat pure bright chroma-key green (#00FF00) background, zero shadow/gradient. NO text, NO watermark, NO logo, NO orb/sphere/globe/crystal ball, NO laptop/phone, NO star prop, NO school uniform, NO sailor collar, NO pleated skirt. Adult, tasteful, SFW. CASUAL OUTFIT: White cropped tank top underneath continuous black fishnet sleeves and chest overlay. Bare midriff showing small red heart tattoo centered on lower belly. Top edge of white shorts waistband visible at bottom edge (uniform waist-up y=5..8 to y=508..512 on 512x512 canvas). Gesture: Pointing to viewer's right caption area, joyful, waist-up."
+    },
+    {
+      "id": "pose-011-wave-hello",
+      "tier": "tier_2_blocked_five",
+      "reason": "Previously safety-blocked; now HTTP 429 RESOURCE_EXHAUSTED (resets after 2h53m24s from 2026-12-20T01:03 EST)",
+      "exact_prompt": "Photoreal-leaning, semi-realistic, mature character illustration of Valley Net (adult woman, 21), almond glowing red eyes, strong natural dark brows, defined nose, natural soft rose lips, real jawline and chin volume, soft realistic skin shading, detailed dry straight blonde hair strands past shoulders with center-parted fringe. NOT chibi, NOT huge round anime eyes, NOT flat sticker, NOT sketch/lineart. Black gaming headset with thin microphone boom on viewer's right cheek/jaw. White leather buckle dog collar/choker snug around neck in BOTH casual and business outfits. Clean smooth warm peach skin (#F3D4C0), ABSOLUTELY NO freckles anywhere. Solid flat pure bright chroma-key green (#00FF00) background, zero shadow/gradient. NO text, NO watermark, NO logo, NO orb/sphere/globe/crystal ball, NO laptop/phone, NO star prop, NO school uniform, NO sailor collar, NO pleated skirt. Adult, tasteful, SFW. CASUAL OUTFIT: White cropped tank top underneath continuous black fishnet sleeves and chest overlay. Bare midriff showing small red heart tattoo centered on lower belly. Top edge of white shorts waistband visible at bottom edge (uniform waist-up y=5..8 to y=508..512 on 512x512 canvas). Gesture: Warm welcoming open-palm wave hello, 5 separated fingers."
+    },
+    {
+      "id": "pose-008-counting-three",
+      "tier": "tier_2_blocked_five",
+      "reason": "Previously safety-blocked; now HTTP 429 RESOURCE_EXHAUSTED (resets after 2h53m24s from 2026-12-20T01:03 EST)",
+      "exact_prompt": "Photoreal-leaning, semi-realistic, mature character illustration of Valley Net (adult woman, 21), almond glowing red eyes, strong natural dark brows, defined nose, natural soft rose lips, real jawline and chin volume, soft realistic skin shading, detailed dry straight blonde hair strands past shoulders with center-parted fringe. NOT chibi, NOT huge round anime eyes, NOT flat sticker, NOT sketch/lineart. Black gaming headset with thin microphone boom on viewer's right cheek/jaw. White leather buckle dog collar/choker snug around neck in BOTH casual and business outfits. Clean smooth warm peach skin (#F3D4C0), ABSOLUTELY NO freckles anywhere. Solid flat pure bright chroma-key green (#00FF00) background, zero shadow/gradient. NO text, NO watermark, NO logo, NO orb/sphere/globe/crystal ball, NO laptop/phone, NO star prop, NO school uniform, NO sailor collar, NO pleated skirt. Adult, tasteful, SFW. CASUAL OUTFIT: White cropped tank top underneath continuous black fishnet sleeves and chest overlay. Bare midriff showing small red heart tattoo centered on lower belly. Top edge of white shorts waistband visible at bottom edge (uniform waist-up y=5..8 to y=508..512 on 512x512 canvas). Gesture: Holding up three fingers clearly (index/middle/ring)."
+    },
+    {
+      "id": "pose-010-thumbs-down",
+      "tier": "tier_2_blocked_five",
+      "reason": "Previously safety-blocked; now HTTP 429 RESOURCE_EXHAUSTED (resets after 2h53m24s from 2026-12-20T01:03 EST)",
+      "exact_prompt": "Photoreal-leaning, semi-realistic, mature character illustration of Valley Net (adult woman, 21), almond glowing red eyes, strong natural dark brows, defined nose, natural soft rose lips, real jawline and chin volume, soft realistic skin shading, detailed dry straight blonde hair strands past shoulders with center-parted fringe. NOT chibi, NOT huge round anime eyes, NOT flat sticker, NOT sketch/lineart. Black gaming headset with thin microphone boom on viewer's right cheek/jaw. White leather buckle dog collar/choker snug around neck in BOTH casual and business outfits. Clean smooth warm peach skin (#F3D4C0), ABSOLUTELY NO freckles anywhere. Solid flat pure bright chroma-key green (#00FF00) background, zero shadow/gradient. NO text, NO watermark, NO logo, NO orb/sphere/globe/crystal ball, NO laptop/phone, NO star prop, NO school uniform, NO sailor collar, NO pleated skirt. Adult, tasteful, SFW. CASUAL OUTFIT: White cropped tank top underneath continuous black fishnet sleeves and chest overlay. Bare midriff showing small red heart tattoo centered on lower belly. Top edge of white shorts waistband visible at bottom edge (uniform waist-up y=5..8 to y=508..512 on 512x512 canvas). Gesture: Playful thumbs-down smirk, 5 clear fingers."
+    },
+    {
+      "id": "pose-012-wave-goodbye",
+      "tier": "tier_2_blocked_five",
+      "reason": "Previously safety-blocked; now HTTP 429 RESOURCE_EXHAUSTED (resets after 2h53m24s from 2026-12-20T01:03 EST)",
+      "exact_prompt": "Photoreal-leaning, semi-realistic, mature character illustration of Valley Net (adult woman, 21), almond glowing red eyes, strong natural dark brows, defined nose, natural soft rose lips, real jawline and chin volume, soft realistic skin shading, detailed dry straight blonde hair strands past shoulders with center-parted fringe. NOT chibi, NOT huge round anime eyes, NOT flat sticker, NOT sketch/lineart. Black gaming headset with thin microphone boom on viewer's right cheek/jaw. White leather buckle dog collar/choker snug around neck in BOTH casual and business outfits. Clean smooth warm peach skin (#F3D4C0), ABSOLUTELY NO freckles anywhere. Solid flat pure bright chroma-key green (#00FF00) background, zero shadow/gradient. NO text, NO watermark, NO logo, NO orb/sphere/globe/crystal ball, NO laptop/phone, NO star prop, NO school uniform, NO sailor collar, NO pleated skirt. Adult, tasteful, SFW. CASUAL OUTFIT: White cropped tank top underneath continuous black fishnet sleeves and chest overlay. Bare midriff showing small red heart tattoo centered on lower belly. Top edge of white shorts waistband visible at bottom edge (uniform waist-up y=5..8 to y=508..512 on 512x512 canvas). Gesture: Playful open-palm goodbye wave, waist-up."
+    },
+    {
+      "id": "mannequin-pose-001-talking-one-hand",
+      "tier": "tier_3_mannequin",
+      "reason": "HTTP 429 RESOURCE_EXHAUSTED (resets after 2h53m24s from 2026-12-20T01:03 EST)",
+      "exact_prompt": "Photoreal-leaning, semi-realistic, mature character illustration of Valley Net (adult woman, 21), almond glowing red eyes, strong natural dark brows, defined nose, natural soft rose lips, real jawline and chin volume, soft realistic skin shading, detailed dry straight blonde hair strands past shoulders with center-parted fringe. NOT chibi, NOT huge round anime eyes, NOT flat sticker, NOT sketch/lineart. Black gaming headset with thin microphone boom on viewer's right cheek/jaw. White leather buckle dog collar/choker snug around neck in BOTH casual and business outfits. Clean smooth warm peach skin (#F3D4C0), ABSOLUTELY NO freckles anywhere. Solid flat pure bright chroma-key green (#00FF00) background, zero shadow/gradient. NO text, NO watermark, NO logo, NO orb/sphere/globe/crystal ball, NO laptop/phone, NO star prop, NO school uniform, NO sailor collar, NO pleated skirt. Adult, tasteful, SFW. CASUAL OUTFIT: White cropped tank top underneath continuous black fishnet sleeves and chest overlay. Bare midriff showing small red heart tattoo centered on lower belly. Top edge of white shorts waistband visible at bottom edge (uniform waist-up y=5..8 to y=508..512 on 512x512 canvas). COMPLETELY, COMPLETELY BLANK FEATURELESS MANNEQUIN FACE \u2014 flat single uniform peach skin tone across the entire face oval, ZERO eyes/brows/nose/mouth/blush/freckles/shading hints. Gesture: Joyful talking, one hand open-palm explaining."
+    },
+    {
+      "id": "mannequin-pose-009-thumbs-up",
+      "tier": "tier_3_mannequin",
+      "reason": "HTTP 429 RESOURCE_EXHAUSTED (resets after 2h53m24s from 2026-12-20T01:03 EST)",
+      "exact_prompt": "Photoreal-leaning, semi-realistic, mature character illustration of Valley Net (adult woman, 21), almond glowing red eyes, strong natural dark brows, defined nose, natural soft rose lips, real jawline and chin volume, soft realistic skin shading, detailed dry straight blonde hair strands past shoulders with center-parted fringe. NOT chibi, NOT huge round anime eyes, NOT flat sticker, NOT sketch/lineart. Black gaming headset with thin microphone boom on viewer's right cheek/jaw. White leather buckle dog collar/choker snug around neck in BOTH casual and business outfits. Clean smooth warm peach skin (#F3D4C0), ABSOLUTELY NO freckles anywhere. Solid flat pure bright chroma-key green (#00FF00) background, zero shadow/gradient. NO text, NO watermark, NO logo, NO orb/sphere/globe/crystal ball, NO laptop/phone, NO star prop, NO school uniform, NO sailor collar, NO pleated skirt. Adult, tasteful, SFW. CASUAL OUTFIT: White cropped tank top underneath continuous black fishnet sleeves and chest overlay. Bare midriff showing small red heart tattoo centered on lower belly. Top edge of white shorts waistband visible at bottom edge (uniform waist-up y=5..8 to y=508..512 on 512x512 canvas). COMPLETELY, COMPLETELY BLANK FEATURELESS MANNEQUIN FACE \u2014 flat single uniform peach skin tone across the entire face oval, ZERO eyes/brows/nose/mouth/blush/freckles/shading hints. Gesture: Thumbs up grin, 5 clear unmerged fingers."
+    },
+    {
+      "id": "mannequin-pose-pointing-own-mouth",
+      "tier": "tier_3_mannequin",
+      "reason": "HTTP 429 RESOURCE_EXHAUSTED (resets after 2h53m24s from 2026-12-20T01:03 EST)",
+      "exact_prompt": "Photoreal-leaning, semi-realistic, mature character illustration of Valley Net (adult woman, 21), almond glowing red eyes, strong natural dark brows, defined nose, natural soft rose lips, real jawline and chin volume, soft realistic skin shading, detailed dry straight blonde hair strands past shoulders with center-parted fringe. NOT chibi, NOT huge round anime eyes, NOT flat sticker, NOT sketch/lineart. Black gaming headset with thin microphone boom on viewer's right cheek/jaw. White leather buckle dog collar/choker snug around neck in BOTH casual and business outfits. Clean smooth warm peach skin (#F3D4C0), ABSOLUTELY NO freckles anywhere. Solid flat pure bright chroma-key green (#00FF00) background, zero shadow/gradient. NO text, NO watermark, NO logo, NO orb/sphere/globe/crystal ball, NO laptop/phone, NO star prop, NO school uniform, NO sailor collar, NO pleated skirt. Adult, tasteful, SFW. CASUAL OUTFIT: White cropped tank top underneath continuous black fishnet sleeves and chest overlay. Bare midriff showing small red heart tattoo centered on lower belly. Top edge of white shorts waistband visible at bottom edge (uniform waist-up y=5..8 to y=508..512 on 512x512 canvas). COMPLETELY, COMPLETELY BLANK FEATURELESS MANNEQUIN FACE \u2014 flat single uniform peach skin tone across the entire face oval, ZERO eyes/brows/nose/mouth/blush/freckles/shading hints. Gesture: Index finger touching/pointing right at mouth (not chin)."
+    },
+    {
+      "id": "mannequin-waifu-01-peace-overhead",
+      "tier": "tier_3_mannequin",
+      "reason": "HTTP 429 RESOURCE_EXHAUSTED (resets after 2h53m24s from 2026-12-20T01:03 EST)",
+      "exact_prompt": "Photoreal-leaning, semi-realistic, mature character illustration of Valley Net (adult woman, 21), almond glowing red eyes, strong natural dark brows, defined nose, natural soft rose lips, real jawline and chin volume, soft realistic skin shading, detailed dry straight blonde hair strands past shoulders with center-parted fringe. NOT chibi, NOT huge round anime eyes, NOT flat sticker, NOT sketch/lineart. Black gaming headset with thin microphone boom on viewer's right cheek/jaw. White leather buckle dog collar/choker snug around neck in BOTH casual and business outfits. Clean smooth warm peach skin (#F3D4C0), ABSOLUTELY NO freckles anywhere. Solid flat pure bright chroma-key green (#00FF00) background, zero shadow/gradient. NO text, NO watermark, NO logo, NO orb/sphere/globe/crystal ball, NO laptop/phone, NO star prop, NO school uniform, NO sailor collar, NO pleated skirt. Adult, tasteful, SFW. CASUAL OUTFIT: White cropped tank top underneath continuous black fishnet sleeves and chest overlay. Bare midriff showing small red heart tattoo centered on lower belly. Top edge of white shorts waistband visible at bottom edge (uniform waist-up y=5..8 to y=508..512 on 512x512 canvas). COMPLETELY, COMPLETELY BLANK FEATURELESS MANNEQUIN FACE \u2014 flat single uniform peach skin tone across the entire face oval, ZERO eyes/brows/nose/mouth/blush/freckles/shading hints. Gesture: One arm raised high peace sign above head (natural finger length)."
+    },
+    {
+      "id": "mannequin-waifu-03-side-lean-peace",
+      "tier": "tier_3_mannequin",
+      "reason": "HTTP 429 RESOURCE_EXHAUSTED (resets after 2h53m24s from 2026-12-20T01:03 EST)",
+      "exact_prompt": "Photoreal-leaning, semi-realistic, mature character illustration of Valley Net (adult woman, 21), almond glowing red eyes, strong natural dark brows, defined nose, natural soft rose lips, real jawline and chin volume, soft realistic skin shading, detailed dry straight blonde hair strands past shoulders with center-parted fringe. NOT chibi, NOT huge round anime eyes, NOT flat sticker, NOT sketch/lineart. Black gaming headset with thin microphone boom on viewer's right cheek/jaw. White leather buckle dog collar/choker snug around neck in BOTH casual and business outfits. Clean smooth warm peach skin (#F3D4C0), ABSOLUTELY NO freckles anywhere. Solid flat pure bright chroma-key green (#00FF00) background, zero shadow/gradient. NO text, NO watermark, NO logo, NO orb/sphere/globe/crystal ball, NO laptop/phone, NO star prop, NO school uniform, NO sailor collar, NO pleated skirt. Adult, tasteful, SFW. CASUAL OUTFIT: White cropped tank top underneath continuous black fishnet sleeves and chest overlay. Bare midriff showing small red heart tattoo centered on lower belly. Top edge of white shorts waistband visible at bottom edge (uniform waist-up y=5..8 to y=508..512 on 512x512 canvas). COMPLETELY, COMPLETELY BLANK FEATURELESS MANNEQUIN FACE \u2014 flat single uniform peach skin tone across the entire face oval, ZERO eyes/brows/nose/mouth/blush/freckles/shading hints. Gesture: Side lean peace sign near temple, ~58px right-edge margin, other hand on hip."
+    },
+    {
+      "id": "mannequin-waifu-04-wink-peace-cheek",
+      "tier": "tier_3_mannequin",
+      "reason": "HTTP 429 RESOURCE_EXHAUSTED (resets after 2h53m24s from 2026-12-20T01:03 EST)",
+      "exact_prompt": "Photoreal-leaning, semi-realistic, mature character illustration of Valley Net (adult woman, 21), almond glowing red eyes, strong natural dark brows, defined nose, natural soft rose lips, real jawline and chin volume, soft realistic skin shading, detailed dry straight blonde hair strands past shoulders with center-parted fringe. NOT chibi, NOT huge round anime eyes, NOT flat sticker, NOT sketch/lineart. Black gaming headset with thin microphone boom on viewer's right cheek/jaw. White leather buckle dog collar/choker snug around neck in BOTH casual and business outfits. Clean smooth warm peach skin (#F3D4C0), ABSOLUTELY NO freckles anywhere. Solid flat pure bright chroma-key green (#00FF00) background, zero shadow/gradient. NO text, NO watermark, NO logo, NO orb/sphere/globe/crystal ball, NO laptop/phone, NO star prop, NO school uniform, NO sailor collar, NO pleated skirt. Adult, tasteful, SFW. CASUAL OUTFIT: White cropped tank top underneath continuous black fishnet sleeves and chest overlay. Bare midriff showing small red heart tattoo centered on lower belly. Top edge of white shorts waistband visible at bottom edge (uniform waist-up y=5..8 to y=508..512 on 512x512 canvas). COMPLETELY, COMPLETELY BLANK FEATURELESS MANNEQUIN FACE \u2014 flat single uniform peach skin tone across the entire face oval, ZERO eyes/brows/nose/mouth/blush/freckles/shading hints. Gesture: Big open smile, wink, peace sign beside cheek."
+    },
+    {
+      "id": "mannequin-waifu-05-double-peace",
+      "tier": "tier_3_mannequin",
+      "reason": "HTTP 429 RESOURCE_EXHAUSTED (resets after 2h53m24s from 2026-12-20T01:03 EST)",
+      "exact_prompt": "Photoreal-leaning, semi-realistic, mature character illustration of Valley Net (adult woman, 21), almond glowing red eyes, strong natural dark brows, defined nose, natural soft rose lips, real jawline and chin volume, soft realistic skin shading, detailed dry straight blonde hair strands past shoulders with center-parted fringe. NOT chibi, NOT huge round anime eyes, NOT flat sticker, NOT sketch/lineart. Black gaming headset with thin microphone boom on viewer's right cheek/jaw. White leather buckle dog collar/choker snug around neck in BOTH casual and business outfits. Clean smooth warm peach skin (#F3D4C0), ABSOLUTELY NO freckles anywhere. Solid flat pure bright chroma-key green (#00FF00) background, zero shadow/gradient. NO text, NO watermark, NO logo, NO orb/sphere/globe/crystal ball, NO laptop/phone, NO star prop, NO school uniform, NO sailor collar, NO pleated skirt. Adult, tasteful, SFW. CASUAL OUTFIT: White cropped tank top underneath continuous black fishnet sleeves and chest overlay. Bare midriff showing small red heart tattoo centered on lower belly. Top edge of white shorts waistband visible at bottom edge (uniform waist-up y=5..8 to y=508..512 on 512x512 canvas). COMPLETELY, COMPLETELY BLANK FEATURELESS MANNEQUIN FACE \u2014 flat single uniform peach skin tone across the entire face oval, ZERO eyes/brows/nose/mouth/blush/freckles/shading hints. Gesture: Both hands peace signs framing face at cheek height, waist-up (never top-down)."
+    },
+    {
+      "id": "mannequin-waifu-06-chin-hands-dreamy",
+      "tier": "tier_3_mannequin",
+      "reason": "HTTP 429 RESOURCE_EXHAUSTED (resets after 2h53m24s from 2026-12-20T01:03 EST)",
+      "exact_prompt": "Photoreal-leaning, semi-realistic, mature character illustration of Valley Net (adult woman, 21), almond glowing red eyes, strong natural dark brows, defined nose, natural soft rose lips, real jawline and chin volume, soft realistic skin shading, detailed dry straight blonde hair strands past shoulders with center-parted fringe. NOT chibi, NOT huge round anime eyes, NOT flat sticker, NOT sketch/lineart. Black gaming headset with thin microphone boom on viewer's right cheek/jaw. White leather buckle dog collar/choker snug around neck in BOTH casual and business outfits. Clean smooth warm peach skin (#F3D4C0), ABSOLUTELY NO freckles anywhere. Solid flat pure bright chroma-key green (#00FF00) background, zero shadow/gradient. NO text, NO watermark, NO logo, NO orb/sphere/globe/crystal ball, NO laptop/phone, NO star prop, NO school uniform, NO sailor collar, NO pleated skirt. Adult, tasteful, SFW. CASUAL OUTFIT: White cropped tank top underneath continuous black fishnet sleeves and chest overlay. Bare midriff showing small red heart tattoo centered on lower belly. Top edge of white shorts waistband visible at bottom edge (uniform waist-up y=5..8 to y=508..512 on 512x512 canvas). COMPLETELY, COMPLETELY BLANK FEATURELESS MANNEQUIN FACE \u2014 flat single uniform peach skin tone across the entire face oval, ZERO eyes/brows/nose/mouth/blush/freckles/shading hints. Gesture: Both hands cupping cleanly under chin (elbows tucked, torso full height, hands NOT merged into cheeks)."
+    },
+    {
+      "id": "mannequin-waifu-07-heart-hands",
+      "tier": "tier_3_mannequin",
+      "reason": "HTTP 429 RESOURCE_EXHAUSTED (resets after 2h53m24s from 2026-12-20T01:03 EST)",
+      "exact_prompt": "Photoreal-leaning, semi-realistic, mature character illustration of Valley Net (adult woman, 21), almond glowing red eyes, strong natural dark brows, defined nose, natural soft rose lips, real jawline and chin volume, soft realistic skin shading, detailed dry straight blonde hair strands past shoulders with center-parted fringe. NOT chibi, NOT huge round anime eyes, NOT flat sticker, NOT sketch/lineart. Black gaming headset with thin microphone boom on viewer's right cheek/jaw. White leather buckle dog collar/choker snug around neck in BOTH casual and business outfits. Clean smooth warm peach skin (#F3D4C0), ABSOLUTELY NO freckles anywhere. Solid flat pure bright chroma-key green (#00FF00) background, zero shadow/gradient. NO text, NO watermark, NO logo, NO orb/sphere/globe/crystal ball, NO laptop/phone, NO star prop, NO school uniform, NO sailor collar, NO pleated skirt. Adult, tasteful, SFW. CASUAL OUTFIT: White cropped tank top underneath continuous black fishnet sleeves and chest overlay. Bare midriff showing small red heart tattoo centered on lower belly. Top edge of white shorts waistband visible at bottom edge (uniform waist-up y=5..8 to y=508..512 on 512x512 canvas). COMPLETELY, COMPLETELY BLANK FEATURELESS MANNEQUIN FACE \u2014 flat single uniform peach skin tone across the entire face oval, ZERO eyes/brows/nose/mouth/blush/freckles/shading hints. Gesture: Both hands forming clean heart at chest, separated fingertips."
+    },
+    {
+      "id": "mannequin-standing-01-arms-down",
+      "tier": "tier_3_mannequin",
+      "reason": "HTTP 429 RESOURCE_EXHAUSTED (resets after 2h53m24s from 2026-12-20T01:03 EST)",
+      "exact_prompt": "Photoreal-leaning, semi-realistic, mature character illustration of Valley Net (adult woman, 21), almond glowing red eyes, strong natural dark brows, defined nose, natural soft rose lips, real jawline and chin volume, soft realistic skin shading, detailed dry straight blonde hair strands past shoulders with center-parted fringe. NOT chibi, NOT huge round anime eyes, NOT flat sticker, NOT sketch/lineart. Black gaming headset with thin microphone boom on viewer's right cheek/jaw. White leather buckle dog collar/choker snug around neck in BOTH casual and business outfits. Clean smooth warm peach skin (#F3D4C0), ABSOLUTELY NO freckles anywhere. Solid flat pure bright chroma-key green (#00FF00) background, zero shadow/gradient. NO text, NO watermark, NO logo, NO orb/sphere/globe/crystal ball, NO laptop/phone, NO star prop, NO school uniform, NO sailor collar, NO pleated skirt. Adult, tasteful, SFW. CASUAL OUTFIT: White cropped tank top underneath continuous black fishnet sleeves and chest overlay. Bare midriff showing small red heart tattoo centered on lower belly. Top edge of white shorts waistband visible at bottom edge (uniform waist-up y=5..8 to y=508..512 on 512x512 canvas). COMPLETELY, COMPLETELY BLANK FEATURELESS MANNEQUIN FACE \u2014 flat single uniform peach skin tone across the entire face oval, ZERO eyes/brows/nose/mouth/blush/freckles/shading hints. Gesture: Neutral standing casual, arms down along sides."
+    },
+    {
+      "id": "mannequin-standing-02-arms-crossed",
+      "tier": "tier_3_mannequin",
+      "reason": "HTTP 429 RESOURCE_EXHAUSTED (resets after 2h53m24s from 2026-12-20T01:03 EST)",
+      "exact_prompt": "Photoreal-leaning, semi-realistic, mature character illustration of Valley Net (adult woman, 21), almond glowing red eyes, strong natural dark brows, defined nose, natural soft rose lips, real jawline and chin volume, soft realistic skin shading, detailed dry straight blonde hair strands past shoulders with center-parted fringe. NOT chibi, NOT huge round anime eyes, NOT flat sticker, NOT sketch/lineart. Black gaming headset with thin microphone boom on viewer's right cheek/jaw. White leather buckle dog collar/choker snug around neck in BOTH casual and business outfits. Clean smooth warm peach skin (#F3D4C0), ABSOLUTELY NO freckles anywhere. Solid flat pure bright chroma-key green (#00FF00) background, zero shadow/gradient. NO text, NO watermark, NO logo, NO orb/sphere/globe/crystal ball, NO laptop/phone, NO star prop, NO school uniform, NO sailor collar, NO pleated skirt. Adult, tasteful, SFW. CASUAL OUTFIT: White cropped tank top underneath continuous black fishnet sleeves and chest overlay. Bare midriff showing small red heart tattoo centered on lower belly. Top edge of white shorts waistband visible at bottom edge (uniform waist-up y=5..8 to y=508..512 on 512x512 canvas). COMPLETELY, COMPLETELY BLANK FEATURELESS MANNEQUIN FACE \u2014 flat single uniform peach skin tone across the entire face oval, ZERO eyes/brows/nose/mouth/blush/freckles/shading hints. Gesture: Arms crossed below bust keeping red belly heart visible, clear fingers."
+    },
+    {
+      "id": "mannequin-standing-03-hand-on-hip",
+      "tier": "tier_3_mannequin",
+      "reason": "HTTP 429 RESOURCE_EXHAUSTED (resets after 2h53m24s from 2026-12-20T01:03 EST)",
+      "exact_prompt": "Photoreal-leaning, semi-realistic, mature character illustration of Valley Net (adult woman, 21), almond glowing red eyes, strong natural dark brows, defined nose, natural soft rose lips, real jawline and chin volume, soft realistic skin shading, detailed dry straight blonde hair strands past shoulders with center-parted fringe. NOT chibi, NOT huge round anime eyes, NOT flat sticker, NOT sketch/lineart. Black gaming headset with thin microphone boom on viewer's right cheek/jaw. White leather buckle dog collar/choker snug around neck in BOTH casual and business outfits. Clean smooth warm peach skin (#F3D4C0), ABSOLUTELY NO freckles anywhere. Solid flat pure bright chroma-key green (#00FF00) background, zero shadow/gradient. NO text, NO watermark, NO logo, NO orb/sphere/globe/crystal ball, NO laptop/phone, NO star prop, NO school uniform, NO sailor collar, NO pleated skirt. Adult, tasteful, SFW. CASUAL OUTFIT: White cropped tank top underneath continuous black fishnet sleeves and chest overlay. Bare midriff showing small red heart tattoo centered on lower belly. Top edge of white shorts waistband visible at bottom edge (uniform waist-up y=5..8 to y=508..512 on 512x512 canvas). COMPLETELY, COMPLETELY BLANK FEATURELESS MANNEQUIN FACE \u2014 flat single uniform peach skin tone across the entire face oval, ZERO eyes/brows/nose/mouth/blush/freckles/shading hints. Gesture: One hand on hip, relaxed casual stance."
+    },
+    {
+      "id": "mannequin-standing-04-hands-clasped",
+      "tier": "tier_3_mannequin",
+      "reason": "HTTP 429 RESOURCE_EXHAUSTED (resets after 2h53m24s from 2026-12-20T01:03 EST)",
+      "exact_prompt": "Photoreal-leaning, semi-realistic, mature character illustration of Valley Net (adult woman, 21), almond glowing red eyes, strong natural dark brows, defined nose, natural soft rose lips, real jawline and chin volume, soft realistic skin shading, detailed dry straight blonde hair strands past shoulders with center-parted fringe. NOT chibi, NOT huge round anime eyes, NOT flat sticker, NOT sketch/lineart. Black gaming headset with thin microphone boom on viewer's right cheek/jaw. White leather buckle dog collar/choker snug around neck in BOTH casual and business outfits. Clean smooth warm peach skin (#F3D4C0), ABSOLUTELY NO freckles anywhere. Solid flat pure bright chroma-key green (#00FF00) background, zero shadow/gradient. NO text, NO watermark, NO logo, NO orb/sphere/globe/crystal ball, NO laptop/phone, NO star prop, NO school uniform, NO sailor collar, NO pleated skirt. Adult, tasteful, SFW. CASUAL OUTFIT: White cropped tank top underneath continuous black fishnet sleeves and chest overlay. Bare midriff showing small red heart tattoo centered on lower belly. Top edge of white shorts waistband visible at bottom edge (uniform waist-up y=5..8 to y=508..512 on 512x512 canvas). COMPLETELY, COMPLETELY BLANK FEATURELESS MANNEQUIN FACE \u2014 flat single uniform peach skin tone across the entire face oval, ZERO eyes/brows/nose/mouth/blush/freckles/shading hints. Gesture: Hands lightly clasped at waist without hiding red belly heart."
+    },
+    {
+      "id": "mannequin-standing-05-hand-in-hair",
+      "tier": "tier_3_mannequin",
+      "reason": "HTTP 429 RESOURCE_EXHAUSTED (resets after 2h53m24s from 2026-12-20T01:03 EST)",
+      "exact_prompt": "Photoreal-leaning, semi-realistic, mature character illustration of Valley Net (adult woman, 21), almond glowing red eyes, strong natural dark brows, defined nose, natural soft rose lips, real jawline and chin volume, soft realistic skin shading, detailed dry straight blonde hair strands past shoulders with center-parted fringe. NOT chibi, NOT huge round anime eyes, NOT flat sticker, NOT sketch/lineart. Black gaming headset with thin microphone boom on viewer's right cheek/jaw. White leather buckle dog collar/choker snug around neck in BOTH casual and business outfits. Clean smooth warm peach skin (#F3D4C0), ABSOLUTELY NO freckles anywhere. Solid flat pure bright chroma-key green (#00FF00) background, zero shadow/gradient. NO text, NO watermark, NO logo, NO orb/sphere/globe/crystal ball, NO laptop/phone, NO star prop, NO school uniform, NO sailor collar, NO pleated skirt. Adult, tasteful, SFW. CASUAL OUTFIT: White cropped tank top underneath continuous black fishnet sleeves and chest overlay. Bare midriff showing small red heart tattoo centered on lower belly. Top edge of white shorts waistband visible at bottom edge (uniform waist-up y=5..8 to y=508..512 on 512x512 canvas). COMPLETELY, COMPLETELY BLANK FEATURELESS MANNEQUIN FACE \u2014 flat single uniform peach skin tone across the entire face oval, ZERO eyes/brows/nose/mouth/blush/freckles/shading hints. Gesture: One hand gently brushing through blonde hair."
+    },
+    {
+      "id": "mannequin-business-01-hands-on-hips",
+      "tier": "tier_3_mannequin",
+      "reason": "HTTP 429 RESOURCE_EXHAUSTED (resets after 2h53m24s from 2026-12-20T01:03 EST)",
+      "exact_prompt": "Photoreal-leaning, semi-realistic, mature character illustration of Valley Net (adult woman, 21), almond glowing red eyes, strong natural dark brows, defined nose, natural soft rose lips, real jawline and chin volume, soft realistic skin shading, detailed dry straight blonde hair strands past shoulders with center-parted fringe. NOT chibi, NOT huge round anime eyes, NOT flat sticker, NOT sketch/lineart. Black gaming headset with thin microphone boom on viewer's right cheek/jaw. White leather buckle dog collar/choker snug around neck in BOTH casual and business outfits. Clean smooth warm peach skin (#F3D4C0), ABSOLUTELY NO freckles anywhere. Solid flat pure bright chroma-key green (#00FF00) background, zero shadow/gradient. NO text, NO watermark, NO logo, NO orb/sphere/globe/crystal ball, NO laptop/phone, NO star prop, NO school uniform, NO sailor collar, NO pleated skirt. Adult, tasteful, SFW. BUSINESS OUTFIT: Tailored all-white suit jacket/blazer buttoned at waist over white tank top, WHITE BUCKLE COLLAR retained, NO fishnet (uniform waist-up y=5..8 to y=508..512 on 512x512 canvas). COMPLETELY, COMPLETELY BLANK FEATURELESS MANNEQUIN FACE \u2014 flat single uniform peach skin tone across the entire face oval, ZERO eyes/brows/nose/mouth/blush/freckles/shading hints. Gesture: Both hands on hips, confident professional stance."
+    },
+    {
+      "id": "mannequin-business-02-arms-crossed",
+      "tier": "tier_3_mannequin",
+      "reason": "HTTP 429 RESOURCE_EXHAUSTED (resets after 2h53m24s from 2026-12-20T01:03 EST)",
+      "exact_prompt": "Photoreal-leaning, semi-realistic, mature character illustration of Valley Net (adult woman, 21), almond glowing red eyes, strong natural dark brows, defined nose, natural soft rose lips, real jawline and chin volume, soft realistic skin shading, detailed dry straight blonde hair strands past shoulders with center-parted fringe. NOT chibi, NOT huge round anime eyes, NOT flat sticker, NOT sketch/lineart. Black gaming headset with thin microphone boom on viewer's right cheek/jaw. White leather buckle dog collar/choker snug around neck in BOTH casual and business outfits. Clean smooth warm peach skin (#F3D4C0), ABSOLUTELY NO freckles anywhere. Solid flat pure bright chroma-key green (#00FF00) background, zero shadow/gradient. NO text, NO watermark, NO logo, NO orb/sphere/globe/crystal ball, NO laptop/phone, NO star prop, NO school uniform, NO sailor collar, NO pleated skirt. Adult, tasteful, SFW. BUSINESS OUTFIT: Tailored all-white suit jacket/blazer buttoned at waist over white tank top, WHITE BUCKLE COLLAR retained, NO fishnet (uniform waist-up y=5..8 to y=508..512 on 512x512 canvas). COMPLETELY, COMPLETELY BLANK FEATURELESS MANNEQUIN FACE \u2014 flat single uniform peach skin tone across the entire face oval, ZERO eyes/brows/nose/mouth/blush/freckles/shading hints. Gesture: Arms crossed cleanly over white suit jacket waist."
+    },
+    {
+      "id": "mannequin-business-03-presenting-open-palm",
+      "tier": "tier_3_mannequin",
+      "reason": "HTTP 429 RESOURCE_EXHAUSTED (resets after 2h53m24s from 2026-12-20T01:03 EST)",
+      "exact_prompt": "Photoreal-leaning, semi-realistic, mature character illustration of Valley Net (adult woman, 21), almond glowing red eyes, strong natural dark brows, defined nose, natural soft rose lips, real jawline and chin volume, soft realistic skin shading, detailed dry straight blonde hair strands past shoulders with center-parted fringe. NOT chibi, NOT huge round anime eyes, NOT flat sticker, NOT sketch/lineart. Black gaming headset with thin microphone boom on viewer's right cheek/jaw. White leather buckle dog collar/choker snug around neck in BOTH casual and business outfits. Clean smooth warm peach skin (#F3D4C0), ABSOLUTELY NO freckles anywhere. Solid flat pure bright chroma-key green (#00FF00) background, zero shadow/gradient. NO text, NO watermark, NO logo, NO orb/sphere/globe/crystal ball, NO laptop/phone, NO star prop, NO school uniform, NO sailor collar, NO pleated skirt. Adult, tasteful, SFW. BUSINESS OUTFIT: Tailored all-white suit jacket/blazer buttoned at waist over white tank top, WHITE BUCKLE COLLAR retained, NO fishnet (uniform waist-up y=5..8 to y=508..512 on 512x512 canvas). COMPLETELY, COMPLETELY BLANK FEATURELESS MANNEQUIN FACE \u2014 flat single uniform peach skin tone across the entire face oval, ZERO eyes/brows/nose/mouth/blush/freckles/shading hints. Gesture: Presenting open palm attached cleanly at wrist, 5 separated fingers."
+    },
+    {
+      "id": "mannequin-business-04-hands-clasped",
+      "tier": "tier_3_mannequin",
+      "reason": "HTTP 429 RESOURCE_EXHAUSTED (resets after 2h53m24s from 2026-12-20T01:03 EST)",
+      "exact_prompt": "Photoreal-leaning, semi-realistic, mature character illustration of Valley Net (adult woman, 21), almond glowing red eyes, strong natural dark brows, defined nose, natural soft rose lips, real jawline and chin volume, soft realistic skin shading, detailed dry straight blonde hair strands past shoulders with center-parted fringe. NOT chibi, NOT huge round anime eyes, NOT flat sticker, NOT sketch/lineart. Black gaming headset with thin microphone boom on viewer's right cheek/jaw. White leather buckle dog collar/choker snug around neck in BOTH casual and business outfits. Clean smooth warm peach skin (#F3D4C0), ABSOLUTELY NO freckles anywhere. Solid flat pure bright chroma-key green (#00FF00) background, zero shadow/gradient. NO text, NO watermark, NO logo, NO orb/sphere/globe/crystal ball, NO laptop/phone, NO star prop, NO school uniform, NO sailor collar, NO pleated skirt. Adult, tasteful, SFW. BUSINESS OUTFIT: Tailored all-white suit jacket/blazer buttoned at waist over white tank top, WHITE BUCKLE COLLAR retained, NO fishnet (uniform waist-up y=5..8 to y=508..512 on 512x512 canvas). COMPLETELY, COMPLETELY BLANK FEATURELESS MANNEQUIN FACE \u2014 flat single uniform peach skin tone across the entire face oval, ZERO eyes/brows/nose/mouth/blush/freckles/shading hints. Gesture: Polite professional hands clasped at waist."
+    },
+    {
+      "id": "mannequin-business-05-hand-on-hip",
+      "tier": "tier_3_mannequin",
+      "reason": "HTTP 429 RESOURCE_EXHAUSTED (resets after 2h53m24s from 2026-12-20T01:03 EST)",
+      "exact_prompt": "Photoreal-leaning, semi-realistic, mature character illustration of Valley Net (adult woman, 21), almond glowing red eyes, strong natural dark brows, defined nose, natural soft rose lips, real jawline and chin volume, soft realistic skin shading, detailed dry straight blonde hair strands past shoulders with center-parted fringe. NOT chibi, NOT huge round anime eyes, NOT flat sticker, NOT sketch/lineart. Black gaming headset with thin microphone boom on viewer's right cheek/jaw. White leather buckle dog collar/choker snug around neck in BOTH casual and business outfits. Clean smooth warm peach skin (#F3D4C0), ABSOLUTELY NO freckles anywhere. Solid flat pure bright chroma-key green (#00FF00) background, zero shadow/gradient. NO text, NO watermark, NO logo, NO orb/sphere/globe/crystal ball, NO laptop/phone, NO star prop, NO school uniform, NO sailor collar, NO pleated skirt. Adult, tasteful, SFW. BUSINESS OUTFIT: Tailored all-white suit jacket/blazer buttoned at waist over white tank top, WHITE BUCKLE COLLAR retained, NO fishnet (uniform waist-up y=5..8 to y=508..512 on 512x512 canvas). COMPLETELY, COMPLETELY BLANK FEATURELESS MANNEQUIN FACE \u2014 flat single uniform peach skin tone across the entire face oval, ZERO eyes/brows/nose/mouth/blush/freckles/shading hints. Gesture: One hand on hip, professional confident smile."
+    },
+    {
+      "id": "face-remaining-17-layers",
+      "tier": "tier_3_face_layers",
+      "reason": "HTTP 429 RESOURCE_EXHAUSTED (resets after 2h53m24s from 2026-12-20T01:03 EST)",
+      "exact_prompt": "Extract from Tier 1 master plates or generate matching native-style sheets for: eyes-happy-arcs, gaze left/right/up, brows-sad, nose-scrunched, visemes mbp/fv/eh/oh/oo, expression mouths laugh/pout/surprised-o/thinking-flat, extras tear-joy/sweat-drop/heart-eyes."
+    },
+    {
+      "id": "backgrounds-remaining-28",
+      "tier": "tier_4_stretch",
+      "reason": "HTTP 429 RESOURCE_EXHAUSTED (resets after 2h53m24s from 2026-12-20T01:03 EST)",
+      "exact_prompt": "Generate 28 opaque 512x512 WebP backgrounds (dark caption-safe lower third, zero characters/text): 9 fantasy (castle, shrine, crystal cave, sky islands, etc.), 9 sci-fi (station, hologram lab, bridge, etc.), 10 nature (beach sunset, mountain lake, cherry blossoms, autumn forest, etc.)."
+    },
+    {
+      "id": "poses-expansion-toward-60-100",
+      "tier": "tier_4_stretch",
+      "reason": "HTTP 429 RESOURCE_EXHAUSTED (resets after 2h53m24s from 2026-12-20T01:03 EST)",
+      "exact_prompt": "Expand pose library per Section 10 (pointing left/up/down, counting 1/2/4/5, shrug, fist pump, clap, pleading, finger guns, rock-on, OK, call-me, blowing kiss, hand on chest, arms wide, thinking chin, adjusting headset, presenting L/R, bow, salute, etc.)."
+    }
+  ],
+  "push": "held - nothing committed or pushed"
+}

@@ -1,0 +1,115 @@
+{
+  "pack_id": "valley-babylon-photoreal",
+  "version": 1,
+  "checkpoint": "terminal_quota_paused",
+  "updated_at": "2026-12-20T01:07:00-05:00",
+  "counts": {
+    "tier_1_expressions_pass": 0,
+    "tier_1_expressions_target": 20,
+    "tier_1_parts_pass": 0,
+    "tier_1_parts_target": 70,
+    "tier_1_planned_blueprint_nodes": 97,
+    "tier_2_core_poses_pass": 1,
+    "tier_2_core_poses_target": 20,
+    "tier_2_blocked_five_pass": 0,
+    "tier_2_pose_061_visemes_pass": 4,
+    "tier_2_pose_061_eyelids_pass": 2,
+    "tier_3_mannequin_pass": 1,
+    "tier_3_mannequin_target": 20,
+    "tier_3_face_layers_pass": 23,
+    "tier_3_face_layers_target": 36,
+    "tier_3_face_layers_by_kind": {
+      "eyes": 8,
+      "brows": 4,
+      "nose": 1,
+      "mouth_viseme": 4,
+      "mouth_expression": 3,
+      "extra": 3
+    },
+    "tier_4_backgrounds_pass": 2,
+    "tier_4_backgrounds_target": 30,
+    "tier_4_expansion_poses_pass": 0
+  },
+  "babylon": {
+    "scene": "babylon-scene.json",
+    "live_node_count": 10,
+    "planned_track_b_blueprint_count": 97,
+    "draw_call_budget": 90,
+    "live_draw_calls": 6,
+    "proof": "babylon-proof/index.html",
+    "proof_run": true,
+    "proof_fps": 60,
+    "proof_screenshots": [
+      "qc/babylon-proof-live.webp",
+      "qc/babylon-proof-blink.webp",
+      "qc/babylon-proof-talk.webp"
+    ]
+  },
+  "references_opened_count": 26,
+  "sizes_bytes": {
+    "expressions_bytes": 0,
+    "poses_bytes": 32250,
+    "parts_bytes": 0,
+    "face_bytes": 21078,
+    "mannequin_bytes": 41676,
+    "backgrounds_bytes": 77484,
+    "zips": [
+      {
+        "file": "pose-pack-expressions.zip",
+        "bytes": 10243,
+        "entries": 1,
+        "sha256": "99504fa822afc94df3254d55404b5c551ace639421dcdcd97942d412be8112b3",
+        "testzip": "ok"
+      },
+      {
+        "file": "pose-pack-puppet.zip",
+        "bytes": 39871,
+        "entries": 25,
+        "sha256": "3dccfae4c87643f1fc122aecee836a3e2853fb0968aba629772b0873db877891",
+        "testzip": "ok"
+      },
+      {
+        "file": "pose-pack-library.zip",
+        "bytes": 121495,
+        "entries": 10,
+        "sha256": "f7c6767ad1fc039541e875978bc8e2e0e10d22ac513428d5a7713c5b4f076739",
+        "testzip": "ok"
+      },
+      {
+        "file": "pose-pack-complete.zip",
+        "bytes": 192986,
+        "entries": 35,
+        "sha256": "27820391a14067d63027a6640ad55c3ba90b52dd706b17791e33d99c7ed45f3f",
+        "testzip": "ok"
+      }
+    ]
+  },
+  "requests_for_valley": [
+    {
+      "area": "babylon_runtime",
+      "reason": "Prevent double-alpha darkening and horizontal mirroring in Babylon.js.",
+      "proposed_change": "Left-handed orthographic camera z=-50, MAX_RENDERINGGROUPS=8, sRGB, anisotropy=4, disableLighting=true with diffuseTexture+emissiveTexture, emissiveColor=White, diffuseColor=Black, useAlphaFromDiffuseTexture=true, NO duplicate opacityTexture on RGBA WebP."
+    },
+    {
+      "area": "face_roll_alignment",
+      "reason": "Naturally tilted poses like pose-061 (+9.09 deg) need face-group rotation instead of per-base nudged anchors.",
+      "proposed_change": "Rotate valley_face_group around (face.cx, face.cy) by -face.head_roll_deg."
+    },
+    {
+      "area": "ghost_arm_prevention",
+      "reason": "Track B torso underpaint/gap-filler layers must never show dark arm ghosts.",
+      "proposed_change": "Keep torso-only underpaint layers masked strictly inside torso bounds (arm zones alpha=0)."
+    }
+  ],
+  "questions_for_matt": [
+    "Once image-generator quota resets (~2h53m), proceed strictly Tier 1 (20 whole-pose photoreal expressions + casual/business master plates) before Tier 2/3/4 as ordered?",
+    "Confirm keeping `valley_vast5_*` excluded as off-model references and relying on `valley-casual-canonical`, `existing-006..023`, `valley-pose-001`, and Section 3?"
+  ],
+  "blockers": [
+    "image-generator HTTP 429 RESOURCE_EXHAUSTED ('You have exhausted your capacity on this model. Your quota will reset after 2h53m24s.')"
+  ],
+  "resume_queue_count": 70,
+  "resume_queue_ref": "manifest.json#resume_queue",
+  "next_node": "Tier 1 expr-neutral .. expr-business-presenting + Track B casual/business master plates after ~2h53m quota reset.",
+  "push": "held - nothing committed or pushed"
+}
