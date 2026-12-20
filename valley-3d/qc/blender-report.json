@@ -1,0 +1,17 @@
+{
+  "armature": "Valley Rig",
+  "bones": 61,
+  "meshObjects": 23,
+  "actions": 52,
+  "allFileImagesPacked": true,
+  "fileImages": 27,
+  "collections": [
+    "00 · Skeleton",
+    "01 · Anatomy and shorts",
+    "02 · Hair",
+    "03 · Headset and collar",
+    "04 · Casual",
+    "05 · Business"
+  ],
+  "nlaClips": 22
+}

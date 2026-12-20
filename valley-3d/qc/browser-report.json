@@ -1,0 +1,482 @@
+{
+  "meshCount": 30,
+  "bones": 61,
+  "groups": [
+    "idle",
+    "talking",
+    "wave",
+    "point-viewer",
+    "point-right",
+    "thumbs-up",
+    "peace",
+    "double-peace",
+    "heart-hands",
+    "presenting",
+    "hands-clasped",
+    "hand-on-hip",
+    "arms-crossed",
+    "thinking",
+    "surprised",
+    "laugh",
+    "blink-gaze",
+    "viseme-test",
+    "head-rom",
+    "arm-rom",
+    "point-mouth",
+    "shrug"
+  ],
+  "casual": {
+    "triangles": 81856,
+    "draws": 26,
+    "textures": 274027861.3333334,
+    "fps": 4.759071980963712,
+    "clip": "idle",
+    "morphs": {
+      "brows_raised": 0,
+      "brows_lowered": 0,
+      "brows_worried": 0,
+      "brows_angry": 0,
+      "blink_left": 0,
+      "blink_right": 0,
+      "eyes_wide": 0,
+      "eyes_happy": 0,
+      "wink_left": 0,
+      "wink_right": 0,
+      "laugh": 0,
+      "jaw_open": 0,
+      "big_smile": 0,
+      "viseme_fv": 0,
+      "viseme_sz": 0,
+      "viseme_slight": 0,
+      "viseme_eh": 0,
+      "viseme_ah": 0,
+      "viseme_ee": 0,
+      "viseme_oh": 0,
+      "viseme_oo": 0,
+      "viseme_tongue": 0,
+      "nose_scrunch": 0,
+      "smile": 0,
+      "smirk_left": 0,
+      "smirk_right": 0,
+      "sad_mouth": 0,
+      "pout": 0,
+      "lips_pursed": 0,
+      "jaw_left": 0,
+      "jaw_right": 0,
+      "jaw_forward": 0,
+      "viseme_rest": 0,
+      "viseme_closed": 0,
+      "cheek_raise": 0,
+      "cheek_puff": 0,
+      "chin_raise": 1
+    }
+  },
+  "business": {
+    "triangles": 85872,
+    "draws": 26,
+    "textures": 274027861.3333334,
+    "fps": 4.759071980963712,
+    "clip": "idle",
+    "morphs": {
+      "brows_raised": 0,
+      "brows_lowered": 0,
+      "brows_worried": 0,
+      "brows_angry": 0,
+      "blink_left": 0,
+      "blink_right": 0,
+      "eyes_wide": 0,
+      "eyes_happy": 0,
+      "wink_left": 0,
+      "wink_right": 0,
+      "laugh": 0,
+      "jaw_open": 0,
+      "big_smile": 0,
+      "viseme_fv": 0,
+      "viseme_sz": 0,
+      "viseme_slight": 0,
+      "viseme_eh": 0,
+      "viseme_ah": 0,
+      "viseme_ee": 0,
+      "viseme_oh": 0,
+      "viseme_oo": 0,
+      "viseme_tongue": 0,
+      "nose_scrunch": 0,
+      "smile": 0,
+      "smirk_left": 0,
+      "smirk_right": 0,
+      "sad_mouth": 0,
+      "pout": 0,
+      "lips_pursed": 0,
+      "jaw_left": 0,
+      "jaw_right": 0,
+      "jaw_forward": 0,
+      "viseme_rest": 0,
+      "viseme_closed": 0,
+      "cheek_raise": 0,
+      "cheek_puff": 0,
+      "chin_raise": 1
+    }
+  },
+  "morphs": {
+    "brows_raised": {
+      "influence": 1,
+      "maxVertexAxisDelta": 0.00500333309173584
+    },
+    "brows_lowered": {
+      "influence": 1,
+      "maxVertexAxisDelta": 0.006445050239562988
+    },
+    "brows_worried": {
+      "influence": 1,
+      "maxVertexAxisDelta": 0.0050334930419921875
+    },
+    "brows_angry": {
+      "influence": 1,
+      "maxVertexAxisDelta": 0.005478382110595703
+    },
+    "blink_left": {
+      "influence": 1,
+      "maxVertexAxisDelta": 0.013044357299804688
+    },
+    "blink_right": {
+      "influence": 1,
+      "maxVertexAxisDelta": 0.013044357299804688
+    },
+    "eyes_wide": {
+      "influence": 1,
+      "maxVertexAxisDelta": 0.0016723871231079102
+    },
+    "eyes_happy": {
+      "influence": 1,
+      "maxVertexAxisDelta": 0.004076480865478516
+    },
+    "wink_left": {
+      "influence": 1,
+      "maxVertexAxisDelta": 0.013146162033081055
+    },
+    "wink_right": {
+      "influence": 1,
+      "maxVertexAxisDelta": 0.013146162033081055
+    },
+    "laugh": {
+      "influence": 1,
+      "maxVertexAxisDelta": 0.026455044746398926
+    },
+    "jaw_open": {
+      "influence": 1,
+      "maxVertexAxisDelta": 0.028955034911632538
+    },
+    "big_smile": {
+      "influence": 1,
+      "maxVertexAxisDelta": 0.01465451717376709
+    },
+    "viseme_fv": {
+      "influence": 1,
+      "maxVertexAxisDelta": 0.007567793130874634
+    },
+    "viseme_sz": {
+      "influence": 1,
+      "maxVertexAxisDelta": 0.004935517907142639
+    },
+    "viseme_slight": {
+      "influence": 1,
+      "maxVertexAxisDelta": 0.007567793130874634
+    },
+    "viseme_eh": {
+      "influence": 1,
+      "maxVertexAxisDelta": 0.012174271047115326
+    },
+    "viseme_ah": {
+      "influence": 1,
+      "maxVertexAxisDelta": 0.026980824768543243
+    },
+    "viseme_ee": {
+      "influence": 1,
+      "maxVertexAxisDelta": 0.012425899505615234
+    },
+    "viseme_oh": {
+      "influence": 1,
+      "maxVertexAxisDelta": 0.017447471618652344
+    },
+    "viseme_oo": {
+      "influence": 1,
+      "maxVertexAxisDelta": 0.015034794807434082
+    },
+    "viseme_tongue": {
+      "influence": 1,
+      "maxVertexAxisDelta": 0.01381944864988327
+    },
+    "nose_scrunch": {
+      "influence": 1,
+      "maxVertexAxisDelta": 0.0035616159439086914
+    },
+    "smile": {
+      "influence": 1,
+      "maxVertexAxisDelta": 0.008762001991271973
+    },
+    "smirk_left": {
+      "influence": 1,
+      "maxVertexAxisDelta": 0.011242985725402832
+    },
+    "smirk_right": {
+      "influence": 1,
+      "maxVertexAxisDelta": 0.010874629020690918
+    },
+    "sad_mouth": {
+      "influence": 1,
+      "maxVertexAxisDelta": 0.00425875186920166
+    },
+    "pout": {
+      "influence": 1,
+      "maxVertexAxisDelta": 0.010431289672851562
+    },
+    "lips_pursed": {
+      "influence": 1,
+      "maxVertexAxisDelta": 0.014625295996665955
+    },
+    "jaw_left": {
+      "influence": 1,
+      "maxVertexAxisDelta": 0.004995205556042492
+    },
+    "jaw_right": {
+      "influence": 1,
+      "maxVertexAxisDelta": 0.004995204973965883
+    },
+    "jaw_forward": {
+      "influence": 1,
+      "maxVertexAxisDelta": 0.005999162793159485
+    },
+    "viseme_rest": {
+      "influence": 1,
+      "maxVertexAxisDelta": 0
+    },
+    "viseme_closed": {
+      "influence": 1,
+      "maxVertexAxisDelta": 0.004441261291503906
+    },
+    "cheek_raise": {
+      "influence": 1,
+      "maxVertexAxisDelta": 0.007899999618530273
+    },
+    "cheek_puff": {
+      "influence": 1,
+      "maxVertexAxisDelta": 0.005931958556175232
+    },
+    "chin_raise": {
+      "influence": 1,
+      "maxVertexAxisDelta": 0.004950046539306641
+    }
+  },
+  "faceTargets": [
+    "brows_raised",
+    "brows_lowered",
+    "brows_worried",
+    "brows_angry",
+    "blink_left",
+    "blink_right",
+    "eyes_wide",
+    "eyes_happy",
+    "wink_left",
+    "wink_right",
+    "laugh",
+    "jaw_open",
+    "big_smile",
+    "viseme_fv",
+    "viseme_sz",
+    "viseme_slight",
+    "viseme_eh",
+    "viseme_ah",
+    "viseme_ee",
+    "viseme_oh",
+    "viseme_oo",
+    "viseme_tongue",
+    "nose_scrunch",
+    "smile",
+    "smirk_left",
+    "smirk_right",
+    "sad_mouth",
+    "pout",
+    "lips_pursed",
+    "jaw_left",
+    "jaw_right",
+    "jaw_forward",
+    "viseme_rest",
+    "viseme_closed",
+    "cheek_raise",
+    "cheek_puff",
+    "chin_raise"
+  ],
+  "handDisplacement": 0.4315258560683391,
+  "vertexDelta": 0.7394131422042847,
+  "repeatSeekDistance": 0,
+  "ikMove": 0.4285823146786093,
+  "texturesReady": true,
+  "renderer": {
+    "vendor": "Google Inc. (Google)",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+  },
+  "version": "8.56.2",
+  "desktop": {
+    "stats": {
+      "triangles": 81856,
+      "draws": 26,
+      "textures": 274027861.3333334,
+      "fps": 4.4289921828258745,
+      "clip": "idle",
+      "morphs": {
+        "brows_raised": 0,
+        "brows_lowered": 0,
+        "brows_worried": 0,
+        "brows_angry": 0,
+        "blink_left": 0,
+        "blink_right": 0,
+        "eyes_wide": 0,
+        "eyes_happy": 0,
+        "wink_left": 0,
+        "wink_right": 0,
+        "laugh": 0,
+        "jaw_open": 0,
+        "big_smile": 0,
+        "viseme_fv": 0,
+        "viseme_sz": 0,
+        "viseme_slight": 0,
+        "viseme_eh": 0,
+        "viseme_ah": 0,
+        "viseme_ee": 0,
+        "viseme_oh": 0,
+        "viseme_oo": 0,
+        "viseme_tongue": 0,
+        "nose_scrunch": 0,
+        "smile": 0,
+        "smirk_left": 0,
+        "smirk_right": 0,
+        "sad_mouth": 0,
+        "pout": 0,
+        "lips_pursed": 0,
+        "jaw_left": 0,
+        "jaw_right": 0,
+        "jaw_forward": 0,
+        "viseme_rest": 0,
+        "viseme_closed": 0,
+        "cheek_raise": 0,
+        "cheek_puff": 0,
+        "chin_raise": 0
+      }
+    },
+    "width": 1066,
+    "height": 836
+  },
+  "lods": {
+    "1": {
+      "stats": {
+        "triangles": 28318,
+        "draws": 26,
+        "textures": 274027861.3333334,
+        "fps": 6.80635908403881,
+        "clip": "wave",
+        "morphs": {
+          "brows_raised": 0,
+          "brows_lowered": 0,
+          "brows_worried": 0,
+          "brows_angry": 0,
+          "blink_left": 0.14666655600098877,
+          "blink_right": 0.14666655600098877,
+          "eyes_wide": 0,
+          "eyes_happy": 0,
+          "wink_left": 0,
+          "wink_right": 0,
+          "laugh": 0,
+          "jaw_open": 0,
+          "big_smile": 0,
+          "viseme_fv": 0,
+          "viseme_sz": 0,
+          "viseme_slight": 0,
+          "viseme_eh": 0,
+          "viseme_ah": 0,
+          "viseme_ee": 0,
+          "viseme_oh": 0,
+          "viseme_oo": 0,
+          "viseme_tongue": 0,
+          "nose_scrunch": 0,
+          "smile": 0.7300000190734863,
+          "smirk_left": 0,
+          "smirk_right": 0,
+          "sad_mouth": 0,
+          "pout": 0,
+          "lips_pursed": 0,
+          "jaw_left": 0,
+          "jaw_right": 0,
+          "jaw_forward": 0,
+          "viseme_rest": 0,
+          "viseme_closed": 0,
+          "cheek_raise": 0,
+          "cheek_puff": 0,
+          "chin_raise": 0
+        }
+      },
+      "bones": 61,
+      "clips": 22,
+      "texturesReady": true
+    },
+    "2": {
+      "stats": {
+        "triangles": 13377,
+        "draws": 26,
+        "textures": 274027861.3333334,
+        "fps": 7.288275594015568,
+        "clip": "wave",
+        "morphs": {
+          "brows_raised": 0,
+          "brows_lowered": 0,
+          "brows_worried": 0,
+          "brows_angry": 0,
+          "blink_left": 0.14666655600098877,
+          "blink_right": 0.14666655600098877,
+          "eyes_wide": 0,
+          "eyes_happy": 0,
+          "wink_left": 0,
+          "wink_right": 0,
+          "laugh": 0,
+          "jaw_open": 0,
+          "big_smile": 0,
+          "viseme_fv": 0,
+          "viseme_sz": 0,
+          "viseme_slight": 0,
+          "viseme_eh": 0,
+          "viseme_ah": 0,
+          "viseme_ee": 0,
+          "viseme_oh": 0,
+          "viseme_oo": 0,
+          "viseme_tongue": 0,
+          "nose_scrunch": 0,
+          "smile": 0.7300000190734863,
+          "smirk_left": 0,
+          "smirk_right": 0,
+          "sad_mouth": 0,
+          "pout": 0,
+          "lips_pursed": 0,
+          "jaw_left": 0,
+          "jaw_right": 0,
+          "jaw_forward": 0,
+          "viseme_rest": 0,
+          "viseme_closed": 0,
+          "cheek_raise": 0,
+          "cheek_puff": 0,
+          "chin_raise": 0
+        }
+      },
+      "bones": 61,
+      "clips": 22,
+      "texturesReady": true
+    }
+  },
+  "lod2LowQuality": {
+    "fps": 14.831660651582434,
+    "width": 448,
+    "height": 448
+  },
+  "browserErrors": [],
+  "serverURL": "http://127.0.0.1:8193/index.html",
+  "documentedServerCommand": true
+}

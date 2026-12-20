@@ -1,0 +1,42 @@
+{
+  "command": "python -m http.server 8193 --bind 127.0.0.1 --directory .",
+  "url": "http://127.0.0.1:8193/index.html",
+  "resources": {
+    "index.html": {
+      "status": 200,
+      "contentLength": 5293
+    },
+    "valley-3d.glb": {
+      "status": 200,
+      "contentLength": 41080380
+    },
+    "studio.js": {
+      "status": 200,
+      "contentLength": 12837
+    },
+    "valley-puppet.js": {
+      "status": 200,
+      "contentLength": 14038
+    },
+    "vendor/babylon.js": {
+      "status": 200,
+      "contentLength": 7901288
+    },
+    "valley-lod1.gltf": {
+      "status": 200,
+      "contentLength": 576752
+    },
+    "valley-lod2.gltf": {
+      "status": 200,
+      "contentLength": 576595
+    },
+    "lod/valley-lod1.bin": {
+      "status": 200,
+      "contentLength": 2982224
+    },
+    "lod/valley-lod2.bin": {
+      "status": 200,
+      "contentLength": 2039108
+    }
+  }
+}

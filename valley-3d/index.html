@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141615">
+  <title>Valley Net · Character Studio</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="studio.css">
+  <script src="vendor/babylon.js"></script>
+  <script src="vendor/babylonjs.loaders.min.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wordmark"><span aria-hidden="true" class="mark"></span>Valley Net</div>
+    <div class="top-label">Character Studio</div>
+    <a href="README.md" class="guide">Guide ↗</a>
+  </header>
+  <main class="studio" id="studio">
+    <section class="stage" aria-label="3D character viewport" data-background="studio">
+      <canvas id="viewport" aria-label="Orbit, zoom, and pan around Valley" tabindex="0"></canvas>
+      <div class="stage-top">
+        <label class="camera-label" for="camera">Camera
+          <select id="camera"><option value="hero">Hero view</option><option value="front">Front</option>
+            <option value="three-quarter">Three-quarter</option><option value="three-quarter-right">Opposite three-quarter</option>
+            <option value="profile">Profile</option><option value="profile-right">Opposite profile</option>
+            <option value="back">Back</option><option value="top">Top</option><option value="face">Face close-up</option>
+            <option value="hand">Hand close-up</option><option value="torso">Torso and fishnet</option>
+          </select>
+        </label>
+        <button id="turntable" class="outline" aria-pressed="false">Turntable</button>
+      </div>
+      <div id="status" role="status">Loading 3D character…</div>
+      <div class="stage-bottom"><span><i></i> LIVE MODEL</span><span>Drag to orbit · Scroll to zoom · Right-drag to pan</span></div>
+    </section>
+    <aside class="inspector" aria-label="Character controls">
+      <div class="side-inner">
+        <div class="label">Wardrobe</div>
+        <div class="segmented" aria-label="Outfit">
+          <button data-outfit="casual" aria-pressed="true">Casual</button>
+          <button data-outfit="business" aria-pressed="false">Business</button>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Inspector">
+          <button role="tab" id="tab-motion" aria-controls="panel-motion" aria-selected="true">Motion</button>
+          <button role="tab" id="tab-face" aria-controls="panel-face" aria-selected="false">Face</button>
+          <button role="tab" id="tab-stage" aria-controls="panel-stage" aria-selected="false">Stage</button>
+        </div>
+        <section id="panel-motion" role="tabpanel" aria-labelledby="tab-motion">
+          <div class="label">Performance</div>
+          <div id="gestures" class="gesture-grid"></div>
+          <div class="range-line">
+            <label for="seek">Clip position</label><output id="seek-value">0.00 s</output>
+          </div>
+          <input id="seek" type="range" min="0" max="4" step=".01" value="0">
+          <div class="segmented subtle"><button id="replay">Replay</button><button id="pause" aria-pressed="false">Pause</button></div>
+        </section>
+        <section id="panel-face" role="tabpanel" aria-labelledby="tab-face" hidden>
+          <label class="field" for="expression">Expression <select id="expression"></select></label>
+          <label class="field" for="viseme">Viseme <select id="viseme"></select></label>
+          <label class="slider" for="amplitude">Speech amplitude <input id="amplitude" type="range" min="0" max="1" step=".01" value="0"></label>
+          <div class="field check"><label><input type="checkbox" id="follow"> Look at pointer</label><button id="speech-test">Speech test</button></div>
+          <details class="more"><summary>Morph sliders</summary><div id="morphs"></div><button id="reset-morphs">Reset sliders</button></details>
+        </section>
+        <section id="panel-stage" role="tabpanel" aria-labelledby="tab-stage" hidden>
+          <label class="field" for="background">Backdrop <select id="background"><option value="studio">Dark studio</option><option value="transparent">Transparent</option><option value="fantasy">Fantasy</option><option value="scifi">Sci-fi</option><option value="nature">Nature</option></select></label>
+          <label class="field" for="lighting">Lighting <select id="lighting"><option value="studio">Warm studio</option><option value="neutral">Neutral</option><option value="rim">Cool rim</option></select></label>
+          <label class="field" for="quality">Quality <select id="quality"><option value="balanced">Balanced</option><option value="low">Low</option><option value="high">High</option></select></label>
+          <label class="toggle"><input type="checkbox" id="wireframe"> Wireframe</label>
+          <label class="toggle"><input type="checkbox" id="skeleton"> Skeleton</label>
+          <label class="toggle"><input type="checkbox" id="reduced"> Reduced motion</label>
+        </section>
+        <details class="more debug" id="debug"><summary>Diagnostics</summary><pre id="statistics" aria-live="off">Waiting for renderer</pre></details>
+      </div>
+    </aside>
+  </main>
+  <script type="module" src="studio.js"></script>
+</body>
+</html>

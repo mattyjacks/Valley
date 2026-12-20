@@ -1,0 +1,1906 @@
+{
+  "rig": [
+    "root",
+    "hips",
+    "spine",
+    "chest",
+    "upper_chest",
+    "neck",
+    "head",
+    "jaw",
+    "eye_left",
+    "hair_front_1_left",
+    "hair_front_2_left",
+    "hair_side_1_left",
+    "hair_side_2_left",
+    "eye_right",
+    "hair_front_1_right",
+    "hair_front_2_right",
+    "hair_side_1_right",
+    "hair_side_2_right",
+    "hair_back_1",
+    "hair_back_2",
+    "mic",
+    "clavicle_left",
+    "upper_arm_left",
+    "forearm_left",
+    "hand_left",
+    "thumb_metacarpal_left",
+    "thumb_proximal_left",
+    "thumb_distal_left",
+    "index_proximal_left",
+    "index_middle_left",
+    "index_distal_left",
+    "middle_proximal_left",
+    "middle_middle_left",
+    "middle_distal_left",
+    "ring_proximal_left",
+    "ring_middle_left",
+    "ring_distal_left",
+    "pinky_proximal_left",
+    "pinky_middle_left",
+    "pinky_distal_left",
+    "clavicle_right",
+    "upper_arm_right",
+    "forearm_right",
+    "hand_right",
+    "thumb_metacarpal_right",
+    "thumb_proximal_right",
+    "thumb_distal_right",
+    "index_proximal_right",
+    "index_middle_right",
+    "index_distal_right",
+    "middle_proximal_right",
+    "middle_middle_right",
+    "middle_distal_right",
+    "ring_proximal_right",
+    "ring_middle_right",
+    "ring_distal_right",
+    "pinky_proximal_right",
+    "pinky_middle_right",
+    "pinky_distal_right",
+    "thigh_left",
+    "thigh_right"
+  ],
+  "morphs": [
+    "big_smile",
+    "blink_left",
+    "blink_right",
+    "brows_angry",
+    "brows_lowered",
+    "brows_raised",
+    "brows_worried",
+    "cheek_puff",
+    "cheek_raise",
+    "chin_raise",
+    "eyes_happy",
+    "eyes_wide",
+    "jaw_forward",
+    "jaw_left",
+    "jaw_open",
+    "jaw_right",
+    "laugh",
+    "lips_pursed",
+    "nose_scrunch",
+    "pout",
+    "sad_mouth",
+    "smile",
+    "smirk_left",
+    "smirk_right",
+    "viseme_ah",
+    "viseme_closed",
+    "viseme_ee",
+    "viseme_eh",
+    "viseme_fv",
+    "viseme_oh",
+    "viseme_oo",
+    "viseme_rest",
+    "viseme_slight",
+    "viseme_sz",
+    "viseme_tongue",
+    "wink_left",
+    "wink_right"
+  ],
+  "clips": [
+    {
+      "name": "idle",
+      "seconds": 4.0,
+      "loop": true,
+      "fps": 30,
+      "rootMotion": false
+    },
+    {
+      "name": "talking",
+      "seconds": 3.2,
+      "loop": true,
+      "fps": 30,
+      "rootMotion": false
+    },
+    {
+      "name": "wave",
+      "seconds": 2.4,
+      "loop": false,
+      "fps": 30,
+      "rootMotion": false
+    },
+    {
+      "name": "point-viewer",
+      "seconds": 1.75,
+      "loop": false,
+      "fps": 30,
+      "rootMotion": false
+    },
+    {
+      "name": "point-right",
+      "seconds": 1.75,
+      "loop": false,
+      "fps": 30,
+      "rootMotion": false
+    },
+    {
+      "name": "thumbs-up",
+      "seconds": 1.9,
+      "loop": false,
+      "fps": 30,
+      "rootMotion": false
+    },
+    {
+      "name": "peace",
+      "seconds": 1.9,
+      "loop": false,
+      "fps": 30,
+      "rootMotion": false
+    },
+    {
+      "name": "double-peace",
+      "seconds": 2.0,
+      "loop": false,
+      "fps": 30,
+      "rootMotion": false
+    },
+    {
+      "name": "heart-hands",
+      "seconds": 2.5,
+      "loop": false,
+      "fps": 30,
+      "rootMotion": false
+    },
+    {
+      "name": "presenting",
+      "seconds": 2.4,
+      "loop": false,
+      "fps": 30,
+      "rootMotion": false
+    },
+    {
+      "name": "hands-clasped",
+      "seconds": 2.3,
+      "loop": false,
+      "fps": 30,
+      "rootMotion": false
+    },
+    {
+      "name": "hand-on-hip",
+      "seconds": 2.15,
+      "loop": false,
+      "fps": 30,
+      "rootMotion": false
+    },
+    {
+      "name": "arms-crossed",
+      "seconds": 2.5,
+      "loop": false,
+      "fps": 30,
+      "rootMotion": false
+    },
+    {
+      "name": "thinking",
+      "seconds": 2.5,
+      "loop": false,
+      "fps": 30,
+      "rootMotion": false
+    },
+    {
+      "name": "surprised",
+      "seconds": 1.8,
+      "loop": false,
+      "fps": 30,
+      "rootMotion": false
+    },
+    {
+      "name": "laugh",
+      "seconds": 2.4,
+      "loop": false,
+      "fps": 30,
+      "rootMotion": false
+    },
+    {
+      "name": "blink-gaze",
+      "seconds": 3.2,
+      "loop": false,
+      "fps": 30,
+      "rootMotion": false
+    },
+    {
+      "name": "viseme-test",
+      "seconds": 4.4,
+      "loop": false,
+      "fps": 30,
+      "rootMotion": false
+    },
+    {
+      "name": "head-rom",
+      "seconds": 4.0,
+      "loop": false,
+      "fps": 30,
+      "rootMotion": false
+    },
+    {
+      "name": "arm-rom",
+      "seconds": 4.0,
+      "loop": false,
+      "fps": 30,
+      "rootMotion": false
+    },
+    {
+      "name": "point-mouth",
+      "seconds": 1.95,
+      "loop": false,
+      "fps": 30,
+      "rootMotion": false
+    },
+    {
+      "name": "shrug",
+      "seconds": 2.0,
+      "loop": false,
+      "fps": 30,
+      "rootMotion": false
+    }
+  ],
+  "fps": 30,
+  "dimensionsMeters": {
+    "sourceAnatomicalHeight": 1.6054,
+    "shoulderJointWidth": 0.3108,
+    "headChinToCrown": 0.207,
+    "cropBaseAboveOrigin": 0.827,
+    "cropHeightWithHeadset": 0.8219,
+    "topAboveVirtualGround": 1.6489
+  },
+  "basis": {
+    "up": "+Y in glTF",
+    "front": "+Z in glTF",
+    "origin": "virtual ground"
+  },
+  "lods": {
+    "LOD0": {
+      "file": "valley-3d.glb",
+      "wardrobe": {
+        "casual": {
+          "triangles": 81856,
+          "primitives": 26
+        },
+        "business": {
+          "triangles": 85872,
+          "primitives": 26
+        }
+      },
+      "allTriangles": 94132,
+      "meshes": {
+        "Brows · individually tapered hairs": 2012,
+        "business__Buttons · pearl": 660,
+        "business__Jacket · fitted body and sleeves": 8372,
+        "business__Lapel panels · rolled notch": 52,
+        "business__Tank · smooth knit": 3192,
+        "casual__Fishnet · alpha-cut threads": 3484,
+        "casual__Fishnet · bound edges": 1524,
+        "casual__Tank · rib knit": 3192,
+        "casual__Tattoo · skin-weighted red heart": 60,
+        "Collar · coated leather and satin nickel buckle": 4220,
+        "Eyes · sclera, cornea and radial irises": 4852,
+        "Hair · layered tapered locks and flyaways": 24560,
+        "Hair · sculpted scalp volume": 3124,
+        "Hands · ten skinned nail plates": 1880,
+        "Headset · arch, cushions, cups and microphone": 7284,
+        "Lashes · lash line and upper lashes": 1568,
+        "Oral · cavity": 836,
+        "Oral · lower teeth": 96,
+        "Oral · tongue": 448,
+        "Oral · upper teeth": 96,
+        "Shorts · reinforced waistband": 732,
+        "Shorts · woven ivory": 1772,
+        "Skin · continuous face, hands and torso": 20116
+      }
+    },
+    "LOD1": {
+      "file": "valley-lod1.gltf",
+      "wardrobe": {
+        "casual": {
+          "triangles": 28318,
+          "primitives": 26
+        },
+        "business": {
+          "triangles": 29446,
+          "primitives": 26
+        }
+      },
+      "allTriangles": 31797,
+      "meshes": {
+        "Brows · individually tapered hairs": 582,
+        "business__Buttons · pearl": 191,
+        "business__Jacket · fitted body and sleeves": 2344,
+        "business__Lapel panels · rolled notch": 52,
+        "business__Tank · smooth knit": 892,
+        "casual__Fishnet · alpha-cut threads": 974,
+        "casual__Fishnet · bound edges": 425,
+        "casual__Tank · rib knit": 892,
+        "casual__Tattoo · skin-weighted red heart": 60,
+        "Collar · coated leather and satin nickel buckle": 1180,
+        "Eyes · sclera, cornea and radial irises": 2544,
+        "Hair · layered tapered locks and flyaways": 5894,
+        "Hair · sculpted scalp volume": 748,
+        "Hands · ten skinned nail plates": 544,
+        "Headset · arch, cushions, cups and microphone": 2036,
+        "Lashes · lash line and upper lashes": 454,
+        "Oral · cavity": 242,
+        "Oral · lower teeth": 26,
+        "Oral · tongue": 128,
+        "Oral · upper teeth": 27,
+        "Shorts · reinforced waistband": 204,
+        "Shorts · woven ivory": 496,
+        "Skin · continuous face, hands and torso": 10862
+      }
+    },
+    "LOD2": {
+      "file": "valley-lod2.gltf",
+      "wardrobe": {
+        "casual": {
+          "triangles": 13377,
+          "primitives": 26
+        },
+        "business": {
+          "triangles": 13856,
+          "primitives": 26
+        }
+      },
+      "allTriangles": 14856,
+      "meshes": {
+        "Brows · individually tapered hairs": 304,
+        "business__Buttons · pearl": 99,
+        "business__Jacket · fitted body and sleeves": 962,
+        "business__Lapel panels · rolled notch": 52,
+        "business__Tank · smooth knit": 366,
+        "casual__Fishnet · alpha-cut threads": 400,
+        "casual__Fishnet · bound edges": 174,
+        "casual__Tank · rib knit": 366,
+        "casual__Tattoo · skin-weighted red heart": 60,
+        "Collar · coated leather and satin nickel buckle": 545,
+        "Eyes · sclera, cornea and radial irises": 2170,
+        "Hair · layered tapered locks and flyaways": 2456,
+        "Hair · sculpted scalp volume": 312,
+        "Hands · ten skinned nail plates": 282,
+        "Headset · arch, cushions, cups and microphone": 944,
+        "Lashes · lash line and upper lashes": 235,
+        "Oral · cavity": 124,
+        "Oral · lower teeth": 14,
+        "Oral · tongue": 66,
+        "Oral · upper teeth": 13,
+        "Shorts · reinforced waistband": 84,
+        "Shorts · woven ivory": 202,
+        "Skin · continuous face, hands and torso": 4626
+      }
+    }
+  },
+  "authoringTextureFiles": [
+    {
+      "file": "textures/collar-base.png",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "colorSpace": "sRGB"
+    },
+    {
+      "file": "textures/collar-normal.png",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "colorSpace": "linear"
+    },
+    {
+      "file": "textures/collar-orm.png",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "colorSpace": "linear"
+    },
+    {
+      "file": "textures/fishnet-alpha.png",
+      "resolution": [
+        512,
+        512
+      ],
+      "colorSpace": "linear"
+    },
+    {
+      "file": "textures/fishnet-ao.png",
+      "resolution": [
+        512,
+        512
+      ],
+      "colorSpace": "linear"
+    },
+    {
+      "file": "textures/fishnet-base.png",
+      "resolution": [
+        512,
+        512
+      ],
+      "colorSpace": "sRGB"
+    },
+    {
+      "file": "textures/fishnet-normal.png",
+      "resolution": [
+        512,
+        512
+      ],
+      "colorSpace": "linear"
+    },
+    {
+      "file": "textures/fishnet-orm.png",
+      "resolution": [
+        512,
+        512
+      ],
+      "colorSpace": "linear"
+    },
+    {
+      "file": "textures/fishnet-roughness.png",
+      "resolution": [
+        512,
+        512
+      ],
+      "colorSpace": "linear"
+    },
+    {
+      "file": "textures/hair-base.png",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "colorSpace": "sRGB"
+    },
+    {
+      "file": "textures/hair-normal.png",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "colorSpace": "linear"
+    },
+    {
+      "file": "textures/hair-orm.png",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "colorSpace": "linear"
+    },
+    {
+      "file": "textures/headset-base.png",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "colorSpace": "sRGB"
+    },
+    {
+      "file": "textures/headset-normal.png",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "colorSpace": "linear"
+    },
+    {
+      "file": "textures/headset-orm.png",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "colorSpace": "linear"
+    },
+    {
+      "file": "textures/shorts-base.png",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "colorSpace": "sRGB"
+    },
+    {
+      "file": "textures/shorts-normal.png",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "colorSpace": "linear"
+    },
+    {
+      "file": "textures/shorts-orm.png",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "colorSpace": "linear"
+    },
+    {
+      "file": "textures/skin-base.png",
+      "resolution": [
+        2048,
+        2048
+      ],
+      "colorSpace": "sRGB"
+    },
+    {
+      "file": "textures/skin-normal.png",
+      "resolution": [
+        2048,
+        2048
+      ],
+      "colorSpace": "linear"
+    },
+    {
+      "file": "textures/skin-orm.png",
+      "resolution": [
+        2048,
+        2048
+      ],
+      "colorSpace": "linear"
+    },
+    {
+      "file": "textures/suiting-base.png",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "colorSpace": "sRGB"
+    },
+    {
+      "file": "textures/suiting-normal.png",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "colorSpace": "linear"
+    },
+    {
+      "file": "textures/suiting-orm.png",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "colorSpace": "linear"
+    },
+    {
+      "file": "textures/tank-base.png",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "colorSpace": "sRGB"
+    },
+    {
+      "file": "textures/tank-normal.png",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "colorSpace": "linear"
+    },
+    {
+      "file": "textures/tank-orm.png",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "colorSpace": "linear"
+    },
+    {
+      "file": "textures/tongue-base.png",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "colorSpace": "sRGB"
+    },
+    {
+      "file": "textures/tongue-normal.png",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "colorSpace": "linear"
+    },
+    {
+      "file": "textures/tongue-orm.png",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "colorSpace": "linear"
+    }
+  ],
+  "embeddedImages": [
+    {
+      "name": "collar-normal",
+      "bytes": 1768610,
+      "resolution": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "name": "collar-orm",
+      "bytes": 967894,
+      "resolution": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "name": "collar-base",
+      "bytes": 758501,
+      "resolution": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "name": "suiting-normal",
+      "bytes": 1801912,
+      "resolution": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "name": "suiting-orm",
+      "bytes": 787064,
+      "resolution": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "name": "suiting-base",
+      "bytes": 872735,
+      "resolution": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "name": "tank-normal",
+      "bytes": 1742704,
+      "resolution": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "name": "tank-orm",
+      "bytes": 950170,
+      "resolution": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "name": "tank-base",
+      "bytes": 841931,
+      "resolution": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "name": "fishnet-normal",
+      "bytes": 73496,
+      "resolution": [
+        512,
+        512
+      ]
+    },
+    {
+      "name": "fishnet-orm",
+      "bytes": 13745,
+      "resolution": [
+        512,
+        512
+      ]
+    },
+    {
+      "name": "fishnet-base",
+      "bytes": 81303,
+      "resolution": [
+        512,
+        512
+      ]
+    },
+    {
+      "name": "hair-normal",
+      "bytes": 29440,
+      "resolution": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "name": "hair-orm",
+      "bytes": 70569,
+      "resolution": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "name": "hair-base",
+      "bytes": 151346,
+      "resolution": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "name": "headset-normal",
+      "bytes": 1378507,
+      "resolution": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "name": "headset-orm",
+      "bytes": 914279,
+      "resolution": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "name": "headset-base",
+      "bytes": 905181,
+      "resolution": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "name": "tongue-normal",
+      "bytes": 1757324,
+      "resolution": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "name": "tongue-orm",
+      "bytes": 893513,
+      "resolution": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "name": "tongue-base",
+      "bytes": 935917,
+      "resolution": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "name": "shorts-normal",
+      "bytes": 1795374,
+      "resolution": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "name": "shorts-orm",
+      "bytes": 987655,
+      "resolution": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "name": "shorts-base",
+      "bytes": 957486,
+      "resolution": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "name": "skin-normal",
+      "bytes": 7297553,
+      "resolution": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "name": "skin-orm",
+      "bytes": 2671978,
+      "resolution": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "name": "skin-base",
+      "bytes": 2709677,
+      "resolution": [
+        2048,
+        2048
+      ]
+    }
+  ],
+  "materialSlots": [
+    {
+      "name": "Brow and lash · espresso",
+      "alphaMode": "OPAQUE",
+      "doubleSided": false,
+      "textured": false,
+      "emissive": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Collar · ivory coated leather",
+      "alphaMode": "OPAQUE",
+      "doubleSided": false,
+      "textured": true,
+      "emissive": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Jacket · pearl twill",
+      "alphaMode": "OPAQUE",
+      "doubleSided": false,
+      "textured": true,
+      "emissive": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Tank · smooth ivory knit",
+      "alphaMode": "OPAQUE",
+      "doubleSided": false,
+      "textured": true,
+      "emissive": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Fishnet · masked diamond nylon",
+      "alphaMode": "MASK",
+      "doubleSided": true,
+      "textured": true,
+      "emissive": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Headset · leatherette and foam",
+      "alphaMode": "OPAQUE",
+      "doubleSided": false,
+      "textured": false,
+      "emissive": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Tank · ivory rib knit",
+      "alphaMode": "OPAQUE",
+      "doubleSided": false,
+      "textured": true,
+      "emissive": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Tattoo · carmine ink",
+      "alphaMode": "OPAQUE",
+      "doubleSided": false,
+      "textured": false,
+      "emissive": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Hardware · satin nickel",
+      "alphaMode": "OPAQUE",
+      "doubleSided": false,
+      "textured": false,
+      "emissive": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Eye · ivory sclera",
+      "alphaMode": "OPAQUE",
+      "doubleSided": false,
+      "textured": false,
+      "emissive": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Eye · pupil",
+      "alphaMode": "OPAQUE",
+      "doubleSided": false,
+      "textured": false,
+      "emissive": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Eye · vermilion stroma",
+      "alphaMode": "OPAQUE",
+      "doubleSided": false,
+      "textured": false,
+      "emissive": [
+        0.6370000075101849,
+        0.009800000135600562,
+        0.019600000271201123
+      ]
+    },
+    {
+      "name": "Eye · crimson radial fibers",
+      "alphaMode": "OPAQUE",
+      "doubleSided": false,
+      "textured": false,
+      "emissive": [
+        0.14949999722838392,
+        0.0016100000789016494,
+        0.004139999896883961
+      ]
+    },
+    {
+      "name": "Eye · dark limbus",
+      "alphaMode": "OPAQUE",
+      "doubleSided": false,
+      "textured": false,
+      "emissive": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Hair · champagne blonde",
+      "alphaMode": "OPAQUE",
+      "doubleSided": false,
+      "textured": true,
+      "emissive": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Hands · satin natural nails",
+      "alphaMode": "OPAQUE",
+      "doubleSided": false,
+      "textured": false,
+      "emissive": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Headset · graphite polymer",
+      "alphaMode": "OPAQUE",
+      "doubleSided": false,
+      "textured": true,
+      "emissive": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Headset · crimson indicator",
+      "alphaMode": "OPAQUE",
+      "doubleSided": false,
+      "textured": false,
+      "emissive": [
+        0.22099999421834937,
+        0.003399999959766864,
+        0.008500000216066839
+      ]
+    },
+    {
+      "name": "Oral · interior",
+      "alphaMode": "OPAQUE",
+      "doubleSided": false,
+      "textured": false,
+      "emissive": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Enamel · off white",
+      "alphaMode": "OPAQUE",
+      "doubleSided": false,
+      "textured": false,
+      "emissive": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Tongue · moist papillae",
+      "alphaMode": "OPAQUE",
+      "doubleSided": false,
+      "textured": true,
+      "emissive": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Shorts · ivory woven cotton",
+      "alphaMode": "OPAQUE",
+      "doubleSided": false,
+      "textured": true,
+      "emissive": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Skin · warm matte epidermis",
+      "alphaMode": "OPAQUE",
+      "doubleSided": false,
+      "textured": true,
+      "emissive": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "knownLimits": [
+    "Semi-realistic game interpretation. Reference likeness and fabric fit still need a final character-art pass.",
+    "Extreme pose shoulder, wrist, hair and collar clearance has residual clipping.",
+    "Heart pose and other poses involving finger contact need manual matching and corrective skin shapes.",
+    "Fishnet scale shifts with the source UVs. Thin alpha threads can alias at some camera distances.",
+    "Shared textures remain loaded across outfit and LOD changes. No KTX2 or Basis variant supplied.",
+    "CPU-only Ubuntu operation and realtime FPS were untested. Browser performance was measured on Windows SwiftShader."
+  ],
+  "babylonEvidence": {
+    "report": "qc/browser-report.json",
+    "renderer": {
+      "vendor": "Google Inc. (Google)",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    },
+    "fps": 4.4289921828258745,
+    "testedResolution": [
+      1066,
+      836
+    ],
+    "documentedServerCommand": true,
+    "lod2LowQuality": {
+      "fps": 14.831660651582434,
+      "width": 448,
+      "height": 448
+    }
+  },
+  "licenses": {
+    "sourceBase": "CC0 1.0",
+    "vendor": "Apache 2.0"
+  },
+  "files": {
+    "README.md": {
+      "bytes": 7278,
+      "sha256": "60f8c3546324529409249082450bf45c8b45d06c2fa44c65d000224440641ce5"
+    },
+    "SOURCE-NOTES.md": {
+      "bytes": 2649,
+      "sha256": "2c9da8531580ed762bde52f48f96c5e0f0fed905bb48d47be6bfcd2c1147a320"
+    },
+    "VALIDATION.md": {
+      "bytes": 5234,
+      "sha256": "992e019b3dff832301affaa87c9b351bbe0957fdfb3e8e02f1f4bf816dd30089"
+    },
+    "backgrounds/fantasy.webp": {
+      "bytes": 10908,
+      "sha256": "8b97bd7912cd5fee41a6b7f09c7b633d6a24a5c63202be3b93697768856fc4de"
+    },
+    "backgrounds/nature.webp": {
+      "bytes": 16670,
+      "sha256": "d24406567d37da231c21730466bb143aa37cbaebdc06ec61ed5a8fea08e2296e"
+    },
+    "backgrounds/scifi.webp": {
+      "bytes": 21590,
+      "sha256": "d579760ddd6568aacd2850f176680c1f552c32b9b53507357a32e25ae00aef28"
+    },
+    "index.html": {
+      "bytes": 5293,
+      "sha256": "7fd83ed892e281469b154a9dccd245e2d3dcf020b286e0d33e1b7e3b3623f9d4"
+    },
+    "lod/valley-lod1.bin": {
+      "bytes": 2982224,
+      "sha256": "86ce83021e5f9b4b29a6a8f1f29792bbb94bba775f620f22f1c5b74f03506e9d"
+    },
+    "lod/valley-lod2.bin": {
+      "bytes": 2039108,
+      "sha256": "a6ae565592efa5cf05fad7981e0c978052bf90d4bd99d84c52f510c8573ad268"
+    },
+    "qc/back.png": {
+      "bytes": 490170,
+      "sha256": "a08745dea111d08293ad30691e4b8c4a2b51e5cf8e93f3b8e75f298f2d34d63e"
+    },
+    "qc/blender-report.json": {
+      "bytes": 339,
+      "sha256": "58743239842b5077052627cf56fe94354c46204c4957283308255ae3ca548626"
+    },
+    "qc/browser-report.json": {
+      "bytes": 11682,
+      "sha256": "1920dc50ab4e85f54a2208eba02d3afdefe1ed0f2a21e3266c7b96480f069f22"
+    },
+    "qc/business.png": {
+      "bytes": 441547,
+      "sha256": "ceba0ae0cf9470ec19fa2eb6ae3a4c0f98a8091b35d191554f3330f7a74b4a58"
+    },
+    "qc/detail-sheet.png": {
+      "bytes": 256163,
+      "sha256": "cb451731f36fb2d18a32510be2a8cceeaa2cdb814a3447fe7aa991dca45bbf9f"
+    },
+    "qc/face-smile.png": {
+      "bytes": 519820,
+      "sha256": "42e3cc00f2035c2288d7855172dc6c9938ac5141fdb58cd0c235524175ec1fe1"
+    },
+    "qc/face-surprised.png": {
+      "bytes": 519682,
+      "sha256": "3dbafea4eeaa03d9ce5a0a9cb57e8121061cc35a7a18a0982026e79553a72748"
+    },
+    "qc/face-wink.png": {
+      "bytes": 514998,
+      "sha256": "3ef45a6250ead80b42fdc624686f10310e4ad9bdeaea02c466259c625cb80fe0"
+    },
+    "qc/face.png": {
+      "bytes": 514484,
+      "sha256": "47526187b432fb9fe4e356451394cb91215542bc52ec3344bfbf7ea568e7be4c"
+    },
+    "qc/fishnet-1024.png": {
+      "bytes": 903966,
+      "sha256": "7a8e15234e4cf9b079c02f716c198aedf6a8222be28ef64be1b0243567a75d78"
+    },
+    "qc/fishnet-512.png": {
+      "bytes": 262250,
+      "sha256": "37ffffaaa29d91d3c618f067d4343a4a0df1db89ece8c9a3ddad6e713d6f7d22"
+    },
+    "qc/front.png": {
+      "bytes": 512083,
+      "sha256": "bacb63c551069f58465edfab17e3d9bd2aec7fa113a44ce307d36bf4813e1ffc"
+    },
+    "qc/hand-dorsal.png": {
+      "bytes": 298427,
+      "sha256": "e77f721d922110d9f75e1073f1f8d58db1745b5bdbee13b3b9c42b10a3c5ffdd"
+    },
+    "qc/hand.png": {
+      "bytes": 468544,
+      "sha256": "dcd713307f68eee24380702e16c5d5c0e795b0f510f63b355dfeabd3561f4ad1"
+    },
+    "qc/khronos-validator.json": {
+      "bytes": 72206,
+      "sha256": "7a8777b1312d830e2bc5501f3f9035cdea27f594467763f6216b496680a0595e"
+    },
+    "qc/lod-1.png": {
+      "bytes": 357040,
+      "sha256": "46fbe8b44519795e4034758d9291ad1c5b9f7858dba49d355e1c9f052b7685ca"
+    },
+    "qc/lod-2.png": {
+      "bytes": 358215,
+      "sha256": "3adb6d0687cde69a28fe33daac82daadf7e9981f3f7523b13e337438a3f5bfb2"
+    },
+    "qc/pose-arm-rom.png": {
+      "bytes": 526358,
+      "sha256": "547af697722e9a91908fb1ebec04b2d0d436262de498e7626dcff041bf6a4331"
+    },
+    "qc/pose-arms-crossed.png": {
+      "bytes": 477115,
+      "sha256": "469fd80039aa007d63e81a2d19d2de73ad17342583b6e1951553af1089114eb7"
+    },
+    "qc/pose-double-peace.png": {
+      "bytes": 503628,
+      "sha256": "7163e8798fecb33f178884b723ae11ca7d24203d72f0991821816c463129d674"
+    },
+    "qc/pose-hand-on-hip.png": {
+      "bytes": 511814,
+      "sha256": "38d52402587e6b2fba13e6e6c84edd5ec3b712c0123ae3622b421166a8d9c577"
+    },
+    "qc/pose-hands-clasped.png": {
+      "bytes": 496423,
+      "sha256": "bb2039f150e989e652a55a8e7e994cd1fcbfc91333d18f13e5363ecbbbf15146"
+    },
+    "qc/pose-head-rom.png": {
+      "bytes": 499572,
+      "sha256": "5045aa30a13de9660f9991a68918a7eb3c8e28d468a9af7b5183cbbb791a0b05"
+    },
+    "qc/pose-heart-hands.png": {
+      "bytes": 484707,
+      "sha256": "26b2b949cb8e1d14986cbddaa3b95fced9a31c219539b2cd360f7ab0cf4ccb44"
+    },
+    "qc/pose-laugh.png": {
+      "bytes": 478933,
+      "sha256": "bb50cac90349b428ae77989b128f0cdd4b9239e1bc699571b1c7a6fb9e25caef"
+    },
+    "qc/pose-peace.png": {
+      "bytes": 514597,
+      "sha256": "f6893bf76ce49964a29dbb57b789f45e3ceae128dfb7ee7a5f9fbe778d19eea3"
+    },
+    "qc/pose-point-right.png": {
+      "bytes": 503577,
+      "sha256": "0a6c269f30bcab0b40ebf1fae62fb780627f03affba27bffeaa29325983d8c59"
+    },
+    "qc/pose-point-viewer.png": {
+      "bytes": 514581,
+      "sha256": "752ec78616d221db78d8dd37410088189d28e4803b34855c30b2c1177555682a"
+    },
+    "qc/pose-presenting.png": {
+      "bytes": 446365,
+      "sha256": "4b2ebfca001a3bd443797d427a90ca4729781755c502ff8936f162ddd37432d3"
+    },
+    "qc/pose-sheet.png": {
+      "bytes": 587177,
+      "sha256": "f26d495b12caecdc5eb6684ff75006e28c8d41ce0b4f1bb16a0801e41d68df7d"
+    },
+    "qc/pose-shrug.png": {
+      "bytes": 507194,
+      "sha256": "90f99fa9fc5c053b4a42c35198b3ca4f1f9a03f1648aa7d6cdd26cdbe091ce40"
+    },
+    "qc/pose-surprised.png": {
+      "bytes": 535250,
+      "sha256": "027ab74e1f183acff2ad6238965d949510d843df9d849e585981147712b2ca4c"
+    },
+    "qc/pose-thinking.png": {
+      "bytes": 502790,
+      "sha256": "2befce280aa1b5f1dc33f309280cc194bd8de5ab95906039d708bc2b07f6f3fe"
+    },
+    "qc/pose-thumbs-up.png": {
+      "bytes": 514414,
+      "sha256": "82b59d815a73a1d025b814e3620bd6a3cbb2cfdf9f156ec0db2ab1f05c7f8b52"
+    },
+    "qc/pose-wave.png": {
+      "bytes": 517717,
+      "sha256": "5052e9de63376158585a98de15fc2ee3fde044287d3e7fb3654b9b07980fcbae"
+    },
+    "qc/profile-right.png": {
+      "bytes": 479657,
+      "sha256": "5c2a5800f44cb46b685dbb711c4681ad5681dda66535ac9626d4b83a052bf014"
+    },
+    "qc/profile.png": {
+      "bytes": 464620,
+      "sha256": "c35fa638a04e4d91583e7c3f29c487e79db844d133e9d0a1a66d6ad9cc112201"
+    },
+    "qc/rom-arm-low.png": {
+      "bytes": 507215,
+      "sha256": "cbf18917f75f7b384e15252a7b2ec0af879ab0318ac3562f40e40703c6b39132"
+    },
+    "qc/rom-arm-reach.png": {
+      "bytes": 509094,
+      "sha256": "40a5790b994a4d4bdfc22a1772bcc84fee4f75f7e869aca8a050d9ceb9734338"
+    },
+    "qc/rom-head-other-side.png": {
+      "bytes": 478270,
+      "sha256": "821ad6fc6f848ac3e6cfd42798a63bb8599d0f5aae7c5a244f291d0add5c8893"
+    },
+    "qc/rom-head-tilt.png": {
+      "bytes": 555903,
+      "sha256": "d762de3f5416acb093afc1e2b11e7153cd17949f2d4e1a91681418b1b991f053"
+    },
+    "qc/rom-head-turn.png": {
+      "bytes": 481726,
+      "sha256": "c5caf6483d4e61bcc4e9c74bdcefdf758eba018931687e8588bc19fdde56c2bc"
+    },
+    "qc/server-report.json": {
+      "bytes": 933,
+      "sha256": "6fc091b23984ffcb7a9cf324965b5cdf05d52fecde1bee707eb8eb23f50c4ba0"
+    },
+    "qc/skeleton.png": {
+      "bytes": 534030,
+      "sha256": "28a2740c5ea9063f3f55cd12a5ae4652a97946eb72560c772aa39bf01262e7b9"
+    },
+    "qc/texture-sheet.png": {
+      "bytes": 711846,
+      "sha256": "c9b3f49612e40a82f6ba0f7f198707630eabb638cef975af15a403233ca6524e"
+    },
+    "qc/three-quarter-right.png": {
+      "bytes": 520385,
+      "sha256": "3627280afe9c6c62fd4631b21540c15117adbc39de6d301b6fad196436ec71e0"
+    },
+    "qc/three-quarter.png": {
+      "bytes": 519780,
+      "sha256": "71e0fe3bdd8427e552c73ed326d6d2edbeb36838fa702b7a629a4961135df2ac"
+    },
+    "qc/top.png": {
+      "bytes": 364592,
+      "sha256": "a9395f7c2df0366a01fd7bbadb600f2aa12f5fed22d93457fb75166a41196062"
+    },
+    "qc/torso.png": {
+      "bytes": 588480,
+      "sha256": "b02d935c2be6bc19a4462a7c4464e862ffc2d2caa008373c25a86ccdd167ac92"
+    },
+    "qc/turntable-sheet.png": {
+      "bytes": 585341,
+      "sha256": "4cd2a585e88fc2440954c0fa9a5bfb9ff386d71a8ae6bede636d597ebaa1fa58"
+    },
+    "qc/uv-layout.png": {
+      "bytes": 112162,
+      "sha256": "08165ae0a04da9c35609b556924081d4c37cdc1c62d8979ebc84712d78ebdb00"
+    },
+    "qc/viewer-mobile.png": {
+      "bytes": 228890,
+      "sha256": "0789348b63ad4dd3f377f1e42f42385a2f06ece33865f6db5587ea8aee4c7cf6"
+    },
+    "qc/viewer.png": {
+      "bytes": 711921,
+      "sha256": "a7eaabf45e7bab82b20a4fb9896943e37e783e60185415f23bc3267ad5c8f9b7"
+    },
+    "qc/wireframe.png": {
+      "bytes": 780804,
+      "sha256": "63a4cdb010c37f2947d80817fb9b623f82029c5bf8129a621fb881596f792545"
+    },
+    "source/base/3dobjs/base.obj": {
+      "bytes": 1749303,
+      "sha256": "8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c"
+    },
+    "source/base/LICENSE.ASSETS.md": {
+      "bytes": 6962,
+      "sha256": "f6089cba01cb570a24712b41ab8a586ccd3cc5ef53dc266ca50b95c288956d2c"
+    },
+    "source/base/rigs/default.mhskel": {
+      "bytes": 117790,
+      "sha256": "99f179bce0aa850b45d4191a1d0d234c5851f881c057439470ded3bddf729a24"
+    },
+    "source/base/rigs/default_weights.mhw": {
+      "bytes": 897521,
+      "sha256": "0f3641d651ae3d00ad6b4ccee43142edb109d3bd909d27d9e4139ef1beed8625"
+    },
+    "source/base/targets/breast/female-young-averagemuscle-averageweight-mincup-averagefirmness.target": {
+      "bytes": 12019,
+      "sha256": "65e4ca16353f6c0e23b420cf5d9b31d8993943b76e6cd3a6961943371dd6bc2f"
+    },
+    "source/base/targets/breast/nipple-point-decr.target": {
+      "bytes": 1270,
+      "sha256": "0f4fe64476e45dfc77a302bf373dffc33dc6b5f1b256589e3f74e23ce1fba120"
+    },
+    "source/base/targets/chin/chin-width-decr.target": {
+      "bytes": 2853,
+      "sha256": "ac081bd1652c203fc8973f20988a868a423a49f1fe6449cb974727fd46c26af1"
+    },
+    "source/base/targets/expression/units/caucasian/eye-left-closure.target": {
+      "bytes": 3946,
+      "sha256": "e38cb77fd888de3d0d944efe6f3511bf3ca4076b0397fa7c840d8368f08205c2"
+    },
+    "source/base/targets/expression/units/caucasian/eye-left-opened-up.target": {
+      "bytes": 3967,
+      "sha256": "c379cbc9106315180fc5646ff8fd063268f47d2f564598606559d82a589c1310"
+    },
+    "source/base/targets/expression/units/caucasian/eye-left-slit.target": {
+      "bytes": 5136,
+      "sha256": "f2724e8d865211ded6022ba886ece6a47ca9bbb4d279f302f93329d3fa624d10"
+    },
+    "source/base/targets/expression/units/caucasian/eye-right-closure.target": {
+      "bytes": 3776,
+      "sha256": "58faf2c199272bfd87478ea122cdaa4b4b8669505be0d75f777c5471527b2b15"
+    },
+    "source/base/targets/expression/units/caucasian/eye-right-opened-up.target": {
+      "bytes": 3801,
+      "sha256": "1e342b3b0731d5cdbd5e223817303c0364782f0de52887cc3e414fdb451c184f"
+    },
+    "source/base/targets/expression/units/caucasian/eye-right-slit.target": {
+      "bytes": 5118,
+      "sha256": "713283452d24f0b68d9026e26fb3b3ee2e479dd33b31021926f94bf4e593d368"
+    },
+    "source/base/targets/expression/units/caucasian/eyebrows-left-down.target": {
+      "bytes": 1629,
+      "sha256": "89999e77f486dda420fde6d67ca7e32e885d80e816111e776ff292efe41b209d"
+    },
+    "source/base/targets/expression/units/caucasian/eyebrows-left-extern-up.target": {
+      "bytes": 1977,
+      "sha256": "ea63558d1e7fce6004cc4f7cd912d7058791134a00b113fb9f2a757a0bb96b2f"
+    },
+    "source/base/targets/expression/units/caucasian/eyebrows-left-inner-up.target": {
+      "bytes": 1321,
+      "sha256": "2fa94d522d54bb33078c72ac111da75005b5b2bf495d647c6e9fd5b41245b287"
+    },
+    "source/base/targets/expression/units/caucasian/eyebrows-left-up.target": {
+      "bytes": 1381,
+      "sha256": "4f770b7281ed9502c2e164850e41265310a445d0534bbc9a8faa949c05677775"
+    },
+    "source/base/targets/expression/units/caucasian/eyebrows-right-down.target": {
+      "bytes": 1579,
+      "sha256": "86f0d1440944fa4754d24c128f7d105f6a93dbd6ce9204be972bcb2ad5be4cec"
+    },
+    "source/base/targets/expression/units/caucasian/eyebrows-right-extern-up.target": {
+      "bytes": 2194,
+      "sha256": "80675b2f74ba16b8d86ab1cf95a5660cf5b02e603bdd6396d85a7d18a84ee3fa"
+    },
+    "source/base/targets/expression/units/caucasian/eyebrows-right-inner-up.target": {
+      "bytes": 1256,
+      "sha256": "c97c24303a308d042f353e00038f35bc15b0d253cbdc9213dbe50fb01809893c"
+    },
+    "source/base/targets/expression/units/caucasian/eyebrows-right-up.target": {
+      "bytes": 1486,
+      "sha256": "496a446cb77aad463dfd952a8a648e758ee0954c64a96a4e4412f9a042391881"
+    },
+    "source/base/targets/expression/units/caucasian/mouth-compression.target": {
+      "bytes": 13039,
+      "sha256": "b7abd0826708d7e4344559583edd0fc80e098b08b91f3e6d67d83b1eed20ccbe"
+    },
+    "source/base/targets/expression/units/caucasian/mouth-corner-puller.target": {
+      "bytes": 15163,
+      "sha256": "75ec1f2356c381aa44065f2b812daafae85c5a918843b978d04cf6d8bc79dbe4"
+    },
+    "source/base/targets/expression/units/caucasian/mouth-depression-retraction.target": {
+      "bytes": 10224,
+      "sha256": "0ebefb40c4374e628c9595a74f5222bff6323474c87d2d93d1249593806bdc23"
+    },
+    "source/base/targets/expression/units/caucasian/mouth-depression.target": {
+      "bytes": 12263,
+      "sha256": "906a614c24a63a126abeb28b2adbc84efb5f08b49d76fe8ce79fbd0ca9732f9f"
+    },
+    "source/base/targets/expression/units/caucasian/mouth-elevation.target": {
+      "bytes": 11104,
+      "sha256": "0b306cea4b0bb372d408b69a55332b8ddb252b3f2d4bfdd6b9d5c34da0f90e32"
+    },
+    "source/base/targets/expression/units/caucasian/mouth-eversion.target": {
+      "bytes": 8071,
+      "sha256": "80ab01c962f5ed9d70492e2fe5802bd5106867c21969bb71ddb19e66c5d6ae9b"
+    },
+    "source/base/targets/expression/units/caucasian/mouth-open.target": {
+      "bytes": 26815,
+      "sha256": "07377ba3a3eb1b92b00029908f896ea1f8cc50356789f54268d897f2e89c2843"
+    },
+    "source/base/targets/expression/units/caucasian/mouth-parling.target": {
+      "bytes": 4095,
+      "sha256": "2da1d3143b3fcf4193629fc5c26b015b8c505cc3258dc41ecd3e20d598b65ccb"
+    },
+    "source/base/targets/expression/units/caucasian/mouth-part-later.target": {
+      "bytes": 17879,
+      "sha256": "5128d051612b61a4cf15b664c3c5439e10718b98cc3411be5cad363cae5b4b02"
+    },
+    "source/base/targets/expression/units/caucasian/mouth-protusion.target": {
+      "bytes": 14207,
+      "sha256": "012c571c381c3dee06591132110d7d64fb2abd49d883afc619f6bc6c0000d2f4"
+    },
+    "source/base/targets/expression/units/caucasian/mouth-pursing.target": {
+      "bytes": 16023,
+      "sha256": "02b08ad99c2345e83cbd4c77819fadef2af8c7fc3111211fc169459eb7f37d10"
+    },
+    "source/base/targets/expression/units/caucasian/mouth-retraction.target": {
+      "bytes": 13698,
+      "sha256": "245fe1fa08e91091a2f236b88f4117e78157a4c17cff0a125e819e2a237e0048"
+    },
+    "source/base/targets/expression/units/caucasian/mouth-upward-retraction.target": {
+      "bytes": 15436,
+      "sha256": "aaaed4ee0c13401352b4b6dc8d0bccb61bfda0996ed2718a456a0c32e5f32d0a"
+    },
+    "source/base/targets/expression/units/caucasian/neck-platysma.target": {
+      "bytes": 17628,
+      "sha256": "3f0fba349a5724eef7a9c9473acdbb43a9e8e77b4864e69d743f0b3676e44769"
+    },
+    "source/base/targets/expression/units/caucasian/nose-compression.target": {
+      "bytes": 1491,
+      "sha256": "b676ac07df061d30b770889675b08368082bb9b4b97e22057b854b4c49618df2"
+    },
+    "source/base/targets/expression/units/caucasian/nose-depression.target": {
+      "bytes": 4618,
+      "sha256": "545f4e4e9f59637f3a80c3d1a0367f7b08a3317fd487c096b0531bac096e1bca"
+    },
+    "source/base/targets/expression/units/caucasian/nose-left-dilatation.target": {
+      "bytes": 1841,
+      "sha256": "a4964a35efe3c7b8a7209702d5533147f93c3b7f093c459c2e460da4991da6c9"
+    },
+    "source/base/targets/expression/units/caucasian/nose-left-elevation.target": {
+      "bytes": 3681,
+      "sha256": "5a63b622bfb21bd0cf530f64a66eb8ebfe01e81e1edbfc706161ca8472b3656e"
+    },
+    "source/base/targets/expression/units/caucasian/nose-right-dilatation.target": {
+      "bytes": 1839,
+      "sha256": "e7b0721836584890f4a4bc9df4c028ef87e72868f336154f66cae6ac42e89734"
+    },
+    "source/base/targets/expression/units/caucasian/nose-right-elevation.target": {
+      "bytes": 3639,
+      "sha256": "4ebad1433573bc5b9577dc5808537752e93c68e59f4422472b2e753b53a260f0"
+    },
+    "source/base/targets/head/head-scale-horiz-incr.target": {
+      "bytes": 83156,
+      "sha256": "31830f645c194c9451cb5f59cffb8e1d2a1c8fb215afb0c2ab36028b2c24570d"
+    },
+    "source/base/targets/macrodetails/caucasian-female-young.target": {
+      "bytes": 420559,
+      "sha256": "118379f6e8ba9266247fdb8788a20e1df40a239f97ced0b9905bcbcc74f6e820"
+    },
+    "source/base/targets/macrodetails/universal-female-young-averagemuscle-averageweight.target": {
+      "bytes": 604,
+      "sha256": "4ba5396ddabda448ece15650a566fbebfbb10239256ccb201e8f883429e12249"
+    },
+    "source/base/targets/mouth/mouth-lowerlip-height-incr.target": {
+      "bytes": 1682,
+      "sha256": "42181c0b02e0ed30d2d453ae15dbd87600da561d6e4df6fdbd7cc272bdbf5a98"
+    },
+    "source/base/targets/mouth/mouth-upperlip-height-incr.target": {
+      "bytes": 4290,
+      "sha256": "4eed688bb333c53b579e06bc1c555a5d01a61dbe3f9702aa4e1340384c597c49"
+    },
+    "source/base/targets/nose/nose-width2-decr.target": {
+      "bytes": 1272,
+      "sha256": "d3301686c7dfd94b0a39fd0693ff26ea66d24b08037488f814e7a8bb340109d9"
+    },
+    "source/browser_qc.py": {
+      "bytes": 12879,
+      "sha256": "ecfca0a8f0d4a3a3d0367a59a0129505e411c000ff47a67f250f33d9d1bb24d7"
+    },
+    "source/build-info.json": {
+      "bytes": 5413,
+      "sha256": "249d68895c2c5b9ab8fb0fd6f4250cf7fc8d469cca3b79bbc6323093d2e7dafd"
+    },
+    "source/build.py": {
+      "bytes": 31597,
+      "sha256": "36de7c3152d14079769c9a36ecaa4bd4f5f6cb4ead189a6aefb3038e192a2f39"
+    },
+    "source/details.py": {
+      "bytes": 11721,
+      "sha256": "36a4b2c653fe234848e89fe9e4d24d02b6c93d1aaab3f4c5d5210fc0adcee68c"
+    },
+    "source/lods.mjs": {
+      "bytes": 4489,
+      "sha256": "269ddea97a87a0c8a563c16132c9e20823be2c8b8d9c7949c12e52e58a14bcab"
+    },
+    "source/meshkit.py": {
+      "bytes": 6431,
+      "sha256": "081062cea1a032b91155f21b25c8aa7a43dc6ec9f32f24eda96f906531f5c1b6"
+    },
+    "source/motion.py": {
+      "bytes": 11143,
+      "sha256": "6d626edd3c391bd77b39ac7df4fd7d370895ab1cfe300824c37bde7ba9b4fcfd"
+    },
+    "source/package.py": {
+      "bytes": 7594,
+      "sha256": "2484d7e70b08a22bc0f0732f61a974e0e337fd57787c14912a73e1cd9833e05a"
+    },
+    "source/qc_sheets.py": {
+      "bytes": 3360,
+      "sha256": "090125ffea4c577975bb046aeca184981a88777671fb430a2588b607dc464166"
+    },
+    "source/references-inspected.txt": {
+      "bytes": 6431,
+      "sha256": "a94310c85404759aeb133dd339cbb62094687647e718ad6d298e10aa897b9377"
+    },
+    "source/textures.py": {
+      "bytes": 6395,
+      "sha256": "61e854e615308aa6af4413d493e26c8f7dead5fada683632fe5755f476e8022d"
+    },
+    "source/validate.mjs": {
+      "bytes": 1124,
+      "sha256": "cc5a720a50bc1faa9180c40bc6649d35cf1885c42728859d36337a793d72ffe2"
+    },
+    "studio.css": {
+      "bytes": 5223,
+      "sha256": "2dfe59866888678196128e43c58024e3ce66f9f20f6841fd5fbe2aed4db057d7"
+    },
+    "studio.js": {
+      "bytes": 12837,
+      "sha256": "dc24821a45b465b7485dd667fbe6f30dfc722523b65c2581160ea111b9d8fd12"
+    },
+    "textures/collar-base.png": {
+      "bytes": 758501,
+      "sha256": "3a0489ba9e1289271e2b2a47c0c6966e0c48c89c0c85948212e7567d96272451"
+    },
+    "textures/collar-normal.png": {
+      "bytes": 1768610,
+      "sha256": "99f6cbe60c0c7118b44e07e30eaf48445ec26578898a7b2a296dfe450e56e4ce"
+    },
+    "textures/collar-orm.png": {
+      "bytes": 763062,
+      "sha256": "4b37b4628cd8d9f076bb8f77674f05afa409eb4c270ce14cba0bdea9224b3b40"
+    },
+    "textures/exported/collar-base.png": {
+      "bytes": 758501,
+      "sha256": "3a0489ba9e1289271e2b2a47c0c6966e0c48c89c0c85948212e7567d96272451"
+    },
+    "textures/exported/collar-normal.png": {
+      "bytes": 1768610,
+      "sha256": "99f6cbe60c0c7118b44e07e30eaf48445ec26578898a7b2a296dfe450e56e4ce"
+    },
+    "textures/exported/collar-orm.png": {
+      "bytes": 967894,
+      "sha256": "89cfd3e9ea7f7607b72d36c2d2eedfa8d698667772039b59c557d6747384a268"
+    },
+    "textures/exported/fishnet-base.png": {
+      "bytes": 81303,
+      "sha256": "d135c09f5ce63e0d776724e5398a154275fb76ca325296796b10f6c07beaf2f6"
+    },
+    "textures/exported/fishnet-normal.png": {
+      "bytes": 73496,
+      "sha256": "088c8a4b1e474e5e847b5b7be75703bc8de8e14c4165e48a32b2b1d0dd54f779"
+    },
+    "textures/exported/fishnet-orm.png": {
+      "bytes": 13745,
+      "sha256": "3fd4162ec57b498fbc238c5708bd03f18ab4f2b9a036b021318857d4139de3c1"
+    },
+    "textures/exported/hair-base.png": {
+      "bytes": 151346,
+      "sha256": "8e4b494e03457929c6df775d7367698e1f4ba9e98f853061d099a9fd02e6340c"
+    },
+    "textures/exported/hair-normal.png": {
+      "bytes": 29440,
+      "sha256": "052dda82c91ed54f488e931acff6f6d93979e90a1e73a4413594e5a4f112ce11"
+    },
+    "textures/exported/hair-orm.png": {
+      "bytes": 70569,
+      "sha256": "e2d1ac572f36aeee99fcd6a15fe1abcfcd7ee0b4dc97d8527696feeacacc3ec3"
+    },
+    "textures/exported/headset-base.png": {
+      "bytes": 905181,
+      "sha256": "cb9b1301b515a334bb1287a4e98b099981ab5dc847216affb7554202e1c47a41"
+    },
+    "textures/exported/headset-normal.png": {
+      "bytes": 1378507,
+      "sha256": "e100db1808c684ab07bd393c881f2501f3d625b6876cd94f0fa399391966bec3"
+    },
+    "textures/exported/headset-orm.png": {
+      "bytes": 914279,
+      "sha256": "695c8e0a1aa8f69d1d7de0654be4b9311411ffad1edab3a4c7412636d0c1aeaf"
+    },
+    "textures/exported/shorts-base.png": {
+      "bytes": 957486,
+      "sha256": "483c58c7a3ae321499b44385d52e0914a67ef42d35f4a5da469d67996585c655"
+    },
+    "textures/exported/shorts-normal.png": {
+      "bytes": 1795374,
+      "sha256": "3cd85a82e3d2763b4d66f799ae799969f1611170a3e9b497728041cb924d49e8"
+    },
+    "textures/exported/shorts-orm.png": {
+      "bytes": 987655,
+      "sha256": "4fd5252ffb413580c32f92799ec72421b28bcb6f91ccfc567225fb6b8492a387"
+    },
+    "textures/exported/skin-base.png": {
+      "bytes": 2709677,
+      "sha256": "82d11823bb381dad17998a5d971f6fe4e677ee1e44458306b3c6ab2be71c0a1a"
+    },
+    "textures/exported/skin-normal.png": {
+      "bytes": 7297553,
+      "sha256": "6ba43f242fc2827c339f32a1547ad56ea676482cbcadc1ebe578c286855de30b"
+    },
+    "textures/exported/skin-orm.png": {
+      "bytes": 2671978,
+      "sha256": "b73ce93b09dd06aa21e373fdb360b26f450200ed32f2904b0256d015f81bd463"
+    },
+    "textures/exported/suiting-base.png": {
+      "bytes": 872735,
+      "sha256": "1362366b25b9dbb119641ce448e2b9b8ac673f1028dbc3f03f4529f005b9814d"
+    },
+    "textures/exported/suiting-normal.png": {
+      "bytes": 1801912,
+      "sha256": "35f31dff8225f80f8f7fe625c22c8041ce5b428b9ef703544044e29e0e52e15b"
+    },
+    "textures/exported/suiting-orm.png": {
+      "bytes": 787064,
+      "sha256": "446461fe34a540565b4f43d3200e20b8886925173b9ee4123ba83f9eadc16c33"
+    },
+    "textures/exported/tank-base.png": {
+      "bytes": 841931,
+      "sha256": "e368743ce50aa1e2cf16be5cedb115cb35034bd5a5f0839f8cb2017791fa9297"
+    },
+    "textures/exported/tank-normal.png": {
+      "bytes": 1742704,
+      "sha256": "f0817f3a87a274087948b8d72924e2281d34c2cb052aae3c21873c510bec55f5"
+    },
+    "textures/exported/tank-orm.png": {
+      "bytes": 950170,
+      "sha256": "89a99c761e54eb63dba8cf4ad95e16331ffa3cc6fe98ded693ff83c966bd4f71"
+    },
+    "textures/exported/tongue-base.png": {
+      "bytes": 935917,
+      "sha256": "5c80443a51775e9b24d6ffb6d913bee1df61b6fbbe01dcc98d13febbb3a82567"
+    },
+    "textures/exported/tongue-normal.png": {
+      "bytes": 1757324,
+      "sha256": "0be6f0b0a0649d1c2a71278a8927f33f8950e12b8b54b110ee3b32c0a849681b"
+    },
+    "textures/exported/tongue-orm.png": {
+      "bytes": 893513,
+      "sha256": "46b67ef9277899cb8cb118e6207063a555cf44eecded40d573ab6c22f5d6778f"
+    },
+    "textures/fishnet-alpha.png": {
+      "bytes": 3516,
+      "sha256": "efe8d3f3975765137887fc14e07e1ab0485be3f20fe7a0ccebd04da0a64bccf2"
+    },
+    "textures/fishnet-ao.png": {
+      "bytes": 1800,
+      "sha256": "1a99e3b74785c32c3782a180adb089e65c980fef274477e0a589f6ac44e7edee"
+    },
+    "textures/fishnet-base.png": {
+      "bytes": 81303,
+      "sha256": "d135c09f5ce63e0d776724e5398a154275fb76ca325296796b10f6c07beaf2f6"
+    },
+    "textures/fishnet-normal.png": {
+      "bytes": 73496,
+      "sha256": "088c8a4b1e474e5e847b5b7be75703bc8de8e14c4165e48a32b2b1d0dd54f779"
+    },
+    "textures/fishnet-orm.png": {
+      "bytes": 7657,
+      "sha256": "ec9c8269fec239fb30bfb7ce71c040a5c391274219be5567da8bea34dc2d5149"
+    },
+    "textures/fishnet-roughness.png": {
+      "bytes": 4721,
+      "sha256": "402e140f2f4c85d89c403c0271ac2736079951553868ff00aede5726e44d0fe8"
+    },
+    "textures/hair-base.png": {
+      "bytes": 151346,
+      "sha256": "8e4b494e03457929c6df775d7367698e1f4ba9e98f853061d099a9fd02e6340c"
+    },
+    "textures/hair-normal.png": {
+      "bytes": 29440,
+      "sha256": "052dda82c91ed54f488e931acff6f6d93979e90a1e73a4413594e5a4f112ce11"
+    },
+    "textures/hair-orm.png": {
+      "bytes": 40563,
+      "sha256": "7fed29e4c3d01802ce28bdc85e344ddda25f6fa81408d2c95a4911f64cee0802"
+    },
+    "textures/headset-base.png": {
+      "bytes": 905181,
+      "sha256": "cb9b1301b515a334bb1287a4e98b099981ab5dc847216affb7554202e1c47a41"
+    },
+    "textures/headset-normal.png": {
+      "bytes": 1378507,
+      "sha256": "e100db1808c684ab07bd393c881f2501f3d625b6876cd94f0fa399391966bec3"
+    },
+    "textures/headset-orm.png": {
+      "bytes": 701332,
+      "sha256": "273534fbd5ea736cb7b99e95c918bcbd0990da92c20246a6f984a5ffd9d648da"
+    },
+    "textures/shorts-base.png": {
+      "bytes": 957486,
+      "sha256": "483c58c7a3ae321499b44385d52e0914a67ef42d35f4a5da469d67996585c655"
+    },
+    "textures/shorts-normal.png": {
+      "bytes": 1795374,
+      "sha256": "3cd85a82e3d2763b4d66f799ae799969f1611170a3e9b497728041cb924d49e8"
+    },
+    "textures/shorts-orm.png": {
+      "bytes": 780404,
+      "sha256": "f09fa4a6f10ad1b789b359da23d87076d407fb104cd6a262a617f59ce46df300"
+    },
+    "textures/skin-base.png": {
+      "bytes": 2709677,
+      "sha256": "82d11823bb381dad17998a5d971f6fe4e677ee1e44458306b3c6ab2be71c0a1a"
+    },
+    "textures/skin-normal.png": {
+      "bytes": 7297553,
+      "sha256": "6ba43f242fc2827c339f32a1547ad56ea676482cbcadc1ebe578c286855de30b"
+    },
+    "textures/skin-orm.png": {
+      "bytes": 1919203,
+      "sha256": "661c7c184f5c5b97609db563593d747a4706149aa632b2a627d776a2cd8de314"
+    },
+    "textures/suiting-base.png": {
+      "bytes": 872735,
+      "sha256": "1362366b25b9dbb119641ce448e2b9b8ac673f1028dbc3f03f4529f005b9814d"
+    },
+    "textures/suiting-normal.png": {
+      "bytes": 1801912,
+      "sha256": "35f31dff8225f80f8f7fe625c22c8041ce5b428b9ef703544044e29e0e52e15b"
+    },
+    "textures/suiting-orm.png": {
+      "bytes": 588895,
+      "sha256": "134b9ff5579ff4e49204643c58211ca49c11ca2d1c36758156efc06dc49e11d8"
+    },
+    "textures/tank-base.png": {
+      "bytes": 841931,
+      "sha256": "e368743ce50aa1e2cf16be5cedb115cb35034bd5a5f0839f8cb2017791fa9297"
+    },
+    "textures/tank-normal.png": {
+      "bytes": 1742704,
+      "sha256": "f0817f3a87a274087948b8d72924e2281d34c2cb052aae3c21873c510bec55f5"
+    },
+    "textures/tank-orm.png": {
+      "bytes": 734766,
+      "sha256": "e710058f9a4006de29cb6d48d9305eac24f054665c1ea10491a3aee1254db362"
+    },
+    "textures/tongue-base.png": {
+      "bytes": 935917,
+      "sha256": "5c80443a51775e9b24d6ffb6d913bee1df61b6fbbe01dcc98d13febbb3a82567"
+    },
+    "textures/tongue-normal.png": {
+      "bytes": 1757324,
+      "sha256": "0be6f0b0a0649d1c2a71278a8927f33f8950e12b8b54b110ee3b32c0a849681b"
+    },
+    "textures/tongue-orm.png": {
+      "bytes": 687734,
+      "sha256": "a3bbc3bd96e9a069e044581f0b3dcc225839f6773cd5d27a0b4a773c92a7e2f6"
+    },
+    "valley-3d.bin": {
+      "bytes": 6339548,
+      "sha256": "914ce9b9819955cad4f281d36f425bcffd648624b639d09292e6aa7c348d344c"
+    },
+    "valley-3d.glb": {
+      "bytes": 41080380,
+      "sha256": "fa054b5ae387c0240399de93519ee2d64c35be6695920f7f1f90c0529dd5fd00"
+    },
+    "valley-3d.gltf": {
+      "bytes": 622845,
+      "sha256": "4a0fd403e63027fe08df2ed1a26a85a017654e837f693d85f940d91d7fb4252c"
+    },
+    "valley-lod1.gltf": {
+      "bytes": 576752,
+      "sha256": "00b18b5bba3db61b95a94859884fa99695e9e1dbac485207fd6c81931119cc9e"
+    },
+    "valley-lod2.gltf": {
+      "bytes": 576595,
+      "sha256": "d2f923b0940d92c6a8041c1d3ece65c96e643fea83393f3fac37a081cdc6e5db"
+    },
+    "valley-puppet.js": {
+      "bytes": 14038,
+      "sha256": "1b09847ead8ada445d0d5d698905b3fd8d5e2a3a611ae9f9acb305241c38b722"
+    },
+    "valley.blend": {
+      "bytes": 35622283,
+      "sha256": "6a0ffac7de225858aab59afc8a51c3135ed3f116c9d8c43af197db61f9ce6353"
+    },
+    "vendor/Babylon-LICENSE.md": {
+      "bytes": 9226,
+      "sha256": "9362ea9ea17cb221a20cbbd63f404710834cc273d2a9a7b60314fd68ab702cd6"
+    },
+    "vendor/babylon.js": {
+      "bytes": 7901288,
+      "sha256": "37c77bf920c0d7a3912c28a6120479f3d08fccd87a75e1f7558f76bd124cc6c4"
+    },
+    "vendor/babylonjs.loaders.min.js": {
+      "bytes": 385372,
+      "sha256": "fb6e975962c8ed333e6ccefc4fe46eac9c5f989419e3347198e795b96e86c5b3"
+    }
+  },
+  "inventoryScope": "Every payload file is hashed. The manifest and file tree are verified for byte size, with no self-referential hash."
+}
