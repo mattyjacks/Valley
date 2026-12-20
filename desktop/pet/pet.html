@@ -28,7 +28,15 @@
   #chat.show{display:flex}
   #msg{flex:1;border-radius:999px;border:1px solid rgba(255,70,90,.7);
     background:rgba(10,10,22,.94);color:#fff;padding:9px 13px;font-size:14px;outline:none}
-  #mute{position:absolute;right:8px;top:8px;z-index:5;border:0;border-radius:999px;background:#e8263f;color:#fff;padding:8px 12px;font-weight:800;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.45)}
+  #controls{position:absolute;right:8px;top:8px;z-index:5;display:flex;gap:6px}
+  #controls button{border:0;border-radius:999px;color:#fff;padding:8px 11px;font:800 12px system-ui;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.45)}
+  #mic{background:#2563eb}#mic.live{background:#dc2626;animation:pulse 1.2s infinite}
+  #imgbtn{background:#7c3aed}
+  @keyframes pulse{50%{filter:brightness(1.5)}}
+  #preview{display:none;max-width:88%;max-height:22%;border-radius:12px;border:2px solid #a78bfa;margin-top:6px;object-fit:contain}
+  #privacy{display:none;margin-top:5px;padding:4px 10px;border-radius:999px;background:rgba(220,38,38,.92);color:#fff;font:800 11px system-ui}
+  body.dragover{outline:3px dashed #a78bfa;outline-offset:-6px}
+  #mute{border:0;border-radius:999px;background:#e8263f;color:#fff;padding:8px 12px;font-weight:800;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.45)}
   #mute.muted{background:#22c55e}
   #send{border:0;border-radius:999px;background:#e8263f;color:#fff;
     padding:9px 14px;font-weight:700;cursor:pointer}
@@ -38,7 +46,14 @@
   @keyframes floatz{0%,100%{translate:0 0;opacity:.55}50%{translate:6px -14px;opacity:1}}
 </style></head>
 <body><div id="wrap">
-  <button id="mute" type="button" title="Mute or unmute Valley voice (Ctrl+Shift+M)">Mute Valley</button>
+  <div id="controls">
+    <button id="mic" type="button" title="Microphone live mode">Mic live</button>
+    <button id="imgbtn" type="button" title="Upload an image for Valley">Image</button>
+    <button id="mute" type="button" title="Mute or unmute Valley voice (Ctrl+Shift+M)">Mute Valley</button>
+  </div>
+  <input id="file" type="file" accept="image/*" hidden>
+  <div id="privacy" role="status">MIC LIVE - Valley is listening</div>
+  <img id="preview" alt="Image preview for Valley">
   <div id="bubble" role="status"></div>
   <div id="stage" title="Valley Forever desktop pet. Click to talk, drag to move, right-click for menu, double-click to open Valley Forever.">
     <img id="valley" alt="Valley, your desktop pet" draggable="false">
@@ -127,11 +142,69 @@ window.addEventListener('mouseup', () => {
 });
 stage.addEventListener('dblclick', () => window.valleyPet.openMain());
 stage.addEventListener('contextmenu', (e) => { e.preventDefault(); window.valleyPet.menu(); });
+let pendingImage = null, micStream = null, recognition = null;
+const preview = document.getElementById('preview');
+const privacy = document.getElementById('privacy');
+const micBtn = document.getElementById('mic');
+function setImage(dataUrl, name) {
+  pendingImage = dataUrl; preview.src = dataUrl; preview.style.display = 'block';
+  chat.classList.add('show'); msg.focus();
+  say('Image ready: ' + (name || 'pasted image') + '. Add a message or press Send.', 9000);
+}
+function readImage(file) {
+  if (!file || !file.type.startsWith('image/')) { say('That was not an image.'); return; }
+  if (file.size > 8 * 1024 * 1024) { say('Image is over 8 MB. Pick a smaller one.'); return; }
+  const r = new FileReader(); r.onload = () => setImage(r.result, file.name); r.readAsDataURL(file);
+}
+document.getElementById('imgbtn').addEventListener('click', (e) => {
+  e.stopPropagation(); document.getElementById('file').click();
+});
+document.getElementById('file').addEventListener('change', (e) => readImage(e.target.files[0]));
+window.addEventListener('dragover', (e) => { e.preventDefault(); document.body.classList.add('dragover'); });
+window.addEventListener('dragleave', () => document.body.classList.remove('dragover'));
+window.addEventListener('drop', (e) => { e.preventDefault(); document.body.classList.remove('dragover');
+  readImage(e.dataTransfer.files && e.dataTransfer.files[0]); });
+window.addEventListener('paste', (e) => {
+  const item = [...(e.clipboardData || {}).items || []].find((i) => i.type.startsWith('image/'));
+  if (item) readImage(item.getAsFile());
+});
+async function sendToValley(text) {
+  say('Thinking...', 60000); poseFor('talk');
+  const r = await window.valleyPet.talk(text, pendingImage);
+  pendingImage = null; preview.style.display = 'none';
+  say((r && r.reply) || 'I could not reach my local brain just now.', 18000);
+}
+async function stopMic() {
+  if (recognition) { try { recognition.stop(); } catch(e) {} recognition = null; }
+  if (micStream) { micStream.getTracks().forEach((t) => t.stop()); micStream = null; }
+  micBtn.classList.remove('live'); micBtn.textContent = 'Mic live';
+  privacy.style.display = 'none';
+}
+micBtn.addEventListener('click', async (e) => {
+  e.stopPropagation();
+  if (micStream || recognition) { await stopMic(); say('Microphone off.'); return; }
+  try {
+    micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    micBtn.classList.add('live'); micBtn.textContent = 'Stop mic';
+    privacy.style.display = 'block';
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (SR) {
+      recognition = new SR(); recognition.lang = 'en-US'; recognition.interimResults = false;
+      recognition.onresult = async (ev) => {
+        const text = ev.results[0][0].transcript;
+        await stopMic(); say('You said: ' + text, 6000); sendToValley(text);
+      };
+      recognition.onerror = async () => { await stopMic(); say('Mic live ended. Type or try again.'); };
+      recognition.start(); say('Mic live. Speak now. Click Stop mic to end.', 12000);
+    } else {
+      say('Mic is live and private to this device. Speech recognition is unavailable here, so type your message.', 12000);
+    }
+  } catch (err) { await stopMic(); say('Microphone permission was not granted.'); }
+});
 chat.addEventListener('submit', async (e) => {
   e.preventDefault();
-  const text = msg.value.trim(); if (!text) return;
-  msg.value = ''; say('Thinking...', 60000); poseFor('talk');
-  const r = await window.valleyPet.talk(text);
-  say((r && r.reply) || 'I could not reach my local brain just now.', 18000);
+  const text = msg.value.trim();
+  if (!text && !pendingImage) return;
+  msg.value = ''; sendToValley(text || 'What do you see in this image?');
 });
 </script></body></html>

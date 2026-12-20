@@ -13,7 +13,7 @@
     "dist:win": "electron-builder --win portable nsis",
     "dist:linux": "electron-builder --linux AppImage deb"
   },
-  "version": "1.4.1",
+  "version": "1.4.2",
   "productName": "Valley Forever",
   "author": {
     "name": "MattyJacks",

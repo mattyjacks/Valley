@@ -1,7 +1,7 @@
 'use strict';
 const { contextBridge, ipcRenderer } = require('electron');
 contextBridge.exposeInMainWorld('valleyPet', {
-  talk: (message) => ipcRenderer.invoke('pet:talk', message),
+  talk: (message, image) => ipcRenderer.invoke('pet:talk', message, image),
   openMain: () => ipcRenderer.invoke('pet:open-main'),
   menu: () => ipcRenderer.invoke('pet:menu'),
   hide: () => ipcRenderer.invoke('pet:hide'),
