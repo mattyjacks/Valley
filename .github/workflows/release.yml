@@ -39,6 +39,12 @@ jobs:
         run: |
           python cli/valley.py version
           python cli/valley.py help
+      - name: Self-improvement and updater tests
+        run: |
+          node test_updater.js
+          node pet/test_pet.js
+          python backend/test_self_improve.py
+          python -m py_compile backend/app.py backend/self_improve.py cli/valley.py
       - run: npm install --no-audit --no-fund
       - name: Build installers
         run: ${{ matrix.cmd }}
@@ -73,6 +79,7 @@ jobs:
       - name: Checksums and notes
         run: |
           VERSION=$(python3 -c "import json;print(json.load(open('desktop/package.json'))['version'])")
+          export VERSION
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
           cd artifacts && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt
           python3 - <<'PYEOF'

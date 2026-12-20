@@ -26,7 +26,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from queue import Empty, Queue
 
-VERSION = "1.3.0"
+VERSION = "1.4.3"
 APP_NAME = "Valley Forever"
 TAGLINE = "Free relationships. Paid computation."
 
