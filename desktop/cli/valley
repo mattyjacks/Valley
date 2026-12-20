@@ -1,0 +1,8 @@
+#!/bin/sh
+self="$0"
+while [ -L "$self" ]; do
+  dir=$(CDPATH= cd -- "$(dirname -- "$self")" && pwd)
+  self=$(readlink "$self")
+  case "$self" in /*) ;; *) self="$dir/$self";; esac
+done
+exec python3 "$(dirname "$self")/valley.py" "$@"

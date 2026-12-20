@@ -63,3 +63,16 @@ Valley Forever menu, "GiveGigs account (login / API key)...".
   release source found no keys, tokens, or personal data.
 
 Free relationships. Paid computation. DIE TRYING!!!
+
+## Valley CLI (new)
+
+Full command line on Windows and Ubuntu: `valley help`, `version`,
+`status`, `start`, `stop`, `restart`, `open`, `chat`, `voice`,
+`quicktalk` (square video, end card ai@givegigs.com + GiveGigs.com +
+logo), `settings`, `auth login|key|status|logout` (GiveGigs web login
+to dashboard API keys, or paste key; validated, stored in Windows
+DPAPI / Ubuntu libsecret, never printed), `mode heavy|middle|light`,
+`doctor`, `update`, `release`. Windows: run `cli\install.ps1` once to
+put `valley` on PATH. Ubuntu deb installs `/usr/bin/valley`;
+AppImage users run `cli/install.sh`. Future releases build and
+publish automatically via GitHub Actions on version push or v* tag.
