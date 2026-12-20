@@ -2,11 +2,15 @@
 # Valley Forever (.deb) post-remove: drop the valley CLI symlink that
 # linux-after-install.sh created, only if it still points at our app.
 set -e
-if [ -L /usr/bin/valley ]; then
-  case "$(readlink /usr/bin/valley)" in
-    "/opt/Valley Forever/"*) rm -f /usr/bin/valley ;;
-  esac
-fi
+case "$1" in
+  remove|purge)
+    if [ -L /usr/bin/valley ]; then
+      case "$(readlink /usr/bin/valley)" in
+        "/opt/Valley Forever/"*) rm -f /usr/bin/valley ;;
+      esac
+    fi
+    ;;
+esac
 # Remove our AppArmor profile on package removal (not on upgrade: dpkg
 # passes 'upgrade' as $1 to prerm/postrm in some flows; only remove on
 # remove/purge).

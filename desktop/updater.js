@@ -167,7 +167,17 @@ function createUpdater(deps) {
         return { ok: true, action: 'appimage-swap', restart: true, rollbackFile: backup };
       }
       if (process.platform === 'linux') {
-        // .deb needs the system installer; open it for one-click Install.
+        // .deb: in-place upgrade via the bundled installer script (Matt,
+        // Dec 20 2026: no uninstall ever). It detects the existing
+        // install, backs up settings/API key/pet data, apt-installs over
+        // the old package, verifies, and rolls back on failure. pkexec
+        // gives the one password prompt; sudo is never bypassed.
+        const script = path.join(process.resourcesPath || '', 'scripts', 'install-ubuntu.sh');
+        if (fs.existsSync(script)) {
+          spawn('pkexec', ['sh', script, file, '--yes'], { detached: true, stdio: 'ignore' }).unref();
+          return { ok: true, action: 'deb-inplace-upgrade', restart: true,
+            note: 'Upgrading in place, no uninstall. Enter your password once; settings and API key are preserved, automatic rollback on failure.' };
+        }
         spawn('xdg-open', [file], { detached: true, stdio: 'ignore' }).unref();
         return { ok: true, action: 'deb-open', restart: false,
           note: 'Ubuntu package installer opened. Click Install; settings and API key are preserved.' };
@@ -190,7 +200,7 @@ function createUpdater(deps) {
       fs.chmodSync(process.env.APPIMAGE, 0o755);
       return { ok: true, action: 'appimage-rollback', restart: true };
     }
-    return { ok: false, error: 'No rollback copy on this install type. Reinstall the previous release from givegigs.com/valley; settings and API key stay in place.' };
+    return { ok: false, error: 'Rollback is automatic during Ubuntu in-place upgrades (previous .deb cached under ~/.cache/valley-forever/releases). To go back manually, run the installer from givegigs.com/valley with --allow-downgrade; settings and API key stay in place.' };
   }
 
   function start() {

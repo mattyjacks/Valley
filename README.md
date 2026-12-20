@@ -5,13 +5,28 @@ API key only setup, local + cloud, casual/business modes, super
 token-efficient, local SLM with resource governor.
 See VALLEY-FOREVER-PROTOCOL.md, NANOCLAW-BASE.md, local-cloud-hybrid.md.
 
-## Current release: v1.4.3.3
+## Current release: v1.4.3.4
 
 Download: https://givegigs.com/valley or
 https://github.com/mattyjacks/Valley/releases/latest
 
-Four-part display version 1.4.3.3 (internal semver 1.4.3-3), climbing patch
+Four-part display version 1.4.3.4 (internal semver 1.4.3-4), climbing patch
 by patch toward the 1.4.20 North Star permanent self-updating release.
+
+### Ubuntu upgrade: never uninstall
+
+Already have Valley Forever on Ubuntu, any version, deb or AppImage?
+Upgrade in place with the same one command. It detects your existing
+install, backs up settings/API key/pet data, installs over the old
+package (no uninstall, ever), verifies sandbox + AppArmor + settings,
+and automatically rolls back to the previous version if anything fails.
+Rerunning it when already current is a safe no-op.
+
+```sh
+curl -fLO https://github.com/mattyjacks/Valley/releases/latest/download/ValleyForever-Ubuntu-Install.sh && sh ValleyForever-Ubuntu-Install.sh
+```
+
+The in-app self-updater uses this same in-place path on Ubuntu.
 
 ### Fresh Ubuntu, one download
 

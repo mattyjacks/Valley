@@ -14,7 +14,7 @@ import argparse, base64, getpass, hashlib, json, os, platform, shutil
 import subprocess, sys, time, urllib.error, urllib.request, webbrowser
 from pathlib import Path
 
-VERSION = "1.4.3.3"
+VERSION = "1.4.3.4"
 BASE = os.environ.get("VALLEY_URL", "http://127.0.0.1:8765").rstrip("/")
 GIVEGIGS = "https://givegigs.com"
 LOGIN_URL = GIVEGIGS + "/user/dashboard?tab=api-keys"

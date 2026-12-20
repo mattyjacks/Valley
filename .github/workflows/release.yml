@@ -46,6 +46,7 @@ jobs:
           node test_givegigs.js
           node test_auth.js
           sh -n scripts/uninstall-ubuntu.sh
+          sh -n scripts/install-ubuntu.sh
           node pet/test_pet.js
           python backend/test_self_improve.py
           python -m py_compile backend/app.py backend/self_improve.py cli/valley.py
@@ -89,11 +90,47 @@ jobs:
           kill $APP_PID || true
           pkill -f valley-forever || true
           rm -rf squashfs-root
+          # In-place upgrade simulation (Matt Dec 20: never uninstall to upgrade).
+          # Seed settings + credential, downgrade to previous release, upgrade
+          # back over it with the installer, assert data preserved + idempotent.
+          mkdir -p "$HOME/.config/Valley Forever"
+          printf '{"ciMarker":"upgrade-keep-me","voiceMuted":true}' > "$HOME/.config/Valley Forever/settings.json"
+          printf 'dummy-credential-bytes' > "$HOME/.config/Valley Forever/givegigs-credential.bin"
+          CRED_SHA=$(sha256sum "$HOME/.config/Valley Forever/givegigs-credential.bin" | cut -d' ' -f1)
+          curl -fL -o /tmp/prev.deb "https://github.com/mattyjacks/Valley/releases/download/v1.4.3.3/ValleyForever-1.4.3.3-amd64.deb"
+          sh scripts/install-ubuntu.sh /tmp/prev.deb --allow-downgrade --no-launch --yes
+          test "$(dpkg-query -W -f='${Version}' valley-forever)" = "1.4.3~3"
+          sh scripts/install-ubuntu.sh "$(ls dist/*.deb)" --no-launch --yes
+          test "$(dpkg-query -W -f='${Version}' valley-forever)" = "1.4.3~4"
+          grep -q upgrade-keep-me "$HOME/.config/Valley Forever/settings.json"
+          test "$(sha256sum "$HOME/.config/Valley Forever/givegigs-credential.bin" | cut -d' ' -f1)" = "$CRED_SHA"
+          test "$(stat -c '%U:%a' '/opt/Valley Forever/chrome-sandbox')" = "root:4755"
+          test -f /etc/apparmor.d/valley-forever
+          # Idempotent rerun: already current = exit 0 no-op.
+          sh scripts/install-ubuntu.sh "$(ls dist/*.deb)" --no-launch --yes
+          # Downgrade refusal without flag = exit 2, version unchanged.
+          if sh scripts/install-ubuntu.sh /tmp/prev.deb --no-launch --yes; then echo "downgrade not refused"; exit 1; fi
+          test "$(dpkg-query -W -f='${Version}' valley-forever)" = "1.4.3~4"
+          # Bad-deb rollback: fake higher-version package must roll back to 1.4.3~4.
+          mkdir -p /tmp/baddeb/DEBIAN
+          printf 'Package: valley-forever\nVersion: 1.4.3~99\nArchitecture: amd64\nMaintainer: CI\nDescription: broken upgrade test\n' > /tmp/baddeb/DEBIAN/control
+          printf '#!/bin/sh\nexit 1\n' > /tmp/baddeb/DEBIAN/postinst; chmod +x /tmp/baddeb/DEBIAN/postinst
+          dpkg-deb --build /tmp/baddeb /tmp/bad.deb
+          set +e; sh scripts/install-ubuntu.sh /tmp/bad.deb --no-launch --yes; BAD_RC=$?; set -e
+          echo "bad-deb installer exit: $BAD_RC"
+          test "$BAD_RC" = "3"
+          test "$(dpkg-query -W -f='${Version}' valley-forever)" = "1.4.3~4"
+          grep -q upgrade-keep-me "$HOME/.config/Valley Forever/settings.json"
+          valley version
           # Uninstaller smoke: keep-settings removal must remove package + profile + AppArmor
           sh scripts/uninstall-ubuntu.sh --keep --yes
           ! dpkg -s valley-forever > /dev/null 2>&1
           test ! -f /etc/apparmor.d/valley-forever
           cp scripts/install-ubuntu.sh dist/ValleyForever-Ubuntu-Install.sh
+          # Pin this build's deb checksum into the shipped installer copy.
+          DEB_SHA=$(sha256sum dist/*.deb | cut -d' ' -f1)
+          sed -i "s/__DEB_SHA256__/$DEB_SHA/" dist/ValleyForever-Ubuntu-Install.sh
+          grep -q "$DEB_SHA" dist/ValleyForever-Ubuntu-Install.sh
           cp scripts/uninstall-ubuntu.sh dist/ValleyForever-Ubuntu-Uninstall.sh
       - uses: actions/upload-artifact@v4
         with:
