@@ -20,7 +20,7 @@ const OAUTH_TOKEN_URL = 'https://givegigs.com/api/auth/oauth/token';
 const MOBILE_LOGIN_URL = 'https://givegigs.com/api/auth/mobile-login';
 const crypto = require('crypto');
 const UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 ' +
-  '(KHTML, like Gecko) Chrome/131.0 Safari/537.36 ValleyForever/1.4.3.2';
+  '(KHTML, like Gecko) Chrome/131.0 Safari/537.36 ValleyForever/1.4.3.3';
 
 function validateGiveGigsKey(key, opts = {}) {
   const base = opts.baseUrl || GIVEGIGS_BASE;
@@ -133,7 +133,7 @@ function oauthAuthorizeUrl(pkce, redirectUri){
   u.searchParams.set('response_type','code'); u.searchParams.set('client_id','valley-forever');
   u.searchParams.set('redirect_uri', redirectUri||'valleyforever://auth/callback');
   u.searchParams.set('code_challenge', pkce.challenge); u.searchParams.set('code_challenge_method','S256');
-  u.searchParams.set('state', pkce.state); u.searchParams.set('scope','profile micromoney talk');
+  u.searchParams.set('state', pkce.state); u.searchParams.set('scope','profile read write mail:send blog:draft blog:publish jobs:write:external micromoney talk');
   return u.toString(); }
 function postJson(urlStr, body, timeoutMs){
   return new Promise((resolve)=>{

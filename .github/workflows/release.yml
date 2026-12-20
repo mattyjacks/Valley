@@ -43,6 +43,7 @@ jobs:
         run: |
           node test_updater.js
           node test_v1432.js
+          node test_givegigs.js
           node test_auth.js
           sh -n scripts/uninstall-ubuntu.sh
           node pet/test_pet.js

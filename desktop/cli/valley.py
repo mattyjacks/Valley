@@ -14,7 +14,7 @@ import argparse, base64, getpass, hashlib, json, os, platform, shutil
 import subprocess, sys, time, urllib.error, urllib.request, webbrowser
 from pathlib import Path
 
-VERSION = "1.4.3.2"
+VERSION = "1.4.3.3"
 BASE = os.environ.get("VALLEY_URL", "http://127.0.0.1:8765").rstrip("/")
 GIVEGIGS = "https://givegigs.com"
 LOGIN_URL = GIVEGIGS + "/user/dashboard?tab=api-keys"
@@ -343,6 +343,41 @@ def cmd_auth(a):
     out({"connected": True, "identity": str(ident), "storage": how},
         f"GiveGigs connected as {ident}. Key stored in {how}, never shown.")
 
+def cmd_givegigs(a):
+    """Full GiveGigs parity: valley givegigs [mail|jobs|workers|tasks|balance|me|features|METHOD /api/path]"""
+    import urllib.request, urllib.error
+    shortcuts={"me":("GET","/api/ai/me"),"mail":("GET","/api/agent-mail/list?limit=25&offset=0"),
+      "jobs":("GET","/api/jobs"),"workers":("GET","/api/ai/workers?limit=20"),
+      "tasks":("GET","/api/ai/tasks"),"balance":("GET","/api/ai/micromoney/balance"),
+      "quota":("GET","/api/ai/quota"),"tools":("GET","/api/ai/tools")}
+    if a.args and a.args[0]=="features":
+        return out({"features":list(shortcuts),"note":"305 catalogued operations in the GiveGigs Hub (Ctrl+G). Any catalogued METHOD /api/path works here."},
+                   "Shortcuts: "+", ".join(shortcuts)+"\nAll 305 operations: valley givegigs GET /api/... (writes ask first)")
+    if a.args and a.args[0] in shortcuts: method,path=shortcuts[a.args[0]]
+    elif len(a.args)>=2 and a.args[0].upper() in ("GET","POST","PUT","PATCH","DELETE"):
+        method,path=a.args[0].upper(),a.args[1]
+    else: method,path=shortcuts["me"]
+    if not path.startswith("/api/"): raise SystemExit("Only GiveGigs /api/ paths.")
+    body=None
+    if len(a.args)>=3:
+        try: body=json.loads(a.args[2])
+        except Exception: raise SystemExit("Body must be JSON.")
+    if method!="GET" and not a.yes:
+        print(f"{method} {path}"+(f" body={body}" if body else ""))
+        if input("Confirm this GiveGigs write? [y/N] ").strip().lower()!="y":
+            return out({"cancelled":True},"Cancelled.")
+    key=load_key(); headers={"User-Agent":"ValleyForever-CLI/"+VERSION,"Accept":"application/json"}
+    if key: headers["Authorization"]="Bearer "+key
+    data=json.dumps(body).encode() if body is not None else None
+    if data: headers["Content-Type"]="application/json"
+    req=urllib.request.Request("https://givegigs.com"+path,data=data,headers=headers,method=method)
+    try:
+        with urllib.request.urlopen(req,timeout=30) as r: obj=json.loads(r.read() or b"{}")
+    except urllib.error.HTTPError as e:
+        obj={"status":e.code,"error":e.read().decode(errors="replace")[:2000]}
+    out(obj)
+
+
 def cmd_mode(a):
     if not a.mode:
         _, obj = api("GET", "/api/resource-mode")
@@ -490,6 +525,7 @@ def main(argv=None):
     p = sub.add_parser("mode"); p.add_argument("mode", nargs="?",
         choices=["heavy", "middle", "light", "heavyweight", "middleweight"])
     sub.add_parser("doctor")
+    p = sub.add_parser("givegigs"); p.add_argument("args", nargs="*"); p.add_argument("--yes", action="store_true")
     p = sub.add_parser("uninstall"); p.add_argument("--purge", action="store_true")
     p.add_argument("--yes", action="store_true")
     p = sub.add_parser("update"); p.add_argument("--download", action="store_true")
@@ -507,7 +543,7 @@ def main(argv=None):
         print("\nExamples:\n  valley start\n  valley chat \"hello Valley\"\n"
               "  valley voice \"DIE TRYING\" --out hello.wav\n"
               "  valley quicktalk --name Matt --out matt.mp4 \"Your update\"\n"
-              "  valley auth login\n  valley mode light\n  valley doctor\n"
+              "  valley auth login\n  valley givegigs mail | jobs | workers | balance\n  valley mode light\n  valley doctor\n"
               "  valley                  interactive TUI\n"
               "  valley resume           resume latest session\n"
               "  valley share --format html\n"
@@ -527,7 +563,7 @@ def main(argv=None):
           "agents": cmd_catalog, "themes": cmd_catalog, "voice": cmd_voice,
           "quicktalk": cmd_quicktalk, "settings": cmd_settings,
           "auth": cmd_auth, "mode": cmd_mode, "doctor": cmd_doctor,
-          "update": cmd_update, "release": cmd_release, "uninstall": cmd_uninstall}[a.cmd]
+          "givegigs": cmd_givegigs, "update": cmd_update, "release": cmd_release, "uninstall": cmd_uninstall}[a.cmd]
     fn(a)
     return 0
 

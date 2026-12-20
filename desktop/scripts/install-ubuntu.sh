@@ -5,7 +5,7 @@
 # apt update, no hunting package names. Usage:
 #   sh ValleyForever-Ubuntu-Install.sh [path-or-url-to-deb]
 set -eu
-VERSION="1.4.3.2"
+VERSION="1.4.3.3"
 DEB_URL="https://github.com/mattyjacks/Valley/releases/download/v${VERSION}/ValleyForever-${VERSION}-amd64.deb"
 SRC="${1:-$DEB_URL}"
 TMP=""

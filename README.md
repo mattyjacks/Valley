@@ -5,12 +5,12 @@ API key only setup, local + cloud, casual/business modes, super
 token-efficient, local SLM with resource governor.
 See VALLEY-FOREVER-PROTOCOL.md, NANOCLAW-BASE.md, local-cloud-hybrid.md.
 
-## Current release: v1.4.3.2
+## Current release: v1.4.3.3
 
 Download: https://givegigs.com/valley or
 https://github.com/mattyjacks/Valley/releases/latest
 
-Four-part display version 1.4.3.2 (internal semver 1.4.3-2), climbing patch
+Four-part display version 1.4.3.3 (internal semver 1.4.3-3), climbing patch
 by patch toward the 1.4.20 North Star permanent self-updating release.
 
 ### Fresh Ubuntu, one download
@@ -41,6 +41,19 @@ In-app: Valley Forever menu > Uninstall Valley Forever (Ubuntu), or
 settings and saved credential too), or download
 `ValleyForever-Ubuntu-Uninstall.sh` from the release and run it. It stops
 Valley, removes the package, autostart, CLI links, and AppArmor profile.
+
+### GiveGigs Hub: Agent Mail + every feature
+
+Menu > GiveGigs Hub (Ctrl+G), tray, pet right-click, or `valley givegigs`:
+Agent Mail and every catalogued GiveGigs feature inside Valley Forever -
+305 operations across 37 groups (jobs, workers, gigs/tasks, dashboard data,
+Micro Money, chat, social, blog, CRM, invoices, projects, wiki, orgs,
+tools, agent accounts, compute), plus in-app Games, Shop, and Dashboard.
+One GiveGigs credential (OAuth, email + password, or API key) reaches
+283/305 operations; 22 session-only operations (key management, account
+details, favorites, delegation) open the web sign-in until GiveGigs OAuth
+tokens are accepted there. Reads run instantly, writes ask first, and
+sending/publishing/deleting/spending Micro Money always asks explicitly.
 
 ### Video calls + Micro Money
 

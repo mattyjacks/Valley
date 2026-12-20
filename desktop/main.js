@@ -7,6 +7,7 @@ const { app, BrowserWindow, Menu, Tray, nativeImage, dialog, shell, ipcMain, saf
 const { createPet } = require('./pet/pet');
 const { createUpdater, displayVersion } = require('./updater');
 const valleyAuth = require('./auth');
+const givegigs = require('./givegigs');
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
@@ -350,6 +351,7 @@ function rebuildTrayMenu() {
     { label: 'Open Valley Forever', click: showWindow },
     { label: 'Desktop pet: show / hide', click: () => pet && pet.toggle() },
     { label: 'Video call with Valley', click: () => openCallWindow() },
+    { label: 'GiveGigs Hub (Agent Mail + every feature)', click: () => openHub() },
     { label: voiceMuted() ? 'Unmute Valley voice (Ctrl+Shift+M)' : 'Mute Valley voice (Ctrl+Shift+M)',
       click: () => toggleVoiceMute() },
     { label: 'Check for updates now', click: async () => { if (updater) await updater.checkAndStage(); refreshChrome(); injectStatusBar(); } },
@@ -380,7 +382,11 @@ function buildMenu() {
   Menu.setApplicationMenu(Menu.buildFromTemplate([
     { label: 'Valley Forever', submenu: [
       { label: 'Home', accelerator: 'CmdOrCtrl+H', click: () => win && win.loadURL(HOME_URL) },
+      { label: 'GiveGigs Hub (Agent Mail + every feature)', accelerator: 'CmdOrCtrl+G', click: () => openHub() },
+      { label: 'Agent Mail', click: () => { openHub(); } },
+      { label: 'GiveGigs Dashboard', click: () => win && win.loadURL('https://givegigs.com/user/dashboard') },
       { label: 'GiveGigs Games', click: () => win && win.loadURL('https://games.givegigs.com') },
+      { label: 'MattyJacks Shop', click: () => win && win.loadURL('https://shop.mattyjacks.com') },
       { label: 'GiveGigs account (login / API key)...', click: () => openFirstRun(true) },
       { label: 'Desktop pet: show / hide (Ctrl+Shift+V)', click: () => pet && pet.toggle() },
       { label: 'Video call with Valley (Micro Money)', click: () => openCallWindow() },
@@ -470,6 +476,63 @@ function openCallWindow() {
   return { ok: true };
 }
 ipcMain.handle('valley:open-call', () => openCallWindow());
+
+// ---- GiveGigs Hub: full feature parity (v1.4.3.3) ------------------------
+// Agent Mail + every catalogued GiveGigs feature inside Valley Forever.
+let hubWin = null;
+function openHub() {
+  if (hubWin && !hubWin.isDestroyed()) { hubWin.show(); hubWin.focus(); return { ok: true }; }
+  hubWin = new BrowserWindow({ width: 1100, height: 860, title: 'Valley Forever - GiveGigs Hub',
+    icon: ICON_PATH, backgroundColor: '#0b0b12', skipTaskbar: false, show: true, center: true,
+    webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true,
+      preload: path.join(__dirname, 'preload.js') } });
+  hubWin.on('closed', () => { hubWin = null; });
+  hubWin.loadFile(path.join(__dirname, 'givegigs-hub.html'));
+  return { ok: true };
+}
+function hubSenderOk(e) {
+  try {
+    if (!hubWin || hubWin.isDestroyed() || e.sender.id !== hubWin.webContents.id) return false;
+    const u = new URL(e.senderFrame.url);
+    return u.protocol === 'file:' && decodeURIComponent(u.pathname).endsWith('/givegigs-hub.html');
+  } catch { return false; }
+}
+async function approveGiveGigs(op, tier, body) {
+  const r = await dialog.showMessageBox(hubWin || win, { type: 'question',
+    title: tier === 'consequential' ? 'Confirm consequential GiveGigs action' : 'Confirm GiveGigs write',
+    message: op.method + ' ' + op.path,
+    detail: op.group + ' - scope ' + (op.requiredScope || op.scope || 'read') +
+      (op.usesMicroMoney ? '\nThis spends Micro Money.' : '') +
+      (body ? '\n\nBody:\n' + JSON.stringify(body, null, 2).slice(0, 1500) : ''),
+    buttons: ['Cancel', tier === 'consequential' ? 'Yes, do it' : 'Confirm'], defaultId: 0, cancelId: 0 });
+  return r.response === 1;
+}
+function ggCredential() { return valleyAuth.loadCredential(app.getPath('userData'), safeStorage); }
+ipcMain.handle('valley:open-hub', () => openHub());
+ipcMain.handle('givegigs:status', (e) => hubSenderOk(e) ? authStatus() : { configured: false });
+ipcMain.handle('givegigs:catalog', (e) => hubSenderOk(e)
+  ? { operations: givegigs.catalog.operations.map(({ _re, ...o }) => o),
+      groups: givegigs.groups(), webSurfaces: givegigs.webSurfaces }
+  : { operations: [], groups: [], webSurfaces: [] });
+ipcMain.handle('givegigs:request', async (e, method, pathArg, body) => {
+  if (!hubSenderOk(e)) return { ok: false, error: 'Blocked.' };
+  return givegigs.request({ method, path: pathArg, body, credential: ggCredential(), approve: approveGiveGigs });
+});
+ipcMain.handle('givegigs:quick', async (e, name) => {
+  if (!hubSenderOk(e)) return { ok: false, error: 'Blocked.' };
+  const a = givegigs.api(ggCredential(), approveGiveGigs);
+  const map = { me: a.me, mail: () => a.mailList(25, 0), jobs: () => a.jobs(), workers: () => a.workers(20),
+    tasks: a.tasks, balance: a.balance, quota: a.quota, chat: a.chatUnread };
+  return map[name] ? map[name]() : { ok: false, error: 'Unknown shortcut.' };
+});
+ipcMain.handle('givegigs:open-web', async (e, url) => {
+  if (!hubSenderOk(e)) return { ok: false };
+  const ok = givegigs.webSurfaces.some(w => w.url === url);
+  if (!ok) return { ok: false, error: 'Not an allowlisted GiveGigs surface.' };
+  if (win) { win.loadURL(url); showWindow(); } else await shell.openExternal(url);
+  return { ok: true };
+});
+
 // ---- Ubuntu uninstaller (v1.4.3.2) ---------------------------------------
 async function uninstallValley() {
   if (process.platform !== 'linux') {
@@ -573,7 +636,7 @@ ipcMain.handle('auth:skip', (e) => {
 function initPet() {
   if (pet) { if (pet.settings().enabled) pet.show(); return; }
   pet = createPet({ app, BrowserWindow, Menu, ipcMain, screen, globalShortcut,
-    loadSettings, saveSettings, showWindow, shutOffEverything, voiceMuted, toggleVoiceMute, updateStatus,
+    loadSettings, saveSettings, showWindow, openHub, shutOffEverything, voiceMuted, toggleVoiceMute, updateStatus,
     iconPath: fs.existsSync(ICON_PATH) ? ICON_PATH : undefined });
   if (pet.settings().enabled) pet.show();
 }

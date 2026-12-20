@@ -23,7 +23,7 @@ const ACTIVITY = { still: 0, calm: 45000, normal: 22000, playful: 9000 };
 
 function createPet(deps) {
   const { app, BrowserWindow, Menu, ipcMain, screen, globalShortcut,
-    loadSettings, saveSettings, showWindow, shutOffEverything, iconPath,
+    loadSettings, saveSettings, showWindow, openHub, shutOffEverything, iconPath,
     voiceMuted, toggleVoiceMute, updateStatus } = deps;
   let petWin = null;
   let state = 'idle';           // idle | wander | sit | sleep | talk
@@ -174,6 +174,7 @@ function createPet(deps) {
       { label: 'Valley Forever desktop pet', enabled: false },
       { label: 'Talk to Valley', click: () => { touch(); send('pet:focus-chat', {}); } },
       { label: 'Open Valley Forever', click: () => showWindow() },
+      { label: 'GiveGigs Hub (Agent Mail + every feature)', click: () => { if (openHub) openHub(); } },
       { type: 'separator' },
       { label: 'Pose: present', click: () => send('pet:pose', { state: 'present' }) },
       { label: 'Pose: happy', click: () => send('pet:pose', { state: 'happy' }) },

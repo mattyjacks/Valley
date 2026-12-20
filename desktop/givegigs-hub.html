@@ -1,0 +1,57 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Valley Forever - GiveGigs Hub</title>
+<style>body{font-family:system-ui;background:#0b0b12;color:#f5f5f7;margin:0;padding:20px}
+h1{font-size:22px} .sub{color:#b9b9c9} input,select,textarea,button{font:inherit;border-radius:8px;border:1px solid #33334a;background:#161624;color:#fff;padding:8px}
+button{cursor:pointer;background:#2a2a44} button:hover{background:#3a3a5e}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin:14px 0}
+.card{background:#141422;border:1px solid #2a2a44;border-radius:12px;padding:12px}
+.card b{display:block;margin-bottom:4px}.card span{color:#b9b9c9;font-size:13px}
+pre{background:#10101c;border:1px solid #2a2a44;border-radius:12px;padding:12px;overflow:auto;max-height:46vh;white-space:pre-wrap}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0} textarea{width:100%;min-height:70px}
+.pill{display:inline-block;padding:2px 8px;border-radius:99px;background:#2a2a44;font-size:12px;margin-right:4px}
+</style></head><body>
+<h1>GiveGigs Hub</h1>
+<p class="sub">Every GiveGigs feature, inside Valley Forever. Free relationships. Paid computation.
+Reads run instantly. Writes ask first. Sending, publishing, deleting, or spending Micro Money always asks explicitly.</p>
+<div id="status" class="sub">Checking account...</div>
+<div class="row">
+<button data-quick="me">My account</button><button data-quick="mail">Agent Mail</button>
+<button data-quick="jobs">Jobs</button><button data-quick="workers">Workers</button>
+<button data-quick="tasks">Gigs / tasks</button><button data-quick="balance">Micro Money</button>
+<button data-quick="quota">Quota</button><button data-quick="chat">Chat unread</button>
+</div>
+<div class="row" id="web"></div>
+<input id="filter" placeholder="Filter 305 operations (mail, jobs, invoice, wiki...)" style="width:100%">
+<div class="grid" id="groups"></div>
+<h3>Run an operation</h3>
+<div class="row"><select id="op"></select></div>
+<input id="path" style="width:100%" placeholder="/api/agent-mail/list?limit=25">
+<textarea id="body" placeholder='JSON body for writes, e.g. {"subject":"hi"}'></textarea>
+<div class="row"><button id="run">Run</button><span class="sub" id="tier"></span></div>
+<pre id="out">Results appear here.</pre>
+<script>
+const $=id=>document.getElementById(id); let ops=[];
+async function init(){
+ const s=await window.valleyGiveGigs.status();
+ $('status').textContent=s.configured?('Connected'+(s.identity&&s.identity.name?(' as '+s.identity.name):'')+' - scopes: '+JSON.stringify(s.identity&&s.identity.scopes||'see account')):'Not connected. Use Valley Forever menu > GiveGigs account (OAuth, email + password, or API key).';
+ const cat=await window.valleyGiveGigs.catalog(); ops=cat.operations;
+ $('web').innerHTML=cat.webSurfaces.map(w=>'<button data-url="'+w.url+'">'+w.name+'</button>').join('');
+ document.querySelectorAll('[data-url]').forEach(b=>b.onclick=()=>window.valleyGiveGigs.openWeb(b.dataset.url));
+ renderGroups(cat.groups); renderOps('');
+}
+function renderGroups(gs){$('groups').innerHTML=gs.map(g=>'<div class="card"><b>'+g.name+'</b><span>'+g.operations+' operations - '+g.reads+' read / '+g.writes+' write'+(g.sessionOnly?' - '+g.sessionOnly+' web sign-in only':'')+'</span></div>').join('');}
+function renderOps(f){const list=ops.filter(o=>(o.group+' '+o.method+' '+o.path).toLowerCase().includes(f.toLowerCase())).slice(0,400);
+ $('op').innerHTML=list.map((o,i)=>'<option value="'+ops.indexOf(o)+'">'+o.method+' '+o.path+' - '+o.group+'</option>').join(''); pick();}
+function pick(){const o=ops[+$('op').value]; if(!o)return; $('path').value=o.path;
+ $('tier').textContent='Scope: '+(o.requiredScope||o.scope||'read')+' - auth: '+o.authMode+(o.usesMicroMoney?' - spends Micro Money':'');}
+$('filter').oninput=e=>renderOps(e.target.value); $('op').onchange=pick;
+$('run').onclick=async()=>{const o=ops[+$('op').value]; let body=null;
+ try{body=$('body').value.trim()?JSON.parse($('body').value):null;}catch(e){$('out').textContent='Body is not valid JSON.';return;}
+ $('out').textContent='Running...';
+ const r=await window.valleyGiveGigs.request(o.method,$('path').value,body);
+ $('out').textContent=JSON.stringify(r,null,2).slice(0,20000);};
+document.querySelectorAll('[data-quick]').forEach(b=>b.onclick=async()=>{
+ $('out').textContent='Loading...';
+ const r=await window.valleyGiveGigs.quick(b.dataset.quick);
+ $('out').textContent=JSON.stringify(r,null,2).slice(0,20000);});
+init();
+</script></body></html>

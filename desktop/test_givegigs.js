@@ -1,0 +1,30 @@
+// v1.4.3.3 GiveGigs parity: catalog completeness, allowlist, approval tiers.
+const assert = require('assert');
+const gg = require('./givegigs');
+(async () => {
+  assert.strictEqual(gg.catalog.operations.length, 305);
+  assert.strictEqual(gg.groups().length, 37);
+  assert.ok(gg.findOperation('GET', '/api/agent-mail/list'));
+  assert.ok(gg.findOperation('POST', '/api/agent-mail/approve'));
+  assert.ok(gg.findOperation('GET', '/api/jobs/some-slug'));
+  assert.ok(gg.findOperation('GET', '/api/ai/micromoney/balance'));
+  assert.strictEqual(gg.findOperation('GET', '/api/admin/secret'), null);
+  assert.strictEqual(gg.approvalTier(gg.findOperation('GET', '/api/ai/me')), 'read');
+  assert.strictEqual(gg.approvalTier(gg.findOperation('POST', '/api/agent-mail/draft')), 'write');
+  assert.strictEqual(gg.approvalTier(gg.findOperation('POST', '/api/agent-mail/approve')), 'consequential');
+  assert.strictEqual(gg.approvalTier(gg.findOperation('DELETE', '/api/invoice/123')), 'consequential');
+  const fake = async (m, u) => ({ ok: true, status: 200, json: { m, u } });
+  let r = await gg.request({ path: '/api/ai/me', credential: 'x', fetchImpl: fake });
+  assert.ok(r.ok && r.tier === 'read');
+  r = await gg.request({ method: 'POST', path: '/api/agent-mail/draft', body: {}, fetchImpl: fake });
+  assert.ok(!r.ok && /Approval/.test(r.error));
+  r = await gg.request({ method: 'POST', path: '/api/agent-mail/draft', body: {}, approve: async () => false, fetchImpl: fake });
+  assert.ok(!r.ok && /Cancelled/.test(r.error));
+  r = await gg.request({ method: 'POST', path: '/api/agent-mail/approve', body: {}, approve: async (op, tier) => tier === 'consequential', fetchImpl: fake });
+  assert.ok(r.ok);
+  r = await gg.request({ path: 'https://evil.example/api/ai/me', fetchImpl: fake });
+  assert.ok(!r.ok);
+  assert.ok(gg.webSurfaces.some(w => w.url.includes('games.givegigs.com')));
+  assert.ok(gg.webSurfaces.some(w => w.url.includes('shop.mattyjacks.com')));
+  console.log('givegigs parity tests PASS (305 ops, 37 groups)');
+})().catch(e => { console.error(e); process.exit(1); });

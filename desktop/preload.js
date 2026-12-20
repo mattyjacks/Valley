@@ -27,3 +27,11 @@ contextBridge.exposeInMainWorld('valleyDesktop', {
   uninstall: () => ipcRenderer.invoke('valley:uninstall'),
   onVoiceMuted: (fn) => ipcRenderer.on('valley:voice-muted', (e, v) => fn(v)),
 });
+
+contextBridge.exposeInMainWorld('valleyGiveGigs', {
+  status: () => ipcRenderer.invoke('givegigs:status'),
+  catalog: () => ipcRenderer.invoke('givegigs:catalog'),
+  request: (method, path, body) => ipcRenderer.invoke('givegigs:request', method, path, body),
+  quick: (name) => ipcRenderer.invoke('givegigs:quick', name),
+  openWeb: (url) => ipcRenderer.invoke('givegigs:open-web', url),
+});
