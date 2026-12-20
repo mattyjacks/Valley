@@ -9,9 +9,11 @@ contextBridge.exposeInMainWorld('valleyPet', {
   dragMove: (p) => ipcRenderer.invoke('pet:drag-move', p),
   dragEnd: () => ipcRenderer.invoke('pet:drag-end'),
   interact: () => ipcRenderer.invoke('pet:interact'),
+  toggleMute: () => ipcRenderer.invoke('valley:toggle-mute'),
+  voiceMuted: () => ipcRenderer.invoke('valley:voice-muted'),
   on: (channel, fn) => {
     const allowed = ['pet:state', 'pet:pose', 'pet:say', 'pet:face',
-      'pet:focus-chat', 'pet:settings'];
+      'pet:focus-chat', 'pet:settings', 'pet:voice-muted', 'pet:update'];
     if (allowed.includes(channel)) ipcRenderer.on(channel, (e, p) => fn(p));
   },
 });

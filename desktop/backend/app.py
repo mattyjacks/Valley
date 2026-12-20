@@ -293,10 +293,25 @@ def file_read(filename, content_b64):
             "note": f"Docling exe not found at {exe}. Run app on matt-pc or set DOCLING_EXE. "
                     "Text and image routes work anywhere Ollama is reachable."}, 202
 
+VOICE_MUTE_FILE = Path.home() / ".valley-forever" / "voice-muted.json"
+def voice_muted():
+    try: return bool(json.loads(VOICE_MUTE_FILE.read_text()).get("muted"))
+    except Exception: return False
+def set_voice_muted(muted):
+    VOICE_MUTE_FILE.parent.mkdir(parents=True, exist_ok=True)
+    VOICE_MUTE_FILE.write_text(json.dumps({"muted": bool(muted)}))
+    if muted:
+        for job in JOBS.values():
+            if job.get("status") in ("queued", "running"):
+                job["status"] = "muted-cancelled"
+    return {"muted": bool(muted), "stopped": bool(muted)}
+
 def voice_worker():
     while True:
         job_id = JOB_Q.get()
         job = JOBS[job_id]
+        if voice_muted():
+            job["status"] = "muted-cancelled"; JOB_Q.task_done(); continue
         job["status"] = "running"
         script = os.environ.get("QWEN_TTS_SCRIPT", "")
         py = os.environ.get("QWEN_TTS_PYTHON", r"C:\AI\qwen3-tts\.venv\Scripts\python.exe")
@@ -652,7 +667,10 @@ class H(BaseHTTPRequestHandler):
                 return self.send_json({"error": "filename and content_base64 required"}, 400)
             obj, code = file_read(body["filename"], body["content_base64"])
             return self.send_json(obj, code)
+        if p in ("/api/voice/mute", "/api/voice/stop"):
+            return self.send_json(set_voice_muted(body.get("muted", True)), 200)
         if p == "/api/voice":
+            if voice_muted(): return self.send_json({"status": "muted", "muted": True}, 200)
             if not body.get("text"): return self.send_json({"error": "text required"}, 400)
             jid = uuid.uuid4().hex[:12]
             JOBS[jid] = {"id": jid, "status": "queued", "text": body["text"][:2000],

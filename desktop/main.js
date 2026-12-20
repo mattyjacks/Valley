@@ -5,6 +5,7 @@
 // menu (consent), token required, token file readable only by local user.
 const { app, BrowserWindow, Menu, Tray, nativeImage, dialog, shell, ipcMain, safeStorage, screen, globalShortcut } = require('electron');
 const { createPet } = require('./pet/pet');
+const { createUpdater } = require('./updater');
 const valleyAuth = require('./auth');
 const http = require('http');
 const fs = require('fs');
@@ -21,6 +22,7 @@ let tray = null;
 let apiServer = null;
 let shuttingOff = false;
 let pet = null;
+let updater = null;
 const consoleLog = [];
 
 function loadSettings() {
@@ -31,6 +33,75 @@ function saveSettings(s) {
   fs.mkdirSync(path.dirname(settingsPath()), { recursive: true });
   fs.writeFileSync(settingsPath(), JSON.stringify(s, null, 2));
 }
+
+// ---- Valley voice mute (Matt, Dec 19 2026): persistent, stops speech now --
+function voiceMuted() { return !!loadSettings().voiceMuted; }
+function stopAllSpeech() {
+  for (const w of BrowserWindow.getAllWindows()) {
+    try { w.webContents.executeJavaScript(
+      "try{speechSynthesis.cancel()}catch(e){}" +
+      "document.querySelectorAll('audio,video').forEach(a=>{try{a.pause();a.currentTime=0}catch(e){}});"
+    ); } catch {}
+  }
+  // Backend: mark muted + cancel queued voice jobs.
+  try {
+    const data = JSON.stringify({ muted: voiceMuted() });
+    const req = http.request({ host: '127.0.0.1', port: 8765, path: '/api/voice/mute',
+      method: 'POST', timeout: 1500,
+      headers: { 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(data) } },
+      (res) => res.resume());
+    req.on('error', () => {}); req.end(data);
+  } catch {}
+}
+function setVoiceMuted(muted) {
+  const s = loadSettings(); s.voiceMuted = !!muted; saveSettings(s);
+  if (muted) stopAllSpeech();
+  refreshChrome();
+  for (const w of BrowserWindow.getAllWindows()) {
+    try { w.webContents.send('valley:voice-muted', { muted: !!muted }); } catch {}
+  }
+  if (pet && pet.syncMute) pet.syncMute(!!muted);
+  return { muted: !!muted };
+}
+function toggleVoiceMute() { return setVoiceMuted(!voiceMuted()); }
+function updateStatus() {
+  return updater ? updater.status()
+    : { state: 'idle', currentVersion: app.getVersion(), northStar: '1.4.20',
+        message: 'Valley ' + app.getVersion() };
+}
+function refreshChrome() { try { buildMenu(); } catch {} try { rebuildTrayMenu(); } catch {} }
+function injectStatusBar() {
+  if (!win || win.isDestroyed()) return;
+  const muted = voiceMuted();
+  const msg = updateStatus().message.replace(/'/g, '');
+  win.webContents.executeJavaScript(`(function(){
+    let bar=document.getElementById('valley-status-bar');
+    if(!bar){bar=document.createElement('div');bar.id='valley-status-bar';
+      bar.style.cssText='position:fixed;left:12px;bottom:12px;z-index:2147483647;display:flex;gap:8px;align-items:center;background:rgba(10,10,22,.94);color:#fff;border:1px solid rgba(255,70,90,.7);border-radius:999px;padding:7px 10px;font:600 13px system-ui;box-shadow:0 8px 28px rgba(0,0,0,.5)';
+      document.body.appendChild(bar);}
+    bar.innerHTML='';
+    const b=document.createElement('button');
+    b.textContent=${JSON.stringify(muted ? 'Unmute Valley' : 'Mute Valley')};
+    b.title='Mute or unmute Valley voice (Ctrl+Shift+M)';
+    b.style.cssText='border:0;border-radius:999px;background:${muted ? '#22c55e' : '#e8263f'};color:#fff;padding:8px 14px;font-weight:800;cursor:pointer';
+    b.onclick=function(){ if(window.valleyDesktop) window.valleyDesktop.toggleMute(); };
+    const t=document.createElement('span'); t.textContent=${JSON.stringify(msg)};
+    t.style.cssText='max-width:46vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis';
+    bar.appendChild(b); bar.appendChild(t);
+  })()`).catch(() => {});
+}
+ipcMain.handle('valley:voice-muted', () => ({ muted: voiceMuted() }));
+ipcMain.handle('valley:toggle-mute', () => toggleVoiceMute());
+ipcMain.handle('valley:set-muted', (e, muted) => setVoiceMuted(!!muted));
+ipcMain.handle('valley:update-status', () => updateStatus());
+ipcMain.handle('valley:update-check', async () => updater ? updater.checkAndStage() : updateStatus());
+ipcMain.handle('valley:update-install', () => {
+  if (!updater) return { ok: false, error: 'updater unavailable' };
+  const r = updater.installStaged();
+  if (r.ok && r.restart) setTimeout(() => { shuttingOff = true; app.relaunch(); app.exit(0); }, 600);
+  return r;
+});
+ipcMain.handle('valley:update-rollback', () => updater ? updater.rollback() : { ok: false });
 
 function health() {
   return new Promise((resolve) => {
@@ -249,16 +320,27 @@ function createTray() {
     : nativeImage.createEmpty();
   if (!img.isEmpty()) img = img.resize({ width: 16, height: 16 });
   tray = new Tray(img);
-  tray.setToolTip('Valley Forever running');
+  rebuildTrayMenu();
+  tray.on('click', showWindow);
+  tray.on('double-click', showWindow);
+}
+function rebuildTrayMenu() {
+  if (!tray) return;
+  tray.setToolTip('Valley Forever running - ' + updateStatus().message);
   tray.setContextMenu(Menu.buildFromTemplate([
-    { label: 'Valley Forever', enabled: false },
+    { label: 'Valley Forever ' + app.getVersion(), enabled: false },
+    { label: updateStatus().message, enabled: false },
     { label: 'Open Valley Forever', click: showWindow },
     { label: 'Desktop pet: show / hide', click: () => pet && pet.toggle() },
+    { label: voiceMuted() ? 'Unmute Valley voice (Ctrl+Shift+M)' : 'Mute Valley voice (Ctrl+Shift+M)',
+      click: () => toggleVoiceMute() },
+    { label: 'Check for updates now', click: async () => { if (updater) await updater.checkAndStage(); refreshChrome(); injectStatusBar(); } },
+    { label: 'Restart to install update', enabled: updateStatus().state === 'ready',
+      click: () => { const r = updater && updater.installStaged();
+        if (r && r.ok && r.restart) { shuttingOff = true; app.relaunch(); app.exit(0); } } },
     { type: 'separator' },
     { label: 'Shut off Valley Forever', click: () => shutOffEverything() },
   ]));
-  tray.on('click', showWindow);
-  tray.on('double-click', showWindow);
 }
 async function confirmClose(e) {
   if (shuttingOff) return;
@@ -283,6 +365,13 @@ function buildMenu() {
       { label: 'GiveGigs Games', click: () => win && win.loadURL('https://games.givegigs.com') },
       { label: 'GiveGigs account (login / API key)...', click: () => openFirstRun(true) },
       { label: 'Desktop pet: show / hide (Ctrl+Shift+V)', click: () => pet && pet.toggle() },
+      { label: voiceMuted() ? 'Unmute Valley voice' : 'Mute Valley voice',
+        accelerator: 'CmdOrCtrl+Shift+M', click: () => toggleVoiceMute() },
+      { label: updateStatus().message, enabled: false },
+      { label: 'Check for updates now', click: async () => { if (updater) await updater.checkAndStage(); refreshChrome(); injectStatusBar(); } },
+      { label: 'Restart to install update', enabled: updateStatus().state === 'ready',
+        click: () => { const r = updater && updater.installStaged();
+          if (r && r.ok && r.restart) { shuttingOff = true; app.relaunch(); app.exit(0); } } },
       { type: 'separator' },
       { label: 'Allow local automation (Playwright API, 127.0.0.1 only)',
         type: 'checkbox', checked: !!s.automation,
@@ -364,7 +453,7 @@ ipcMain.handle('auth:skip', (e) => {
 function initPet() {
   if (pet) { if (pet.settings().enabled) pet.show(); return; }
   pet = createPet({ app, BrowserWindow, Menu, ipcMain, screen, globalShortcut,
-    loadSettings, saveSettings, showWindow, shutOffEverything,
+    loadSettings, saveSettings, showWindow, shutOffEverything, voiceMuted, toggleVoiceMute, updateStatus,
     iconPath: fs.existsSync(ICON_PATH) ? ICON_PATH : undefined });
   if (pet.settings().enabled) pet.show();
 }
@@ -395,7 +484,9 @@ async function createWindow() {
   createTray();
   initPet();
   if (loadSettings().automation) startApi();
+  win.webContents.on('dom-ready', injectStatusBar);
   await win.loadURL(HOME_URL);
+  injectStatusBar();
   win.center(); win.show(); win.focus();
 }
 
@@ -432,6 +523,11 @@ if (process.argv.includes('--valley-admin-helper')) {
       else showWindow();
     });
     app.whenReady().then(async () => {
+      updater = createUpdater({ app, loadSettings, saveSettings,
+        onStatus: () => { refreshChrome(); injectStatusBar();
+          if (pet && pet.syncUpdate) pet.syncUpdate(updateStatus()); } });
+      updater.start();
+      try { globalShortcut.register('CommandOrControl+Shift+M', () => toggleVoiceMute()); } catch {}
       if (process.argv.includes('--pet-only')) {
         // Desktop-pet mode: pet + tray visible, main window on demand
         // (double-click pet / tray Open). Never invisible.

@@ -64,6 +64,8 @@ jobs:
   release:
     needs: build
     runs-on: ubuntu-latest
+    env:
+      VALLEY_RELEASE_SIGNING_KEY: ${{ secrets.VALLEY_RELEASE_SIGNING_KEY }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -73,6 +75,25 @@ jobs:
           VERSION=$(python3 -c "import json;print(json.load(open('desktop/package.json'))['version'])")
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
           cd artifacts && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt
+          python3 - <<'PYEOF'
+          import hashlib, json, os, pathlib
+          files = []
+          for f in sorted(pathlib.Path('.').iterdir()):
+              if f.is_file() and f.name not in ('SHA256SUMS.txt', 'update-manifest.json', 'update-manifest.json.sig'):
+                  files.append({'name': f.name, 'size': f.stat().st_size,
+                                'sha256': hashlib.sha256(f.read_bytes()).hexdigest()})
+          manifest = {'version': os.environ['VERSION'], 'northStar': '1.4.20', 'files': files}
+          pathlib.Path('update-manifest.json').write_text(json.dumps(manifest, indent=2, sort_keys=True))
+          PYEOF
+          if [ -n "$VALLEY_RELEASE_SIGNING_KEY" ]; then
+            printf '%s' "$VALLEY_RELEASE_SIGNING_KEY" > /tmp/valley-signing.pem
+            openssl pkeyutl -sign -inkey /tmp/valley-signing.pem -rawin -in update-manifest.json -out /tmp/manifest.sig
+            base64 -w0 /tmp/manifest.sig > update-manifest.json.sig
+            rm -f /tmp/valley-signing.pem /tmp/manifest.sig
+            echo "Signed update manifest."
+          else
+            echo "VALLEY_RELEASE_SIGNING_KEY not configured; manifest is checksum-only."
+          fi
           NOTES="../releases/v$VERSION/RELEASE-NOTES-v$VERSION.md"
           if [ -f "$NOTES" ]; then cp "$NOTES" ../notes.md;
           else printf '# Valley Forever v%s\n\nWindows installer/portable + Ubuntu deb/AppImage + valley CLI.\nFirst run: log in on GiveGigs.com or paste a GiveGigs API key.\nCLI: valley help | valley status | valley auth login | valley doctor\nFree relationships. Paid computation. DIE TRYING!!!\n' "$VERSION" > ../notes.md; fi

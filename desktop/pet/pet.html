@@ -28,6 +28,8 @@
   #chat.show{display:flex}
   #msg{flex:1;border-radius:999px;border:1px solid rgba(255,70,90,.7);
     background:rgba(10,10,22,.94);color:#fff;padding:9px 13px;font-size:14px;outline:none}
+  #mute{position:absolute;right:8px;top:8px;z-index:5;border:0;border-radius:999px;background:#e8263f;color:#fff;padding:8px 12px;font-weight:800;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.45)}
+  #mute.muted{background:#22c55e}
   #send{border:0;border-radius:999px;background:#e8263f;color:#fff;
     padding:9px 14px;font-weight:700;cursor:pointer}
   #zzz{position:absolute;right:16%;top:26%;color:#cfd6ff;font-weight:800;
@@ -36,6 +38,7 @@
   @keyframes floatz{0%,100%{translate:0 0;opacity:.55}50%{translate:6px -14px;opacity:1}}
 </style></head>
 <body><div id="wrap">
+  <button id="mute" type="button" title="Mute or unmute Valley voice (Ctrl+Shift+M)">Mute Valley</button>
   <div id="bubble" role="status"></div>
   <div id="stage" title="Valley Forever desktop pet. Click to talk, drag to move, right-click for menu, double-click to open Valley Forever.">
     <img id="valley" alt="Valley, your desktop pet" draggable="false">
@@ -87,6 +90,16 @@ window.valleyPet.on('pet:pose', (p) => {
 });
 window.valleyPet.on('pet:say', (p) => say(p.text, 16000));
 window.valleyPet.on('pet:face', (p) => img.classList.toggle('flip', !!p.flip));
+const muteBtn = document.getElementById('mute');
+function renderMute(muted){ muteBtn.textContent = muted ? 'Unmute Valley' : 'Mute Valley';
+  muteBtn.classList.toggle('muted', !!muted);
+  if (muted) { try { speechSynthesis.cancel(); } catch(e) {}
+    document.querySelectorAll('audio,video').forEach(a=>{try{a.pause()}catch(e){}}); } }
+muteBtn.addEventListener('click', async (e) => { e.stopPropagation();
+  const r = await window.valleyPet.toggleMute(); renderMute(r && r.muted); });
+window.valleyPet.voiceMuted().then(r => renderMute(r && r.muted)).catch(()=>{});
+window.valleyPet.on('pet:voice-muted', (p) => renderMute(p && p.muted));
+window.valleyPet.on('pet:update', (p) => { if (p && p.state === 'ready') say(p.message, 12000); });
 window.valleyPet.on('pet:focus-chat', () => {
   chat.classList.add('show'); msg.focus(); poseFor('talk');
 });

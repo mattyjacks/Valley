@@ -13,3 +13,13 @@ contextBridge.exposeInMainWorld('valleyAuth', {
   saveKey: (key) => ipcRenderer.invoke('auth:save-key', key),
   skip: () => ipcRenderer.invoke('auth:skip'),
 });
+contextBridge.exposeInMainWorld('valleyDesktop', {
+  voiceMuted: () => ipcRenderer.invoke('valley:voice-muted'),
+  toggleMute: () => ipcRenderer.invoke('valley:toggle-mute'),
+  setMuted: (muted) => ipcRenderer.invoke('valley:set-muted', !!muted),
+  updateStatus: () => ipcRenderer.invoke('valley:update-status'),
+  checkUpdates: () => ipcRenderer.invoke('valley:update-check'),
+  installUpdate: () => ipcRenderer.invoke('valley:update-install'),
+  rollbackUpdate: () => ipcRenderer.invoke('valley:update-rollback'),
+  onVoiceMuted: (fn) => ipcRenderer.on('valley:voice-muted', (e, v) => fn(v)),
+});

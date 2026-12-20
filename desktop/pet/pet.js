@@ -5,7 +5,10 @@
 // The pet window itself skips the taskbar, but Valley Forever as a whole
 // never runs invisible: the main window stays on the taskbar and the tray
 // icon (exact name "Valley Forever", logo) is always present while running.
-// Windows + Ubuntu (X11 full support; Wayland may limit always-on-top and
+// Poses: original Valley QC-library generations only, distinct Valley
+// identity; no Muse avatar poses or branding copied.
+// Windows + Ubuntu deb/AppImage (pet/** packaged; X11 full support,
+// Wayland fallback window level; autostart option in pet menu).
 // absolute positioning, pet still shows and drags).
 'use strict';
 const fs = require('fs');
@@ -13,12 +16,15 @@ const path = require('path');
 const http = require('http');
 
 const DEFAULTS = { enabled: true, size: 260, opacity: 1, activity: 'normal',
-  wander: true, voice: true, x: null, y: null };
+  wander: true, voice: true, autostart: false, x: null, y: null };
+const IS_WAYLAND = process.platform === 'linux' &&
+  (process.env.XDG_SESSION_TYPE === 'wayland' || !!process.env.WAYLAND_DISPLAY);
 const ACTIVITY = { still: 0, calm: 45000, normal: 22000, playful: 9000 };
 
 function createPet(deps) {
   const { app, BrowserWindow, Menu, ipcMain, screen, globalShortcut,
-    loadSettings, saveSettings, showWindow, shutOffEverything, iconPath } = deps;
+    loadSettings, saveSettings, showWindow, shutOffEverything, iconPath,
+    voiceMuted, toggleVoiceMute, updateStatus } = deps;
   let petWin = null;
   let state = 'idle';           // idle | wander | sit | sleep | talk
   let poseTimer = null, wanderTimer = null, sleepTimer = null;
@@ -134,11 +140,30 @@ function createPet(deps) {
     const reply = (r && (r.reply || r.text || r.response || r.message)) ||
       'I could not reach my local brain just now. The main Valley Forever window has the full chat.';
     send('pet:say', { text: String(reply).slice(0, 1200) });
-    if (settings().voice) backend('/api/voice', { text: String(reply).slice(0, 500) });
+    if (settings().voice && !(voiceMuted && voiceMuted())) backend('/api/voice', { text: String(reply).slice(0, 500) });
     setState('idle');
     return reply;
   }
 
+  function setAutostart(on) {
+    savePet({ autostart: !!on });
+    try {
+      if (process.platform === 'linux') {
+        const dir = path.join(app.getPath('home'), '.config', 'autostart');
+        const file = path.join(dir, 'valley-forever.desktop');
+        if (on) {
+          fs.mkdirSync(dir, { recursive: true });
+          const exec = process.env.APPIMAGE || process.execPath;
+          fs.writeFileSync(file, '[Desktop Entry]\nType=Application\nName=Valley Forever\n' +
+            'Comment=Valley Forever desktop pet\nExec="' + exec + '" --pet-only\n' +
+            'Icon=valley-forever\nTerminal=false\nX-GNOME-Autostart-enabled=true\n');
+        } else fs.rmSync(file, { force: true });
+      } else if (app.setLoginItemSettings) {
+        app.setLoginItemSettings({ openAtLogin: !!on, args: ['--pet-only'] });
+      }
+    } catch {}
+    return settings();
+  }
   function menuTemplate() {
     const s = settings();
     const sizeItem = (label, size) => ({ label, type: 'radio', checked: s.size === size,
@@ -168,6 +193,12 @@ function createPet(deps) {
         click: (i) => savePet({ wander: i.checked }) },
       { label: 'Speak replies aloud (Kokoro)', type: 'checkbox', checked: !!s.voice,
         click: (i) => savePet({ voice: i.checked }) },
+      { label: (voiceMuted && voiceMuted()) ? 'Unmute Valley voice (Ctrl+Shift+M)' : 'Mute Valley voice (Ctrl+Shift+M)',
+        click: () => toggleVoiceMute && toggleVoiceMute() },
+      { label: updateStatus ? updateStatus().message : 'Updates check automatically', enabled: false },
+      { label: 'Start pet at login (Ubuntu autostart)', type: 'checkbox', checked: !!s.autostart,
+        click: (i) => setAutostart(i.checked) },
+      ...(IS_WAYLAND ? [{ label: 'Wayland: pet uses fallback window level', enabled: false }] : []),
       { type: 'separator' },
       { label: 'Hide desktop pet', click: () => hide() },
       { label: 'Shut off Valley Forever', click: () => shutOffEverything() },
@@ -197,8 +228,8 @@ function createPet(deps) {
       webPreferences: { contextIsolation: true, nodeIntegration: false,
         preload: path.join(__dirname, 'pet-preload.js') },
     });
-    petWin.setAlwaysOnTop(true, 'screen-saver');
-    petWin.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true });
+    petWin.setAlwaysOnTop(true, IS_WAYLAND ? 'normal' : 'screen-saver'); // Wayland fallback
+    try { petWin.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: !IS_WAYLAND }); } catch {}
     petWin.setOpacity(Math.min(1, Math.max(0.3, s.opacity || 1)));
     petWin.loadFile(path.join(__dirname, 'pet.html'));
     petWin.once('ready-to-show', () => {
@@ -270,6 +301,8 @@ function createPet(deps) {
   screen.on('display-removed', applySettings);
 
   return { show, hide, toggle, settings, menuTemplate,
+    syncMute: (muted) => send('pet:voice-muted', { muted }),
+    syncUpdate: (status) => send('pet:update', status), setAutostart, isWayland: IS_WAYLAND,
     isVisible: () => !!(petWin && !petWin.isDestroyed() && petWin.isVisible()),
     say: (text) => send('pet:say', { text }) };
 }

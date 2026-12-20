@@ -1,0 +1,17 @@
+'use strict';
+const assert = require('assert');
+const crypto = require('crypto');
+const { compareVersion, pickAsset, verifyManifestSignature } = require('./updater');
+assert(compareVersion('1.4.1', '1.4.0') > 0);
+assert(compareVersion('1.4.20', '1.4.2') > 0);
+assert.strictEqual(compareVersion('v1.4.1', '1.4.1'), 0);
+const assets = [{name:'ValleyForever-1.4.1-amd64.deb'},{name:'ValleyForever-1.4.1-x86_64.AppImage'},{name:'ValleyForever-Setup-1.4.1.exe'}];
+assert.strictEqual(pickAsset(assets,'linux',{}).name.endsWith('.deb'), true);
+assert.strictEqual(pickAsset(assets,'linux',{APPIMAGE:'/x'}).name.endsWith('.AppImage'), true);
+assert.strictEqual(pickAsset(assets,'win32',{}).name.includes('Setup'), true);
+const { publicKey, privateKey } = crypto.generateKeyPairSync('ed25519');
+const msg = '{"version":"1.4.1"}';
+const sig = crypto.sign(null, Buffer.from(msg), privateKey).toString('base64');
+assert.strictEqual(verifyManifestSignature(msg, sig, publicKey.export({type:'spki',format:'pem'})), true);
+assert.strictEqual(verifyManifestSignature(msg+'x', sig, publicKey.export({type:'spki',format:'pem'})), false);
+console.log('updater tests PASS');

@@ -13,7 +13,7 @@
     "dist:win": "electron-builder --win portable nsis",
     "dist:linux": "electron-builder --linux AppImage deb"
   },
-  "version": "1.4.0",
+  "version": "1.4.1",
   "productName": "Valley Forever",
   "author": {
     "name": "MattyJacks",
@@ -31,7 +31,8 @@
       "icon.ico",
       "icon.png",
       "cli/**",
-      "pet/**"
+      "pet/**",
+      "updater.js"
     ],
     "extraResources": [
       {
@@ -95,7 +96,12 @@
         "from": "cli",
         "to": "cli"
       }
-    ]
+    ],
+    "publish": {
+      "provider": "github",
+      "owner": "mattyjacks",
+      "repo": "Valley"
+    }
   },
   "homepage": "https://givegigs.com",
   "bin": {
