@@ -3,6 +3,9 @@
 
 Commands: help version status start stop restart open chat voice
 quicktalk settings auth mode doctor update release
+Interactive TUI: valley / valley chat / valley resume
+Slash commands, @files, tool cards, diff approvals, sessions,
+provider/model/agent/theme pickers, LSP diagnostics, share exports.
 Backend: local Valley Forever app http://127.0.0.1:8765 (VALLEY_URL).
 GiveGigs key: validated, stored in OS secure storage (Windows DPAPI /
 Ubuntu libsecret via secret-tool, 0600 file fallback), never printed.
@@ -11,7 +14,7 @@ import argparse, base64, getpass, hashlib, json, os, platform, shutil
 import subprocess, sys, time, urllib.error, urllib.request, webbrowser
 from pathlib import Path
 
-VERSION = "1.2.0"
+VERSION = "1.3.0"
 BASE = os.environ.get("VALLEY_URL", "http://127.0.0.1:8765").rstrip("/")
 GIVEGIGS = "https://givegigs.com"
 LOGIN_URL = GIVEGIGS + "/user/dashboard?tab=api-keys"
@@ -191,15 +194,64 @@ def chat_once(msg):
     return obj.get("reply") or obj.get("text") or obj.get("error") or json.dumps(obj, indent=2)
 
 def cmd_chat(a):
-    if a.message:
+    if a.message and not getattr(a, "tui", False):
         reply = chat_once(" ".join(a.message))
         return out({"reply": reply}, reply)
-    print("Valley Forever chat. Empty line or Ctrl-C to quit.")
-    while True:
-        try: msg = input("you> ").strip()
-        except (EOFError, KeyboardInterrupt): print(); return
-        if not msg: return
-        print("valley> " + chat_once(msg))
+    return cmd_tui(a)
+
+def cmd_tui(a):
+    import valley_tui
+    return valley_tui.run_cli(
+        backend_url=BASE, cwd=getattr(a, "cwd", None),
+        session_id=getattr(a, "session", None),
+        resume=getattr(a, "resume", False),
+        provider=getattr(a, "provider", None), model=getattr(a, "model", None),
+        agent=getattr(a, "agent", None), theme=getattr(a, "theme", None),
+        plain=getattr(a, "plain", False),
+        prompt=" ".join(getattr(a, "message", []) or []))
+
+def cmd_sessions(a):
+    import valley_tui
+    rows = valley_tui.SessionStore().list(a.limit)
+    data = [{"id": s.id, "title": s.title, "cwd": s.cwd, "provider": s.provider,
+             "model": s.model, "agent": s.agent, "messages": len(s.messages),
+             "updated_at": s.updated_at} for s in rows]
+    human = "\n".join(f"{s.id}  {s.title}  ({len(s.messages)} messages, {s.provider}/{s.model})"
+                      for s in rows) or "No saved Valley sessions yet."
+    out({"sessions": data}, human)
+
+def cmd_share(a):
+    import valley_tui
+    store = valley_tui.SessionStore()
+    session = store.load(a.session) if a.session else store.latest()
+    if not session:
+        raise SystemExit("No Valley session to share yet. Run: valley")
+    path = valley_tui.share_session(session, a.format)
+    out({"session": session.id, "path": str(path), "url": path.as_uri(),
+         "uploaded": False, "redacted": True},
+        f"Share export ready: {path}\n{path.as_uri()}\nRedacted locally. Nothing was uploaded.")
+
+def cmd_catalog(a):
+    import valley_tui
+    cfg = valley_tui.load_cli_config()
+    if a.kind == "providers":
+        data = {k: {"label": v["label"], "note": v["note"],
+                    "models": valley_tui.provider_models(k, cfg, BASE)}
+                for k, v in valley_tui.PROVIDERS.items()}
+        human = "\n".join(f"{k}: {v['label']} - {', '.join(v['models'])}"
+                          for k, v in data.items())
+    elif a.kind == "models":
+        provider = a.provider or cfg["provider"]
+        models = valley_tui.provider_models(provider, cfg, BASE)
+        data = {"provider": provider, "models": models, "current": cfg["model"]}
+        human = f"{provider}: " + ", ".join(models)
+    elif a.kind == "agents":
+        data = valley_tui.AGENTS
+        human = "\n".join(f"{k}: {v['label']} - {v['role']}" for k, v in data.items())
+    else:
+        data = {k: v["label"] for k, v in valley_tui.THEMES.items()}
+        human = "\n".join(f"{k}: {v}" for k, v in data.items())
+    out(data, human)
 
 def poll(path, done=("done", "complete", "completed"), timeout=900):
     t0 = time.time()
@@ -314,6 +366,15 @@ def cmd_doctor(_a):
             info = validate_key(load_key()); chk("givegigs key valid", True, info.get("agent") or info.get("name") or "ok")
         except SystemExit as e:
             chk("givegigs key valid", False, e)
+    try:
+        import valley_tui
+        chk("interactive TUI", True, "slash commands, @files, sessions, pickers, diff approvals")
+        lsp = valley_tui.lsp_status()
+        chk("LSP servers (optional)", True,
+            ", ".join(x["server"] for x in lsp if x["installed"]) or "none installed; /lsp explains options")
+        chk("session store", True, str(valley_tui.SessionStore().dir))
+    except Exception as e:
+        chk("interactive TUI", False, e)
     chk("disk free GB", shutil.disk_usage(Path.home()).free > 2e9,
         round(shutil.disk_usage(Path.home()).free / 1e9, 1))
     if backend_up():
@@ -379,7 +440,26 @@ def main(argv=None):
     sub.add_parser("start"); sub.add_parser("stop"); sub.add_parser("restart")
     p = sub.add_parser("open"); p.add_argument("page", nargs="?", default="home",
         choices=["home", "settings", "poses", "quicktalk", "grid"])
-    p = sub.add_parser("chat"); p.add_argument("message", nargs="*")
+    def add_tui_args(parser):
+        parser.add_argument("--plain", action="store_true", help="plain REPL instead of TUI")
+        parser.add_argument("--tui", action="store_true", help="open TUI even with a prompt")
+        parser.add_argument("--resume", action="store_true", help="resume latest session")
+        parser.add_argument("--session", help="resume session id")
+        parser.add_argument("--provider", choices=["valley", "ollama", "openai-compatible", "givegigs"])
+        parser.add_argument("--model")
+        parser.add_argument("--agent")
+        parser.add_argument("--theme")
+        parser.add_argument("--cwd")
+    p = sub.add_parser("chat"); add_tui_args(p); p.add_argument("message", nargs="*")
+    p = sub.add_parser("tui"); add_tui_args(p); p.add_argument("message", nargs="*")
+    p = sub.add_parser("resume"); add_tui_args(p); p.add_argument("session", nargs="?")
+    p.add_argument("message", nargs="*")
+    p = sub.add_parser("sessions"); p.add_argument("--limit", type=int, default=30)
+    p = sub.add_parser("share"); p.add_argument("session", nargs="?")
+    p.add_argument("--format", choices=["html", "md", "json"], default="html")
+    for kind in ("providers", "models", "agents", "themes"):
+        p = sub.add_parser(kind); p.set_defaults(kind=kind)
+        p.add_argument("--provider")
     p = sub.add_parser("voice"); p.add_argument("text", nargs="+")
     p.add_argument("--wait", action="store_true"); p.add_argument("--out")
     p = sub.add_parser("quicktalk"); p.add_argument("--name", default="")
@@ -397,19 +477,35 @@ def main(argv=None):
     p = sub.add_parser("release"); p.add_argument("--open", action="store_true")
     a = ap.parse_args(argv)
     JSON_OUT = a.json; BASE = a.url.rstrip("/")
-    if not a.cmd or a.cmd == "help":
+    if not a.cmd:
+        if sys.stdin.isatty() and sys.stdout.isatty() and not a.json:
+            return cmd_tui(argparse.Namespace(
+                plain=False, tui=True, resume=False, session=None, provider=None,
+                model=None, agent=None, theme=None, cwd=None, message=[]))
+        a.cmd = "help"
+    if a.cmd == "help":
         ap.print_help()
         print("\nExamples:\n  valley start\n  valley chat \"hello Valley\"\n"
               "  valley voice \"DIE TRYING\" --out hello.wav\n"
               "  valley quicktalk --name Matt --out matt.mp4 \"Your update\"\n"
-              "  valley auth login\n  valley mode light\n  valley doctor")
+              "  valley auth login\n  valley mode light\n  valley doctor\n"
+              "  valley                  interactive TUI\n"
+              "  valley resume           resume latest session\n"
+              "  valley share --format html\n"
+              "  valley providers | valley models | valley agents | valley themes")
         return 0
     if a.cmd == "version":
         out({"name": "Valley Forever", "version": VERSION}, "Valley Forever v" + VERSION); return 0
     if a.cmd == "restart":
         cmd_stop(a); time.sleep(2); cmd_start(a); return 0
+    if a.cmd == "resume":
+        a.resume = not bool(getattr(a, "session", None))
+        return cmd_tui(a)
     fn = {"status": cmd_status, "start": cmd_start, "stop": cmd_stop,
-          "open": cmd_open, "chat": cmd_chat, "voice": cmd_voice,
+          "open": cmd_open, "chat": cmd_chat, "tui": cmd_tui,
+          "sessions": cmd_sessions, "share": cmd_share,
+          "providers": cmd_catalog, "models": cmd_catalog,
+          "agents": cmd_catalog, "themes": cmd_catalog, "voice": cmd_voice,
           "quicktalk": cmd_quicktalk, "settings": cmd_settings,
           "auth": cmd_auth, "mode": cmd_mode, "doctor": cmd_doctor,
           "update": cmd_update, "release": cmd_release}[a.cmd]
