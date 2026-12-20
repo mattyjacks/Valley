@@ -9,7 +9,7 @@ VERSION="1.4.3.1"
 DEB_URL="https://github.com/mattyjacks/Valley/releases/download/v${VERSION}/ValleyForever-${VERSION}-amd64.deb"
 SRC="${1:-$DEB_URL}"
 TMP=""
-cleanup() { [ -n "$TMP" ] && rm -rf "$TMP"; }
+cleanup() { if [ -n "$TMP" ]; then rm -rf "$TMP"; fi; return 0; }
 trap cleanup EXIT
 case "$SRC" in
   http://*|https://*)

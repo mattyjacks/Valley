@@ -51,6 +51,7 @@ jobs:
       - name: Linux smoke test (deb install, valley CLI, AppImage)
         if: matrix.os == 'ubuntu-latest'
         run: |
+          set -x
           sudo apt-get update -qq
           # Fresh-Ubuntu simulation: wipe apt lists, installer must recover.
           sudo rm -rf /var/lib/apt/lists/*
