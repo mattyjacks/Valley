@@ -16,6 +16,23 @@ connect your GiveGigs account.
 Ubuntu requires `python3` for the bundled local backend (the .deb
 declares it; AppImage users install python3 if missing).
 
+## Ubuntu simple install (for Dad)
+
+1. Download the file below whose name ends in `.deb`.
+2. Open your Downloads folder and double-click that file.
+3. Click **Install** and type your Ubuntu password when asked.
+4. Click **Activities** (top-left), type `Valley Forever`, and click
+   the app to open it.
+
+That is it. The .deb also installs the `valley` command, so in a
+Terminal you can run `valley status`, `valley start`, `valley stop`,
+and `valley doctor`. Prefer the Terminal? `sudo apt install
+~/Downloads/*Valley*.deb` then `valley-forever` does the same.
+AppImage needs no install: right-click it, **Properties >
+Permissions**, tick **Allow executing file as program**, then
+double-click. To turn everything off, use the visible **Shut off**
+option in the app or run `valley stop`. Nothing keeps running.
+
 ## First run: connect GiveGigs
 
 On first launch Valley Forever asks you to connect GiveGigs:

@@ -42,6 +42,17 @@ jobs:
       - run: npm install --no-audit --no-fund
       - name: Build installers
         run: ${{ matrix.cmd }}
+      - name: Linux smoke test (deb install, valley CLI, AppImage)
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ./dist/*.deb
+          valley version
+          test -x "/opt/Valley Forever/valley-forever"
+          chmod +x dist/*.AppImage
+          ./dist/*.AppImage --appimage-extract > /dev/null
+          ./squashfs-root/resources/cli/valley version
+          rm -rf squashfs-root
       - uses: actions/upload-artifact@v4
         with:
           name: valley-${{ matrix.os }}
