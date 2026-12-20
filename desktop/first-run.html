@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Valley Forever - Connect GiveGigs</title>
+<style>
+  body{margin:0;font-family:system-ui,Segoe UI,Ubuntu,sans-serif;background:#0b0b12;color:#fff;
+    display:flex;align-items:center;justify-content:center;min-height:100vh}
+  .card{max-width:560px;width:92%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);
+    border-radius:18px;padding:32px;backdrop-filter:blur(12px)}
+  h1{margin:0 0 6px;font-size:28px} .sub{color:#cfd3ff;margin:0 0 22px;line-height:1.5}
+  button{display:block;width:100%;padding:14px 16px;margin:10px 0;border-radius:12px;border:0;
+    font-size:16px;font-weight:600;cursor:pointer}
+  .primary{background:linear-gradient(90deg,#ff2e88,#00d4ff);color:#fff}
+  .ghost{background:rgba(255,255,255,.1);color:#fff}
+  input{width:100%;box-sizing:border-box;padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,.3);
+    background:#12121e;color:#fff;font-size:15px;margin:8px 0}
+  .or{text-align:center;color:#9aa0c7;margin:16px 0 4px}
+  #msg{min-height:22px;line-height:1.45} .err{color:#ff8fa3} .ok{color:#7dffb0}
+  small{color:#9aa0c7;line-height:1.5;display:block;margin-top:14px}
+</style></head><body>
+<div class="card">
+  <h1>Valley Forever</h1>
+  <p class="sub">One setup step: connect your GiveGigs account. Log in on the
+  GiveGigs website, or paste an API key you already have. Your key is
+  validated with GiveGigs, then stored encrypted in your operating system
+  keychain. It never leaves this computer except to GiveGigs itself.</p>
+  <button class="primary" id="login">Log in on GiveGigs.com</button>
+  <p class="or">After logging in, generate an API key in your dashboard, then paste it here:</p>
+  <input id="key" type="password" placeholder="givegigs-..." autocomplete="off" spellcheck="false">
+  <button class="primary" id="save">Validate and save</button>
+  <button class="ghost" id="skip">Skip for now (local only)</button>
+  <p id="msg"></p>
+  <small>Keys start with givegigs- and are shown only once when created.
+  Valley Forever checks the key with GET givegigs.com/api/ai/me before saving.
+  You can change or remove it later from the Valley Forever menu.</small>
+</div>
+<script>
+  const msg = document.getElementById('msg');
+  const show = (t, cls) => { msg.textContent = t; msg.className = cls || ''; };
+  document.getElementById('login').onclick = async () => {
+    await window.valleyAuth.openLogin();
+    show('GiveGigs opened in your browser. Log in, generate an API key in your dashboard, and paste it above.');
+  };
+  document.getElementById('save').onclick = async () => {
+    const key = document.getElementById('key').value;
+    show('Validating with GiveGigs...');
+    const r = await window.valleyAuth.saveKey(key);
+    if (r.ok) show('Connected' + (r.identity && r.identity.name ? ' as ' + r.identity.name : '') + '. Starting Valley Forever...', 'ok');
+    else show(r.error || 'Validation failed.', 'err');
+  };
+  document.getElementById('skip').onclick = async () => { await window.valleyAuth.skip(); };
+</script>
+</body></html>

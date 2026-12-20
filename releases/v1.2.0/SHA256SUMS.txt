@@ -1,0 +1,4 @@
+00fe3e2e3825857e1e909b48728bfdcd090438050115a4ebb65bd9eda02b4bc8  ValleyForever-1.2.0-amd64.deb
+cbde794b1eeb2eddc66d3788eb57faf52b83e5cd4c716f310af14a651497626c  ValleyForever-1.2.0-x86_64.AppImage
+3677efd3fa12ba1d64987c2950be2014969a1b0fda0d3aa8712d11f4a05c044c  ValleyForever-Portable-1.2.0.exe
+20e31c0d0ecc968023dc494c2fd805f8c59bde37fdbdd0871a394915c7698568  ValleyForever-Setup-1.2.0.exe

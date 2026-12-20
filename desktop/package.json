@@ -1,0 +1,87 @@
+{
+  "description": "Valley Forever by MattyJacks - visible desktop companion, portable or installable, admin off by default",
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "license": "MIT",
+  "main": "main.js",
+  "name": "valley-forever",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable nsis",
+    "dist:win": "electron-builder --win portable nsis",
+    "dist:linux": "electron-builder --linux AppImage deb"
+  },
+  "version": "1.2.0",
+  "productName": "Valley Forever",
+  "author": {
+    "name": "MattyJacks",
+    "email": "ai@givegigs.com"
+  },
+  "build": {
+    "appId": "com.mattyjacks.valleyforever",
+    "productName": "Valley Forever",
+    "files": [
+      "main.js",
+      "preload.js",
+      "auth.js",
+      "first-run.html",
+      "package.json",
+      "icon.ico",
+      "icon.png"
+    ],
+    "extraResources": [
+      {
+        "from": "backend",
+        "to": "backend"
+      }
+    ],
+    "win": {
+      "target": [
+        "portable",
+        "nsis"
+      ],
+      "icon": "icon.ico",
+      "requestedExecutionLevel": "asInvoker",
+      "artifactName": "ValleyForever-${target}-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "ValleyForever-Portable-${version}.${ext}"
+    },
+    "nsis": {
+      "artifactName": "ValleyForever-Setup-${version}.${ext}",
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Valley Forever",
+      "deleteAppDataOnUninstall": false
+    },
+    "afterPack": "./afterPack.js",
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "icon": "icon.png",
+      "category": "Utility",
+      "artifactName": "ValleyForever-${version}-${arch}.${ext}",
+      "synopsis": "Valley Forever AI companion by MattyJacks",
+      "description": "Valley Forever desktop companion. First run: log in on GiveGigs.com or paste a GiveGigs API key. Requires python3 for the bundled local backend.",
+      "maintainer": "MattyJacks <ai@givegigs.com>"
+    },
+    "deb": {
+      "depends": [
+        "python3",
+        "libnotify4",
+        "libnss3",
+        "libxss1",
+        "libasound2t64 | libasound2"
+      ]
+    }
+  },
+  "homepage": "https://givegigs.com"
+}

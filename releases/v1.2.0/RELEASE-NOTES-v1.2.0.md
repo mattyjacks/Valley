@@ -1,0 +1,65 @@
+# Valley Forever v1.2.0
+
+Valley Forever desktop companion by MattyJacks. One setup step:
+connect your GiveGigs account.
+
+## Downloads
+
+- Windows installer: `ValleyForever-Setup-1.2.0.exe` (per-user, no admin)
+- Windows portable: `ValleyForever-Portable-1.2.0.exe` (run from anywhere)
+- Ubuntu / Debian: `ValleyForever-1.2.0-amd64.deb`
+  (`sudo apt install ./ValleyForever-1.2.0-amd64.deb`)
+- Ubuntu portable: `ValleyForever-1.2.0-x86_64.AppImage`
+  (`chmod +x ValleyForever-1.2.0-x86_64.AppImage && ./ValleyForever-1.2.0-x86_64.AppImage`)
+- Verify downloads against `SHA256SUMS.txt`.
+
+Ubuntu requires `python3` for the bundled local backend (the .deb
+declares it; AppImage users install python3 if missing).
+
+## First run: connect GiveGigs
+
+On first launch Valley Forever asks you to connect GiveGigs:
+
+1. **Log in on GiveGigs.com** - opens GiveGigs in your browser. Log in,
+   generate an API key in your dashboard, paste it into Valley Forever.
+   (GiveGigs has no desktop OAuth endpoint yet; browser login plus key
+   paste is the current flow.)
+2. **Or paste an existing GiveGigs API key** (`givegigs-...`).
+
+The key is validated with `GET https://givegigs.com/api/ai/me` before
+anything is saved, then stored encrypted in your operating system
+keychain (Windows DPAPI / Ubuntu libsecret via Electron safeStorage).
+It is never bundled, never logged, and only sent to GiveGigs itself.
+Skip is available for local-only use; reconnect anytime from the
+Valley Forever menu, "GiveGigs account (login / API key)...".
+
+## What is new in 1.2.0
+
+- First-run GiveGigs login / API key prompt with validation and
+  OS-keychain secure storage.
+- Ubuntu builds: .deb and AppImage, alongside Windows installer and
+  portable.
+- Always visible: taskbar window plus tray icon with the Valley
+  Forever logo and an obvious "Shut off Valley Forever". Never runs
+  purely in the background.
+- DaVinci Resolve style main window: Valley Net center stage,
+  synthwave plus glass multi-agent theme, fullscreen (F11).
+- Five talking Valley poses, personalized talking email videos
+  (mouth-only animation, max 1 MB), Settings Advanced, cleanup,
+  self-improvement with approval gates, resource modes
+  (heavyweight / middleweight / light cloud).
+- Admin permissions off by default, least privilege. UAC only after
+  reading benefits and risks and explicitly enabling.
+- No Edge, no Microsoft or Google sign-in, no sync prompts.
+
+## Honest limits
+
+- Binaries are unsigned. Windows SmartScreen will warn on first run
+  ("More info", then "Run anyway"). Verify the SHA-256 checksums.
+- Full local AI stack (wake word, Kokoro voice, local models) is the
+  matt-pc setup; a fresh PC gets the shell, bundled backend, and
+  GiveGigs connection. Light mode can offload to a cloud backend.
+- No credentials are included in this release. Secret scan of the
+  release source found no keys, tokens, or personal data.
+
+Free relationships. Paid computation. DIE TRYING!!!
