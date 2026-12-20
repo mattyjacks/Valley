@@ -1,0 +1,19 @@
+[Unit]
+Description=Valley hardware probe (wifi/audio/GPU tier selection)
+Documentation=file:///usr/share/doc/valley/FALLBACK-MODES.md
+After=systemd-udev-settle.service NetworkManager.service
+Wants=NetworkManager.service
+Before=valley-kiosk.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/valley-hw-probe.sh
+RemainAfterExit=yes
+# Probe is read-only w.r.t. hardware; lock it down accordingly.
+ProtectSystem=strict
+ReadWritePaths=/run/valley
+PrivateTmp=yes
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target

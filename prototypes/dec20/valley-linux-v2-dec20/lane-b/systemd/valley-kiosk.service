@@ -1,0 +1,25 @@
+# Valley kiosk as a systemd *user* service.
+# Why user (not system): cage needs the logind seat session that autologin on
+# tty1 provides. Install to ~/.config/systemd/user/ (or /usr/lib/systemd/user/)
+# for the `valley` user, autologin that user on tty1 (see README), and start
+# this unit from the login shell profile. Restart=on-failure gives crash
+# recovery without a reboot; the bridge is a child of valley-kiosk.sh.
+[Unit]
+Description=Valley kiosk (cage + Chromium)
+After=graphical-session-pre.target
+Wants=graphical-session-pre.target
+
+[Service]
+Type=simple
+Environment=VALLEY_PORT=8765
+# Safe-graphics GRUB entry can override via a drop-in:
+#   Environment=VALLEY_GPU=swiftshader
+ExecStart=/usr/local/bin/valley-kiosk.sh
+Restart=on-failure
+RestartSec=3
+# Give Chromium/cage a moment to release the display on stop.
+TimeoutStopSec=10
+KillMode=mixed
+
+[Install]
+WantedBy=default.target

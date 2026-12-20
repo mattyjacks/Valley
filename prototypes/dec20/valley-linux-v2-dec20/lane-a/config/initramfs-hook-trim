@@ -1,0 +1,17 @@
+#!/bin/sh
+# initramfs-tools hook: strip firmware/modules a kiosk never needs in initrd.
+# GPU/wifi firmware loads later from squashfs root, not needed to find root.
+# Keep: usb-storage/uas, xhci/ehci/ohci, sd_mod, sr_mod, nvme, ahci, vfat,
+# exfat, squashfs, overlay, loop, dm-crypt + aes/xts (LUKS persistence).
+PREREQ=""
+prereqs() { echo "$PREREQ"; }
+case "$1" in prereqs) prereqs; exit 0;; esac
+. /usr/share/initramfs-tools/hook-functions
+# Drop large firmware blobs from initrd (they live in the squashfs):
+rm -rf "$DESTDIR/lib/firmware/i915" "$DESTDIR/lib/firmware/amdgpu" \
+       "$DESTDIR/lib/firmware/nvidia" "$DESTDIR/lib/firmware/iwlwifi"* \
+       "$DESTDIR/lib/firmware/ath10k" "$DESTDIR/lib/firmware/ath11k" \
+       "$DESTDIR/lib/firmware/rtlwifi" "$DESTDIR/lib/firmware/brcm" 2>/dev/null || true
+# Strip binaries (initramfs-tools usually does; belt and braces, keep .ko):
+find "$DESTDIR" -type f -perm -111 -exec strip --strip-unneeded {} + 2>/dev/null || true
+exit 0

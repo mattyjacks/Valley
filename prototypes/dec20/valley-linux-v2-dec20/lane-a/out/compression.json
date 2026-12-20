@@ -1,0 +1,32 @@
+[
+ {
+  "codec": "gzip-6",
+  "bytes": 49409774,
+  "compress_s": 3.81,
+  "decompress_s": 0.705
+ },
+ {
+  "codec": "gzip-9",
+  "bytes": 49125110,
+  "compress_s": 17.33,
+  "decompress_s": 0.692
+ },
+ {
+  "codec": "zstd-3",
+  "bytes": 45448471,
+  "compress_s": 0.39,
+  "decompress_s": 0.091
+ },
+ {
+  "codec": "zstd-15",
+  "bytes": 41743558,
+  "compress_s": 13.92,
+  "decompress_s": 0.108
+ },
+ {
+  "codec": "zstd-19",
+  "bytes": 39630675,
+  "compress_s": 36.66,
+  "decompress_s": 0.099
+ }
+]

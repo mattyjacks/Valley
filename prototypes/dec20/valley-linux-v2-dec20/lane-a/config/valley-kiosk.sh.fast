@@ -1,0 +1,11 @@
+#!/bin/sh
+# Fast kiosk launcher: fewer Chromium subsystems, pre-warmed profile in
+# squashfs (first-run wizard/caches already done at build time).
+exec cage -- chromium --kiosk --no-first-run --disable-dev-shm-usage \
+  --use-gl=egl --enable-features=UseOzonePlatform --ozone-platform=wayland \
+  --disable-extensions --disable-sync --disable-translate \
+  --disable-background-networking --disable-component-update \
+  --disable-default-apps --no-default-browser-check \
+  --disk-cache-size=67108864 --media-cache-size=33554432 \
+  --user-data-dir=/home/valley/.config/valley-chromium \
+  http://127.0.0.1:8765/

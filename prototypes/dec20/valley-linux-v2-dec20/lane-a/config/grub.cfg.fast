@@ -1,0 +1,27 @@
+# Valley Linux fast GRUB: no menu wait on the happy path.
+# timeout=0 + hidden style boots instantly; hold Shift / tap Esc during
+# firmware handoff (or use firmware boot menu) to reach safe/debug entries.
+# If the fast entry fails 3x, grubenv recordfail should flip default to safe
+# (wire `set default=${saved_entry}` + grub-reenv in production build).
+set timeout=0
+set timeout_style=hidden
+set default=0
+# gfxterm/font loading costs measurable time on slow firmware; text mode is
+# enough for a kiosk that goes straight to cage. Keep serial out of prod.
+terminal_output console
+menuentry "Valley Linux" {
+  linux /live/vmlinuz boot=live persistence persistence-encryption=luks \
+    console=tty0 quiet loglevel=3 nowatchdog nmi_watchdog=0 audit=0 \
+    random.trust_cpu=on systemd.show_status=false rd.udev.log_level=3 \
+    live-config.nocomponents=locales,keyboard-configuration,tzdata \
+    apparmor=0 slab_nomerge=0 init_on_alloc=0 init_on_free=0
+  initrd /live/initrd
+}
+menuentry "Valley Linux (safe graphics)" {
+  linux /live/vmlinuz boot=live nomodeset console=tty0 loglevel=4
+  initrd /live/initrd
+}
+menuentry "Valley Linux (debug)" {
+  linux /live/vmlinuz boot=live console=tty0 console=ttyS0,115200 loglevel=7 systemd.log_level=info
+  initrd /live/initrd
+}

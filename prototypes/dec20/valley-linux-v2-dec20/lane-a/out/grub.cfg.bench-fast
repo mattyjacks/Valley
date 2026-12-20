@@ -1,0 +1,7 @@
+set timeout=0
+set timeout_style=hidden
+terminal_output console
+menuentry "Valley Linux" {
+  linux /live/vmlinuz console=ttyS0,115200 quiet loglevel=3 nowatchdog nmi_watchdog=0 audit=0 random.trust_cpu=on
+  initrd /live/initrd
+}

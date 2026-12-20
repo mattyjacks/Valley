@@ -1,0 +1,17 @@
+import assert from "node:assert";
+import {checkConsent,systemdUnit,podmanArgs,shouldRun} from "./agent.mjs";
+import {CONSENT_VERSION} from "../swarm.js";
+let n=0; const t=(name,fn)=>{fn();n++;console.log("ok",name)};
+const consent={version:CONSENT_VERSION,ownerAttested:true};
+const state={pluggedIn:true,batteryPct:100,tempC:50,idleMinutes:10,metered:false,hoursUsedToday:0,networkUsedTodayMb:0,paused:false};
+t("off by default",()=>assert.equal(checkConsent(null).ok,false));
+t("stale consent blocked",()=>assert.equal(checkConsent({version:"old",ownerAttested:true}).ok,false));
+t("revoked blocked",()=>assert.equal(checkConsent({...consent,revokedAt:1}).ok,false));
+t("unit caps+hardening",()=>{const u=systemdUnit({cpuPct:50,ramMb:1024});assert.match(u,/CPUQuota=50%/);assert.match(u,/MemoryMax=1024M/);assert.match(u,/NoNewPrivileges=yes/);assert.match(u,/ProtectSystem=strict/)});
+t("unit rejects over hard cap",()=>assert.throws(()=>systemdUnit({cpuPct:99})));
+t("podman sandbox",()=>{const a=podmanArgs({imageDigest:"sha256:"+"a".repeat(64),signedManifest:true,inputDir:"/in",outputDir:"/out"});const s=a.join(" ");assert.match(s,/--network=none/);assert.match(s,/--cap-drop=ALL/);assert.match(s,/--read-only/);assert.doesNotMatch(s,/privileged|network=host|--device/)});
+t("podman requires digest+manifest",()=>{assert.throws(()=>podmanArgs({imageDigest:"latest",signedManifest:true}));assert.throws(()=>podmanArgs({imageDigest:"sha256:"+"a".repeat(64)}))});
+t("shouldRun happy",()=>assert.equal(shouldRun({consent,state}).ok,true));
+t("yields unplugged/thermal/active/metered",()=>{for(const s of [{pluggedIn:false},{tempC:90},{idleMinutes:0},{metered:true}])assert.equal(shouldRun({consent,state:{...state,...s}}).ok,false)});
+t("daily caps",()=>assert.equal(shouldRun({consent,state:{...state,hoursUsedToday:8}}).ok,false));
+console.log(`${n}/${n} pass`);

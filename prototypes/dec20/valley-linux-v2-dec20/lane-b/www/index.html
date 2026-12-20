@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" data-background="aurora" data-outfit="casual">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valley</title>
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#composer-input">Skip to talk to Valley</a>
+<div id="background" aria-hidden="true"></div>
+
+<header id="topbar">
+  <p id="brand"><strong>Valley</strong> <span>Net from MattyJacks</span></p>
+  <p id="net-status" role="status" aria-live="polite">Checking connection…</p>
+  <button id="settings-open" type="button" aria-haspopup="dialog">Settings <kbd>Alt+S</kbd></button>
+</header>
+
+<main id="layout">
+  <section id="stage-panel" aria-label="Valley">
+    <!-- Outfit/background hooks: the production 2D/3D Valley renderer mounts
+         into #valley-stage and listens for valley:outfit / valley:background
+         events (see app.js window.ValleyKiosk). This placeholder is a
+         dependency-free stand-in so the kiosk works fully offline. -->
+    <div id="valley-stage" data-outfit="casual" role="img"
+         aria-label="Valley, your AI assistant, in casual outfit">
+      <svg viewBox="0 0 200 260" aria-hidden="true" focusable="false">
+        <circle class="v-hair" cx="100" cy="78" r="52"/>
+        <circle class="v-skin" cx="100" cy="82" r="38"/>
+        <circle class="v-eye" cx="86" cy="80" r="4"/><circle class="v-eye" cx="114" cy="80" r="4"/>
+        <path class="v-smile" d="M86 98 Q100 110 114 98" fill="none" stroke-width="4" stroke-linecap="round"/>
+        <rect class="v-headset" x="52" y="62" width="10" height="34" rx="5"/>
+        <rect class="v-headset" x="138" y="62" width="10" height="34" rx="5"/>
+        <path class="v-outfit" d="M55 260 L68 150 Q100 132 132 150 L145 260 Z"/>
+        <path class="v-outfit-accent" d="M86 146 L100 190 L114 146 L106 142 L100 158 L94 142 Z"/>
+      </svg>
+      <p id="outfit-label">Casual outfit</p>
+    </div>
+    <p id="caption" aria-live="polite"></p>
+  </section>
+
+  <section id="side-panel">
+    <nav id="launcher" aria-label="Apps">
+      <h2>Apps</h2>
+      <ul>
+        <li><button type="button" data-app="browser">🌐 Browser <kbd>Alt+1</kbd></button></li>
+        <li><button type="button" data-app="files">🗂 Files <kbd>Alt+2</kbd></button></li>
+        <li><button type="button" data-app="terminal">⌨ Terminal <kbd>Alt+3</kbd></button></li>
+        <li><button type="button" data-app="settings">⚙ Settings <kbd>Alt+4</kbd></button></li>
+      </ul>
+      <p id="launcher-status" role="status" aria-live="polite"></p>
+    </nav>
+
+    <section id="chat" aria-label="Talk to Valley">
+      <h2>Talk to Valley</h2>
+      <ol id="transcript" aria-live="polite" aria-label="Conversation"></ol>
+      <form id="composer">
+        <label class="visually-hidden" for="composer-input">Message Valley</label>
+        <input id="composer-input" type="text" autocomplete="off"
+               placeholder="Type to Valley… (works offline for basics)">
+        <button type="submit">Send</button>
+      </form>
+    </section>
+  </section>
+</main>
+
+<dialog id="settings-dialog" aria-labelledby="settings-title">
+  <form method="dialog" id="settings-form">
+    <h2 id="settings-title">Settings</h2>
+    <fieldset>
+      <legend>Background</legend>
+      <label><input type="radio" name="background" value="aurora"> Aurora</label>
+      <label><input type="radio" name="background" value="sunset"> Sunset</label>
+      <label><input type="radio" name="background" value="forest"> Forest</label>
+      <label><input type="radio" name="background" value="midnight"> Midnight</label>
+      <label><input type="radio" name="background" value="plain"> Plain</label>
+    </fieldset>
+    <fieldset>
+      <legend>Valley outfit</legend>
+      <label><input type="radio" name="outfit" value="casual"> Casual</label>
+      <label><input type="radio" name="outfit" value="business"> Business</label>
+    </fieldset>
+    <fieldset>
+      <legend>Accessibility</legend>
+      <label><input type="checkbox" name="largeText"> Large text</label>
+      <label><input type="checkbox" name="highContrast"> High contrast</label>
+      <label><input type="checkbox" name="reduceMotion"> Reduce motion</label>
+      <label><input type="checkbox" name="captions"> Captions for Valley's speech</label>
+    </fieldset>
+    <p class="hint">Settings save on this stick and survive restarts.
+       Support console: Ctrl+Alt+F2.</p>
+    <button type="submit" value="close">Done</button>
+  </form>
+</dialog>
+
+<noscript><p class="noscript">Valley needs JavaScript for the launcher and chat.
+  Press Ctrl+Alt+F2 for a support console.</p></noscript>
+<script src="app.js"></script>
+</body>
+</html>

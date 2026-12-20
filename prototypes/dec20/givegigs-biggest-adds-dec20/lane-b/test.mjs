@@ -1,0 +1,22 @@
+import assert from 'node:assert';
+import { FLAGS, UNIFIED, smartChip, smartChips, answerIntent, guardedHorde, counts, Board } from './glue.mjs';
+import { HordeEngine } from '../../givegigs-horde-dec20/lane-a-core/src/index.js';
+let n = 0; const t = (name, fn) => { fn(); n++; console.log('ok', name); };
+
+t('escrow hard-off', () => { assert.equal(FLAGS.escrow, false); assert.throws(() => smartChip('/earn', { ...FLAGS, escrow: true }), /escrow_disabled/); });
+t('unified routes', () => assert.deepEqual(UNIFIED.map(r => r.path), ['/earn', '/referrals', '/horde', '/jobs', '/gigs']));
+t('gated horde chip falls back, no dead link', () => { const c = smartChip('/horde'); assert.equal(c.gated, true); assert.match(c.href, /\/earn#horde$/); assert.match(c.chipLabel, /coming soon/); });
+t('alias microtasks -> horde', () => assert.equal(smartChip('/microtasks').path, '/horde'));
+t('referrals chip gated + fallback', () => { const c = smartChip('/codes'); assert.equal(c.path, '/referrals'); assert.match(c.href, /\/earn#referrals$/); });
+t('earn chip batch fallback to jobs', () => assert.match(smartChip('/make-money').href, /\/jobs$/));
+t('live jobs chip direct', () => { const c = smartChip('/jobs'); assert.equal(c.gated, false); assert.equal(c.href, 'https://givegigs.com/jobs'); });
+t('flag on makes horde chip direct', () => assert.equal(smartChip('/horde', { ...FLAGS, hordePage: true }).href, 'https://givegigs.com/horde'));
+t('chips from AI text dedupe + skip dates', () => assert.deepEqual(smartChips('See /jobs and /jobs on 12/20, plus /horde').map(c => c.path), ['/jobs', '/horde']));
+t('earn intent country-filtered', () => { const a = answerIntent('how do I make money?', { country: 'PH' }); assert.equal(a.intent, 'earn'); assert.ok(a.ways.length > 100 && a.ways.length < counts().earnWays); assert.match(a.text, /No income is guaranteed/); });
+t('horde intent honest gated/no-escrow', () => { const a = answerIntent('horde microtasks'); assert.match(a.text, /no escrow/); assert.ok(a.chips.some(c => c.path === '/horde' && c.gated)); });
+t('referral intent states prohibition', () => assert.match(answerIntent('referral codes').text, /DoorDash\/Grubhub/));
+t('counts reconcile', () => { const c = counts(); assert.equal(c.earnWays, 145); assert.equal(c.referralServices, 196); assert.equal(c.referralHouseOnly, 181); assert.equal(c.referralPublic, 13); assert.equal(c.referralProhibited, 2); assert.equal(c.earnByStatus.live + c.earnByStatus.batch + c.earnByStatus.gated, 145); });
+t('referral gate still enforced via glue import', () => assert.ok(Board.validateSubmission({ serviceId: 'doordash', code: 'X', ownerId: 'u', consent: true, consentDisclosure: true }, []).includes('public_posting_prohibited_by_terms')));
+t('horde non-money calls pass guard', () => { const e = guardedHorde(new HordeEngine()); e.registerWorker({ id: 'w1' }); assert.equal(e.workerStats('w1').submitted, 0); });
+t('horde escrow calls blocked', () => { const e = guardedHorde(new HordeEngine()); for (const m of ['deposit', 'createBatch', 'cancelBatch', 'reviewAssignment']) assert.throws(() => e[m](), /escrow_disabled/, m); });
+console.log(`${n}/${n} pass`, JSON.stringify(counts()));

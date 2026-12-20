@@ -1,0 +1,15 @@
+# Valley Linux - udev rules -> /etc/udev/rules.d/99-valley-hw.rules
+
+# Valley user owns the seat hardware without a desktop session manager:
+# DRM render node + input + sound, group-based, no ACL daemon needed.
+KERNEL=="card[0-9]*", SUBSYSTEM=="drm", GROUP="video", MODE="0660"
+KERNEL=="renderD[0-9]*", SUBSYSTEM=="drm", GROUP="render", MODE="0660"
+KERNEL=="event[0-9]*", SUBSYSTEM=="input", GROUP="input", MODE="0660"
+SUBSYSTEM=="sound", GROUP="audio", MODE="0660"
+
+# USB wifi/ethernet dongles and phone tethers: tag for NM autoconnect
+# and re-run the hw probe so W2->W0 upgrades happen without reboot.
+ACTION=="add", SUBSYSTEM=="net", ENV{ID_BUS}=="usb", TAG+="valley-net", RUN+="/usr/local/bin/valley-hw-probe.sh --quiet"
+
+# Webcam/mic hotplug: nudge WirePlumber policy re-evaluation.
+ACTION=="add", SUBSYSTEM=="video4linux", TAG+="valley-camera"

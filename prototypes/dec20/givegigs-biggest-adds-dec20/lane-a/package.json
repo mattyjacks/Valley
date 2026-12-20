@@ -1,0 +1,1 @@
+{"description":"Local prototypes: verified reviews + instant matching. No deploy, no escrow.","name":"givegigs-lane-a-prototypes","private":true,"scripts":{"test":"node --test test/*.test.js"},"type":"module","version":"0.1.0"}

@@ -1,0 +1,20 @@
+category,chip_family,driver,debian_package,approx_mb,in_squashfs,fallback
+wifi,Intel AX200/201/210/211 BE200 9260/9560 8265/7265,iwlwifi,firmware-iwlwifi,55,yes-trimmed,usb-tether-or-ethernet
+wifi,Realtek RTL8821/8822/8852/8922 RTL8188/8192,rtw88/rtw89/rtl8xxxu,firmware-realtek,25,yes,usb-tether-or-ethernet
+wifi,Qualcomm Atheros QCA6174/9377/988x QCNFA765,ath10k/ath11k,firmware-atheros,30,yes-trimmed,usb-tether-or-ethernet
+wifi,Broadcom BCM43xx 4350/43602/4377/4387,brcmfmac,firmware-brcm80211,18,yes,sta-only-chips-no-wifi-tether-prompt
+wifi,MediaTek MT7921/7922/7925 MT7612/7615,mt7921e/mt76,firmware-mediatek,12,yes,usb-tether-or-ethernet
+wifi,Marvell 88W8xxx Surface,mwifiex,firmware-libertas,6,yes,usb-tether-or-ethernet
+wifi,USB phone tether RNDIS/ECM/NCM,rndis_host/cdc_ether/cdc_ncm,in-kernel,0,always,universal-fallback
+gpu,Intel Gen9+ Skylake-ArrowLake,i915+iris/ANV,firmware-misc-nonfree+mesa,20,yes,llvmpipe-L2
+gpu,AMD GCN/RDNA RX400-RX9000 APU,amdgpu+radeonsi/RADV,firmware-amd-graphics,45,yes-trimmed,llvmpipe-L2
+gpu,NVIDIA Kepler-Ada,nouveau+NVK/zink,firmware-misc-nonfree,10,yes,llvmpipe-L2
+gpu,VirtIO-GPU QEMU stdvga,virtio-gpu/bochs-drm,mesa,0,yes,llvmpipe-L2
+gpu,No DRM device,simpledrm/fbdev,in-kernel,0,always,console-safe-L3
+audio,Intel HDA+SOF DSP,snd_hda_intel/snd_sof,firmware-sof-signed,15,yes,legacy-hda-dsp_driver-1
+audio,AMD ACP Ryzen HDMI/DP,snd_acp/snd_hda,alsa-ucm-conf,3,yes,hdmi-sink
+audio,USB headset mic,snd-usb-audio,in-kernel,0,always,preferred-voice-path
+audio,Bluetooth combos,btusb,shared-wifi-firmware,0,yes,wired-audio
+misc,CPU microcode Intel,intel-microcode,intel-microcode,15,yes,boots-without
+misc,CPU microcode AMD,amd64-microcode,amd64-microcode,10,yes,boots-without
+misc,Webcam UVC,uvcvideo,in-kernel,0,always,voice-only

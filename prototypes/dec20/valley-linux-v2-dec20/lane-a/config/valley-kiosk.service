@@ -1,0 +1,25 @@
+[Unit]
+Description=Valley kiosk (cage + Chromium)
+# Start as soon as graphics + dbus exist. Explicitly NOT network-online:
+# first frame must not wait for wifi/DHCP; UI handles offline state.
+After=systemd-user-sessions.service dbus.service
+Wants=dbus.service
+Conflicts=getty@tty1.service
+
+[Service]
+User=valley
+PAMName=login
+TTYPath=/dev/tty1
+StandardInput=tty
+StandardOutput=journal
+# Preload: page in cage/chromium libs while session sets up (best-effort).
+ExecStartPre=-/bin/sh -c 'cat /usr/local/share/valley/preload.list | xargs -r cat >/dev/null 2>&1 &'
+ExecStart=/usr/local/bin/valley-kiosk.sh
+Restart=on-failure
+RestartSec=1
+# Realtime-ish scheduling for compositor without root:
+CPUSchedulingPolicy=rr
+CPUSchedulingPriority=10
+
+[Install]
+WantedBy=graphical.target

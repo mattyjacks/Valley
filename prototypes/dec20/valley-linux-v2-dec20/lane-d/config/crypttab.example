@@ -1,0 +1,2 @@
+# Template only. UUID filled at first boot.
+valley-data UUID=REPLACE-WITH-UUID none luks

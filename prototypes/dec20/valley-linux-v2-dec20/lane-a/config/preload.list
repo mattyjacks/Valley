@@ -1,0 +1,6 @@
+/usr/bin/cage
+/usr/lib/chromium/chromium
+/usr/lib/x86_64-linux-gnu/libEGL.so.1
+/usr/lib/x86_64-linux-gnu/libGLESv2.so.1
+/usr/lib/x86_64-linux-gnu/libwayland-server.so.0
+/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf
