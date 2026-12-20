@@ -76,7 +76,7 @@ jobs:
           ./squashfs-root/resources/cli/valley version
           # AppImage GUI launch (CI-only --no-sandbox: AppImage mount cannot
           # present root-owned setuid sandbox; deb is primary on Ubuntu).
-          VALLEY_CI_XVFB=1 timeout 25 xvfb-run -a ./dist/*.AppImage --no-sandbox > /tmp/valley-appimage.log 2>&1 &
+          APPIMAGE_EXTRACT_AND_RUN=1 VALLEY_CI_XVFB=1 timeout 25 xvfb-run -a ./dist/*.AppImage --no-sandbox > /tmp/valley-appimage.log 2>&1 &
           APP_PID=$!
           sleep 15
           cat /tmp/valley-appimage.log
