@@ -1,0 +1,241 @@
+{
+  "pack_id": "valley-mannequin-puppet",
+  "version": 1,
+  "checkpoint": "checkpoint_4_terminal_quota_paused",
+  "updated_at": "2026-12-20T00:51:00-05:00",
+  "counts": {
+    "track_a_bases_pass": 1,
+    "track_a_bases_target": 20,
+    "track_a_bonus_pass": 0,
+    "face_layers_pass": 23,
+    "face_layers_target": 36,
+    "face_layers_by_kind": {
+      "eyes": 8,
+      "brows": 4,
+      "nose": 1,
+      "mouth_viseme": 4,
+      "mouth_expression": 3,
+      "extra": 3
+    },
+    "track_b_parts_pass": 0,
+    "track_b_parts_target": 70,
+    "planned_track_b_blueprint_count": 96,
+    "babylon_live_nodes": 7,
+    "babylon_live_draw_calls": 6,
+    "babylon_verified_fps": 60
+  },
+  "sizes_bytes": {
+    "track_a_total": 41676,
+    "face_library_total": 21078,
+    "track_b_total": 0,
+    "zips": [
+      {
+        "file": "pose-pack-mannequin.zip",
+        "bytes": 73816,
+        "entries": 25,
+        "sha256": "ea2c38e496aa9d333ed4130f9cf7221e698c2eb52abfb0b6206dcacc4e0f8d51",
+        "testzip": "ok"
+      },
+      {
+        "file": "pose-pack-puppet.zip",
+        "bytes": 37297,
+        "entries": 25,
+        "sha256": "d7d9ddf46de03518601a1432401af26498eed25cc91bfb2150865ce9d5546422",
+        "testzip": "ok"
+      },
+      {
+        "file": "pose-pack-mannequin-puppet.zip",
+        "bytes": 79168,
+        "entries": 26,
+        "sha256": "7398962057d4216bf9aec625747bdeeaae8ff9027b20b509a4c70c9efa879c2d",
+        "testzip": "ok"
+      }
+    ]
+  },
+  "changed_files": [
+    {
+      "path": "track-a-bases/pose-061-business-pointing-viewer.webp",
+      "bytes": 41676,
+      "sha256": "d0d3dae5525b966f9293112abf3e935fc1e763bf49ef9595e96d67c848e6b14a",
+      "revision": 1
+    },
+    {
+      "path": "face/eyes-open.webp",
+      "bytes": 1738,
+      "sha256": "0f20e85ed2cc219de9a8320e548ba0a78845be34b5f0cb93c2b5abbb7f22e435",
+      "revision": 1
+    },
+    {
+      "path": "face/eyes-half-lid.webp",
+      "bytes": 1148,
+      "sha256": "3ece4af17ac8cc800fd13216f51722abf029b17e670fb8d9dfb1e67cb732a387",
+      "revision": 1
+    },
+    {
+      "path": "face/eyes-wink-left.webp",
+      "bytes": 1728,
+      "sha256": "fe502d78d4b3cb827ff509d929fedb55b9ecc17109ba80b4b77ae98880741575",
+      "revision": 1
+    },
+    {
+      "path": "face/eyes-wink-right.webp",
+      "bytes": 1660,
+      "sha256": "0022c81be80ffd8f184194106ee97dbe04334ebe000c56f1e70b64e5f1cad6e1",
+      "revision": 1
+    },
+    {
+      "path": "face/eyes-blink.webp",
+      "bytes": 1230,
+      "sha256": "0e47f23eac4729b46aaace867ffe274a0836a516ce04f558ef8df657308cff4f",
+      "revision": 1
+    },
+    {
+      "path": "face/eyes-sclera-open.webp",
+      "bytes": 1754,
+      "sha256": "0c44f294ab5a54be59f030fba097f1071d154e1b32fe775129e673b3f1bc8270",
+      "revision": 1
+    },
+    {
+      "path": "face/eyes-iris-left.webp",
+      "bytes": 300,
+      "sha256": "a2b4ace207762d3e99baa1d5e50c0c4ddbbd7d39011cffc3e8183b3388061fbd",
+      "revision": 1
+    },
+    {
+      "path": "face/eyes-iris-right.webp",
+      "bytes": 292,
+      "sha256": "f3546351f62539212f9bc68b2d68525ade847f6ec5eb114d217ba9b293747b9b",
+      "revision": 1
+    },
+    {
+      "path": "face/brows-neutral.webp",
+      "bytes": 932,
+      "sha256": "35ff50579fda5693a4359017f36b40527e813a14f00c314a6e1b3bd799ff832a",
+      "revision": 1
+    },
+    {
+      "path": "face/brows-soft.webp",
+      "bytes": 1010,
+      "sha256": "5dd719b50c85633e44bbbfe5d160439b8a74bb15c0d6948263dedf975dfa58fc",
+      "revision": 1
+    },
+    {
+      "path": "face/brows-raised.webp",
+      "bytes": 1066,
+      "sha256": "c97c6c1c1676a9db88c5a6d83d1594e73fd4d3b6b752862854414f604c21bc9c",
+      "revision": 1
+    },
+    {
+      "path": "face/brows-focused.webp",
+      "bytes": 700,
+      "sha256": "17fdadbec9e42314b0aa1600a2ca3107d9514c9b211fdeb09d595d7eb62090ae",
+      "revision": 1
+    },
+    {
+      "path": "face/nose-neutral.webp",
+      "bytes": 504,
+      "sha256": "d0974c1dc0c706eb10cf6e40a482528b97e11dbcf90a31e0f5ba409e859b26d8",
+      "revision": 1
+    },
+    {
+      "path": "face/mouth-viseme-rest.webp",
+      "bytes": 706,
+      "sha256": "017bcef142cbd3aac354c80fae394bd7d2a9e2a75e4c4044e82e3bd0f808a339",
+      "revision": 1
+    },
+    {
+      "path": "face/mouth-viseme-slight.webp",
+      "bytes": 698,
+      "sha256": "be7fe528979e8d73625b304442dca808cdb117184730de2cbf6893ff268873be",
+      "revision": 1
+    },
+    {
+      "path": "face/mouth-viseme-ah.webp",
+      "bytes": 1094,
+      "sha256": "507b4b57be57195d1180096321832bb42c323e3152888d31c461b09528de710c",
+      "revision": 1
+    },
+    {
+      "path": "face/mouth-viseme-ee.webp",
+      "bytes": 958,
+      "sha256": "71684d8836802100a6cf29d475206a40d2cee0b1e0ca8b1cf9fdaad8bb791020",
+      "revision": 1
+    },
+    {
+      "path": "face/mouth-expr-grin.webp",
+      "bytes": 1132,
+      "sha256": "3cf66e64c5c49633633410d05bf743eb25fdc4780526a231063faa9c835435f8",
+      "revision": 1
+    },
+    {
+      "path": "face/mouth-expr-soft-smile.webp",
+      "bytes": 820,
+      "sha256": "604a9de0ba294d64636898c43f1bfbe0d8603e262cfff2f9ec865f5416bb6083",
+      "revision": 1
+    },
+    {
+      "path": "face/mouth-expr-smirk.webp",
+      "bytes": 708,
+      "sha256": "619ab73953e2cfa22aca5e31dc1d5beb0bf608b59e9a78496511a504dc7caf6e",
+      "revision": 1
+    },
+    {
+      "path": "face/extra-blush-left.webp",
+      "bytes": 376,
+      "sha256": "24066fa6346abc109b2ab85a59fe39a0207069a8fd0411cbaec631dd75c37e0a",
+      "revision": 1
+    },
+    {
+      "path": "face/extra-blush-right.webp",
+      "bytes": 376,
+      "sha256": "24066fa6346abc109b2ab85a59fe39a0207069a8fd0411cbaec631dd75c37e0a",
+      "revision": 1
+    },
+    {
+      "path": "face/extra-eye-shine.webp",
+      "bytes": 148,
+      "sha256": "4b5ac723908bd909aeb4762fa270792a410a0e90c48e80935b22d5d84081a10f",
+      "revision": 1
+    },
+    {
+      "path": "babylon-scene.json",
+      "bytes": 74857,
+      "sha256": "9afead30d79484869c283b73ca5a38d18d2833d705cfafb7d51cdbd211b3aead",
+      "revision": 1
+    },
+    {
+      "path": "babylon-proof/index.html",
+      "bytes": 10107,
+      "sha256": "017f1cb5d81ca00a8564733e9e2bac9f299333fb0e6ba1923afd1a5f280af8af",
+      "revision": 1
+    },
+    {
+      "path": "manifest.json",
+      "bytes": 67096,
+      "sha256": "3e9c40fe3803df20bef350da6935a83c4b5d672acd7d1e4ebaf3e128e6a799df",
+      "revision": 1
+    }
+  ],
+  "requests_for_valley": [
+    {
+      "area": "face_rig",
+      "reason": "Support per-base face.head_roll_deg rotation on the face group transform so upright reusable face layers align with naturally tilted poses (e.g. pose-061 head_roll_deg=9.09) without per-base hand nudging.",
+      "proposed_change": "Rotate the face layer container around (face.cx, face.cy) by -face.head_roll_deg (in Babylon Z rotation, -9.09 deg matches screen CW tilt)."
+    },
+    {
+      "area": "babylon_runtime",
+      "reason": "Prevent double-alpha darkening and horizontal mirroring observed during live browser proof.",
+      "proposed_change": "Use left-handed orthographic camera at z=-50 looking at origin; set BABYLON.RenderingManager.MAX_RENDERINGGROUPS=8; use disableLighting=true with diffuseTexture+emissiveTexture, emissiveColor=White, diffuseColor=Black, useAlphaFromDiffuseTexture=true, and DO NOT bind opacityTexture to RGBA WebP textures."
+    }
+  ],
+  "questions_for_matt": [
+    "Once image-generator quota resets (~3h14m), do you want Track B casual+business master plates generated first before the remaining 19 Track A bases and 20 remaining face layers?",
+    "Should legacy tighter-crop casual poses (001/006/008/010/011 without bare midriff/red belly heart) stay excluded from Track A as kept here, or do you want a separate bust-tight compatibility variant?"
+  ],
+  "blockers": [
+    "image-generator HTTP 429 RESOURCE_EXHAUSTED ('You have exhausted your capacity on this model. Your quota will reset after 3h14m34s.')"
+  ],
+  "resume_queue_ref": "manifest.json#resume_queue",
+  "next_node": "Resume after image-generator quota reset starting with Priority 1 (Track B master plates + hand sheet), then Priority 2 (remaining 20 face layers), then Priority 3+4 (remaining 19 Track A bases + 5 blocked-5 bonus attempts).",
+  "push": "held - nothing committed or pushed"
+}

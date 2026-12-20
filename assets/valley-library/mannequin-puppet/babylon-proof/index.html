@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Valley Puppet — Babylon.js Proof (Partial Live Face Rig)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; background: #14151a; color: #eef1f7; font-family: system-ui, -apple-system, sans-serif; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  #stage { position: relative; width: 512px; height: 512px; background: radial-gradient(circle at 50% 40%, #242632, #121318); border: 1px solid #2e3242; border-radius: 12px; overflow: hidden; }
+  canvas { width: 512px; height: 512px; display: block; outline: none; }
+  #hud { position: absolute; top: 8px; left: 8px; right: 8px; display: flex; justify-content: space-between; font-size: 11px; color: #b9c4dc; background: rgba(12,13,18,0.72); padding: 5px 8px; border-radius: 6px; pointer-events: none; }
+  #hud .ok { color: #5ef2a5; font-weight: 600; }
+  #state { margin-top: 8px; font-size: 12px; color: #96a2bc; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="renderCanvas" width="512" height="512"></canvas>
+  <div id="hud">
+    <span id="status">Loading babylon-scene.json...</span>
+    <span id="fps" class="ok">-- fps</span>
+  </div>
+</div>
+<div id="state">Mode: Partial Live Face Rig Proof (pose-061 + 23 extracted face layers)</div>
+
+<script src="https://cdn.babylonjs.com/babylon.js"></script>
+<script>
+(async function () {
+  const params = new URLSearchParams(location.search);
+  const freezeT = params.has("t") ? parseFloat(params.get("t")) : null;
+  if (params.get("hud") === "0") {
+    document.getElementById("hud").style.display = "none";
+    document.getElementById("state").style.display = "none";
+  }
+  const statusEl = document.getElementById("status");
+  const fpsEl = document.getElementById("fps");
+
+  const canvas = document.getElementById("renderCanvas");
+  const engine = new BABYLON.Engine(canvas, true, { preserveDrawingBuffer: true, stencil: false, alpha: true });
+  BABYLON.RenderingManager.MAX_RENDERINGGROUPS = 8;
+
+  const scene = new BABYLON.Scene(engine);
+  scene.clearColor = new BABYLON.Color4(0, 0, 0, 0);
+  scene.imageProcessingConfiguration.toneMappingEnabled = false;
+  scene.imageProcessingConfiguration.contrast = 1.0;
+  scene.imageProcessingConfiguration.exposure = 1.0;
+
+  const specRes = await fetch("../babylon-scene.json");
+  const spec = await specRes.json();
+
+  const cam = new BABYLON.FreeCamera("valley_cam", new BABYLON.Vector3(0, 0, spec.camera.position[2]), scene);
+  cam.mode = BABYLON.Camera.ORTHOGRAPHIC_CAMERA;
+  cam.setTarget(BABYLON.Vector3.Zero());
+  cam.orthoLeft = spec.camera.left;
+  cam.orthoRight = spec.camera.right;
+  cam.orthoTop = spec.camera.top;
+  cam.orthoBottom = spec.camera.bottom;
+  cam.minZ = -100;
+  cam.maxZ = 200;
+
+  function makeUnlitPlane(name, texUrl, w, h, rgId, alphaIdx) {
+    const mesh = BABYLON.MeshBuilder.CreatePlane(name, { width: w, height: h }, scene);
+    const mat = new BABYLON.StandardMaterial(name + "_mat", scene);
+    const tex = new BABYLON.Texture(texUrl, scene, true, true, BABYLON.Texture.TRILINEAR_SAMPLINGMODE);
+    tex.hasAlpha = true;
+    mat.diffuseTexture = tex;
+    mat.emissiveTexture = tex;
+    mat.diffuseColor = BABYLON.Color3.Black();
+    mat.specularColor = BABYLON.Color3.Black();
+    mat.emissiveColor = BABYLON.Color3.White();
+    mat.useAlphaFromDiffuseTexture = true;
+    mat.disableLighting = true;
+    mat.backFaceCulling = false;
+    mat.alphaMode = BABYLON.Engine.ALPHA_COMBINE;
+    mat.transparencyMode = BABYLON.Material.MATERIAL_ALPHABLEND;
+    mesh.material = mat;
+    mesh.renderingGroupId = rgId;
+    mesh.alphaIndex = alphaIdx;
+    return { mesh, mat, tex };
+  }
+
+  const texCache = new Map();
+  function getTexture(relPath) {
+    const url = "../" + relPath;
+    if (!texCache.has(url)) {
+      const t = new BABYLON.Texture(url, scene, true, true, BABYLON.Texture.TRILINEAR_SAMPLINGMODE);
+      t.hasAlpha = true;
+      texCache.set(url, t);
+    }
+    return texCache.get(url);
+  }
+
+  function applySwappableTexture(planeRec, relPath, box, parentPivotWorld) {
+    const t = getTexture(relPath);
+    planeRec.mat.diffuseTexture = t;
+    planeRec.mat.emissiveTexture = t;
+    const cx = box[0] + box[2] / 2 - 256;
+    const cy = 256 - (box[1] + box[3] / 2);
+    planeRec.mesh.position.x = cx - parentPivotWorld[0];
+    planeRec.mesh.position.y = cy - parentPivotWorld[1];
+    planeRec.mesh.scaling.x = box[2] / planeRec.baseW;
+    planeRec.mesh.scaling.y = box[3] / planeRec.baseH;
+  }
+
+  const nodes = {};
+  const planes = {};
+  const headWorld = spec.nodes.find(n => n.name === "valley_head-base").rest_position;
+
+  // Build TransformNode hierarchy
+  const rootNode = new BABYLON.TransformNode("valley_root", scene);
+  nodes["valley_root"] = rootNode;
+
+  const headPivot = new BABYLON.TransformNode("valley_head-base", scene);
+  headPivot.parent = rootNode;
+  headPivot.position.set(headWorld[0], headWorld[1], 0);
+  nodes["valley_head-base"] = headPivot;
+
+  // Base blank mannequin plane centered at canvas origin inside headPivot
+  const baseSpec = spec.nodes.find(n => n.name === "valley_head-base");
+  const basePlane = makeUnlitPlane("valley_base_mesh", "../" + baseSpec.texture, 512, 512, baseSpec.renderingGroupId, baseSpec.alphaIndex);
+  basePlane.mesh.parent = headPivot;
+  basePlane.mesh.position.set(-headWorld[0], -headWorld[1], 0);
+  planes["base"] = basePlane;
+
+  // Face group rotates cleanly by pose-061 measured head_roll_deg
+  const faceGroup = new BABYLON.TransformNode("valley_face_group", scene);
+  faceGroup.parent = headPivot;
+  faceGroup.rotation.z = BABYLON.Tools.ToRadians(spec.face_group_roll_deg || 0);
+
+  // Build the 5 face nodes + blush twin
+  const faceSpecs = {};
+  for (const n of spec.nodes) {
+    if (n.type !== "face_plane") continue;
+    faceSpecs[n.name] = n;
+    const p = makeUnlitPlane(n.name, "../" + n.texture, n.box[2], n.box[3], n.renderingGroupId, n.alphaIndex);
+    p.baseW = n.box[2];
+    p.baseH = n.box[3];
+    p.mesh.parent = faceGroup;
+    p.mesh.position.set(n.rest_position[0], n.rest_position[1], 0);
+    planes[n.name] = p;
+  }
+  // Right blush companion (uses real extra-blush-right.webp)
+  const brInfo = faceSpecs["valley_face_blush"].swappable_textures["blush-right"];
+  const blushR = makeUnlitPlane("valley_face_blush_right", "../" + brInfo.file, brInfo.box[2], brInfo.box[3], 4, 52);
+  blushR.baseW = brInfo.box[2]; blushR.baseH = brInfo.box[3];
+  blushR.mesh.parent = faceGroup;
+  blushR.mesh.position.set((brInfo.box[0] + brInfo.box[2]/2 - 256) - headWorld[0], (256 - (brInfo.box[1] + brInfo.box[3]/2)) - headWorld[1], 0);
+
+  // Preload every swappable face texture so blink/viseme swaps are instantaneous
+  for (const n of spec.nodes) {
+    if (!n.swappable_textures) continue;
+    for (const info of Object.values(n.swappable_textures)) getTexture(info.file);
+  }
+
+  function setFace(nodeName, key) {
+    const ns = faceSpecs[nodeName];
+    const info = ns && ns.swappable_textures && ns.swappable_textures[key];
+    if (!info) return;
+    applySwappableTexture(planes[nodeName], info.file, info.box, headWorld);
+  }
+
+  // Deterministic 10-second loop
+  function applyTime(tSec) {
+    const t = ((tSec % 10.0) + 10.0) % 10.0;
+
+    // Breathing bob + gentle pan & head tilt (living-motion proof)
+    const breathY = Math.sin(t * Math.PI * 2 / 3.333) * 3.2;
+    const panX = Math.sin(t * Math.PI * 2 / 10.0) * 4.5;
+    const tiltDeg = Math.sin(t * Math.PI * 2 / 5.0) * 1.6;
+    const breathScale = 1.0 + Math.sin(t * Math.PI * 2 / 3.333) * 0.008;
+
+    rootNode.position.set(panX, breathY, 0);
+    rootNode.scaling.set(breathScale, breathScale, 1.0);
+    headPivot.rotation.z = BABYLON.Tools.ToRadians(tiltDeg);
+
+    // Eyes: blink cleanly at t=[1.9, 2.25], playful wink at t=[7.2, 8.2]
+    if (t >= 1.9 && t <= 2.25) {
+      setFace("valley_face_eyes", "blink");
+      statusEl.textContent = "t=" + t.toFixed(1) + "s | blink";
+    } else if (t >= 7.2 && t <= 8.2) {
+      setFace("valley_face_eyes", "wink-left");
+      statusEl.textContent = "t=" + t.toFixed(1) + "s | wink-left";
+    } else {
+      setFace("valley_face_eyes", "open");
+      statusEl.textContent = "t=" + t.toFixed(1) + "s | open";
+    }
+
+    // Brows expression change
+    if (t >= 3.5 && t < 6.0) setFace("valley_face_brows", "raised");
+    else if (t >= 6.0 && t < 8.5) setFace("valley_face_brows", "soft");
+    else setFace("valley_face_brows", "neutral");
+
+    // Mouth viseme cycle
+    if (t < 1.2) setFace("valley_face_mouth", "rest");
+    else if (t < 2.6) setFace("valley_face_mouth", "soft-smile");
+    else if (t < 3.6) setFace("valley_face_mouth", "slight");
+    else if (t < 4.7) setFace("valley_face_mouth", "ah");
+    else if (t < 5.7) setFace("valley_face_mouth", "ee");
+    else if (t < 6.8) setFace("valley_face_mouth", "slight");
+    else if (t < 8.4) setFace("valley_face_mouth", "grin");
+    else setFace("valley_face_mouth", "smirk");
+
+    // Blush softly fades in during talking/grinning
+    const blushA = (t >= 3.0 && t <= 8.6) ? 1.0 : 0.35;
+    planes["valley_face_blush"].mesh.visibility = blushA;
+    blushR.mesh.visibility = blushA;
+  }
+
+  let startMs = performance.now();
+  let frameCount = 0;
+  let lastFpsMs = startMs;
+  window.__VALLEY_PROOF_READY = false;
+  window.__VALLEY_FPS = 0;
+
+  scene.executeWhenReady(() => {
+    window.__VALLEY_PROOF_READY = true;
+    if (freezeT !== null) applyTime(freezeT);
+  });
+
+  engine.runRenderLoop(() => {
+    const now = performance.now();
+    const t = freezeT !== null ? freezeT : (now - startMs) / 1000.0;
+    applyTime(t);
+    scene.render();
+    frameCount++;
+    if (now - lastFpsMs >= 500) {
+      const fps = Math.round((frameCount * 1000) / (now - lastFpsMs));
+      window.__VALLEY_FPS = fps;
+      fpsEl.textContent = fps + " fps | " + spec.performance_budget.live_draw_calls + " draw calls";
+      frameCount = 0;
+      lastFpsMs = now;
+    }
+  });
+
+  window.addEventListener("resize", () => engine.resize());
+})();
+</script>
+</body>
+</html>

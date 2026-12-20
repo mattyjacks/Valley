@@ -1,0 +1,2816 @@
+{
+  "schema_version": "1.0.0",
+  "pack_id": "valley-mannequin-puppet",
+  "mode": "partial_quota_paused_live_face_rig",
+  "status_note": "Live runnable Babylon.js scene for pose-061 blank mannequin + 23 extracted face layers. Track B 96-part puppet blueprint included below awaiting post-quota master plates.",
+  "canvas": {
+    "width": 512,
+    "height": 512,
+    "coordinate_space": "512x512, origin top-left, x right, y down",
+    "babylon_mapping": "world_x = canvas_x - 256, world_y = 256 - canvas_y, +Z toward viewer"
+  },
+  "camera": {
+    "type": "orthographic",
+    "handedness": "left-handed (Babylon.js default; +Z away from camera so +X is viewer-right)",
+    "position": [
+      0,
+      0,
+      -50
+    ],
+    "target": [
+      0,
+      0,
+      0
+    ],
+    "left": -256,
+    "right": 256,
+    "top": 256,
+    "bottom": -256,
+    "near": -100,
+    "far": 100,
+    "clear_color_rgba": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "lighting": {
+    "lights_required": false,
+    "unlit_all_materials": true,
+    "note": "All plane materials use disableLighting=true with diffuseTexture+emissiveTexture (NO opacityTexture so RGBA alpha is not squared), emissiveColor=(1,1,1), useAlphaFromDiffuseTexture=true."
+  },
+  "rendering_groups": {
+    "max_rendering_groups": 8,
+    "babylon_setup": "BABYLON.RenderingManager.MAX_RENDERINGGROUPS = 8;",
+    "bands": [
+      {
+        "renderingGroupId": 0,
+        "name": "hair_back",
+        "z_range": [
+          0,
+          15
+        ]
+      },
+      {
+        "renderingGroupId": 1,
+        "name": "torso_and_behind_arms",
+        "z_range": [
+          16,
+          35
+        ]
+      },
+      {
+        "renderingGroupId": 2,
+        "name": "neck_and_collar",
+        "z_range": [
+          36,
+          43
+        ]
+      },
+      {
+        "renderingGroupId": 3,
+        "name": "head_and_blank_face",
+        "z_range": [
+          44,
+          51
+        ]
+      },
+      {
+        "renderingGroupId": 4,
+        "name": "face_layers",
+        "z_range": [
+          52,
+          61
+        ]
+      },
+      {
+        "renderingGroupId": 5,
+        "name": "hair_front_and_headset",
+        "z_range": [
+          62,
+          75
+        ]
+      },
+      {
+        "renderingGroupId": 6,
+        "name": "hands_front_and_overlays",
+        "z_range": [
+          76,
+          95
+        ]
+      }
+    ]
+  },
+  "nodes": [
+    {
+      "name": "valley_root",
+      "type": "transform",
+      "parent": null,
+      "rest_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rest_rotation_deg": 0.0,
+      "rest_scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "valley_head-base",
+      "type": "mesh_plane",
+      "parent": "valley_root",
+      "part_id": "head-base",
+      "mode_note": "Partial quota-paused mode: carries blank mannequin base pose-061 until Track B master plates are generated.",
+      "texture": "track-a-bases/pose-061-business-pointing-viewer.webp",
+      "box": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "pivot_px": [
+        251,
+        127
+      ],
+      "pivot_uv": [
+        0.4902,
+        0.752
+      ],
+      "rest_position": [
+        -5.0,
+        129.0,
+        0.0
+      ],
+      "mesh_offset_from_pivot": [
+        5.0,
+        -129.0,
+        0.0
+      ],
+      "rest_rotation_deg": 0.0,
+      "face_group_roll_deg": -9.09,
+      "rest_scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "z": 46,
+      "renderingGroupId": 3,
+      "alphaIndex": 46,
+      "unlit": true,
+      "morphable": true,
+      "visible_default": true
+    },
+    {
+      "name": "valley_face_blush",
+      "type": "face_plane",
+      "parent": "valley_head-base",
+      "texture": "face/extra-blush-left.webp",
+      "default_state": "extra-blush-left",
+      "box": [
+        194,
+        126,
+        54,
+        34
+      ],
+      "pivot_px": [
+        221,
+        143
+      ],
+      "pivot_uv": [
+        0.5,
+        0.5
+      ],
+      "rest_position": [
+        -30.0,
+        -16.0,
+        0.0
+      ],
+      "rest_rotation_deg": 0.0,
+      "rest_scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "z": 52,
+      "renderingGroupId": 4,
+      "alphaIndex": 52,
+      "unlit": true,
+      "morphable": false,
+      "visible_default": true,
+      "swappable_textures": {
+        "blush-left": {
+          "file": "face/extra-blush-left.webp",
+          "box": [
+            194,
+            126,
+            54,
+            34
+          ],
+          "anchor": [
+            221,
+            143
+          ],
+          "size": [
+            54,
+            34
+          ],
+          "optional": true
+        },
+        "blush-right": {
+          "file": "face/extra-blush-right.webp",
+          "box": [
+            254,
+            126,
+            54,
+            34
+          ],
+          "anchor": [
+            281,
+            143
+          ],
+          "size": [
+            54,
+            34
+          ],
+          "optional": true
+        }
+      }
+    },
+    {
+      "name": "valley_face_nose",
+      "type": "face_plane",
+      "parent": "valley_head-base",
+      "texture": "face/nose-neutral.webp",
+      "default_state": "nose-neutral",
+      "box": [
+        240,
+        141,
+        20,
+        15
+      ],
+      "pivot_px": [
+        251,
+        148
+      ],
+      "pivot_uv": [
+        0.55,
+        0.5333
+      ],
+      "rest_position": [
+        -1.0,
+        -21.5,
+        0.0
+      ],
+      "rest_rotation_deg": 0.0,
+      "rest_scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "z": 54,
+      "renderingGroupId": 4,
+      "alphaIndex": 54,
+      "unlit": true,
+      "morphable": false,
+      "visible_default": true,
+      "swappable_textures": {
+        "neutral": {
+          "file": "face/nose-neutral.webp",
+          "box": [
+            240,
+            141,
+            20,
+            15
+          ],
+          "anchor": [
+            251,
+            148
+          ],
+          "size": [
+            20,
+            15
+          ],
+          "optional": false
+        }
+      }
+    },
+    {
+      "name": "valley_face_eyes",
+      "type": "face_plane",
+      "parent": "valley_head-base",
+      "texture": "face/eyes-open.webp",
+      "default_state": "eyes-open",
+      "box": [
+        209,
+        111,
+        85,
+        21
+      ],
+      "pivot_px": [
+        251,
+        122
+      ],
+      "pivot_uv": [
+        0.4941,
+        0.4762
+      ],
+      "rest_position": [
+        0.5,
+        5.5,
+        0.0
+      ],
+      "rest_rotation_deg": 0.0,
+      "rest_scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "z": 56,
+      "renderingGroupId": 4,
+      "alphaIndex": 56,
+      "unlit": true,
+      "morphable": false,
+      "visible_default": true,
+      "swappable_textures": {
+        "open": {
+          "file": "face/eyes-open.webp",
+          "box": [
+            209,
+            111,
+            85,
+            21
+          ],
+          "anchor": [
+            251,
+            122
+          ],
+          "size": [
+            85,
+            21
+          ],
+          "optional": false
+        },
+        "half-lid": {
+          "file": "face/eyes-half-lid.webp",
+          "box": [
+            214,
+            116,
+            75,
+            15
+          ],
+          "anchor": [
+            251,
+            123
+          ],
+          "size": [
+            75,
+            15
+          ],
+          "optional": false
+        },
+        "blink": {
+          "file": "face/eyes-blink.webp",
+          "box": [
+            204,
+            105,
+            96,
+            32
+          ],
+          "anchor": [
+            251,
+            122
+          ],
+          "size": [
+            96,
+            32
+          ],
+          "optional": false
+        },
+        "wink-left": {
+          "file": "face/eyes-wink-left.webp",
+          "box": [
+            204,
+            105,
+            90,
+            32
+          ],
+          "anchor": [
+            251,
+            122
+          ],
+          "size": [
+            90,
+            32
+          ],
+          "optional": false
+        },
+        "wink-right": {
+          "file": "face/eyes-wink-right.webp",
+          "box": [
+            209,
+            105,
+            91,
+            32
+          ],
+          "anchor": [
+            251,
+            122
+          ],
+          "size": [
+            91,
+            32
+          ],
+          "optional": false
+        },
+        "sclera-open": {
+          "file": "face/eyes-sclera-open.webp",
+          "box": [
+            209,
+            111,
+            85,
+            21
+          ],
+          "anchor": [
+            251,
+            122
+          ],
+          "size": [
+            85,
+            21
+          ],
+          "optional": false
+        },
+        "iris-left": {
+          "file": "face/eyes-iris-left.webp",
+          "box": [
+            220,
+            119,
+            15,
+            11
+          ],
+          "anchor": [
+            226,
+            122
+          ],
+          "size": [
+            15,
+            11
+          ],
+          "optional": false
+        },
+        "iris-right": {
+          "file": "face/eyes-iris-right.webp",
+          "box": [
+            264,
+            119,
+            16,
+            11
+          ],
+          "anchor": [
+            276,
+            122
+          ],
+          "size": [
+            16,
+            11
+          ],
+          "optional": false
+        },
+        "eye-shine": {
+          "file": "face/extra-eye-shine.webp",
+          "box": [
+            223,
+            120,
+            53,
+            8
+          ],
+          "anchor": [
+            251,
+            122
+          ],
+          "size": [
+            53,
+            8
+          ],
+          "optional": true
+        }
+      }
+    },
+    {
+      "name": "valley_face_brows",
+      "type": "face_plane",
+      "parent": "valley_head-base",
+      "texture": "face/brows-neutral.webp",
+      "default_state": "brows-neutral",
+      "box": [
+        212,
+        98,
+        79,
+        11
+      ],
+      "pivot_px": [
+        251,
+        103
+      ],
+      "pivot_uv": [
+        0.4937,
+        0.5455
+      ],
+      "rest_position": [
+        0.5,
+        23.5,
+        0.0
+      ],
+      "rest_rotation_deg": 0.0,
+      "rest_scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "z": 58,
+      "renderingGroupId": 4,
+      "alphaIndex": 58,
+      "unlit": true,
+      "morphable": false,
+      "visible_default": true,
+      "swappable_textures": {
+        "neutral": {
+          "file": "face/brows-neutral.webp",
+          "box": [
+            212,
+            98,
+            79,
+            11
+          ],
+          "anchor": [
+            251,
+            103
+          ],
+          "size": [
+            79,
+            11
+          ],
+          "optional": false
+        },
+        "soft": {
+          "file": "face/brows-soft.webp",
+          "box": [
+            211,
+            98,
+            79,
+            12
+          ],
+          "anchor": [
+            251,
+            104
+          ],
+          "size": [
+            79,
+            12
+          ],
+          "optional": false
+        },
+        "raised": {
+          "file": "face/brows-raised.webp",
+          "box": [
+            210,
+            95,
+            82,
+            13
+          ],
+          "anchor": [
+            251,
+            100
+          ],
+          "size": [
+            82,
+            13
+          ],
+          "optional": false
+        },
+        "focused": {
+          "file": "face/brows-focused.webp",
+          "box": [
+            216,
+            101,
+            70,
+            8
+          ],
+          "anchor": [
+            251,
+            105
+          ],
+          "size": [
+            70,
+            8
+          ],
+          "optional": false
+        }
+      }
+    },
+    {
+      "name": "valley_face_mouth",
+      "type": "face_plane",
+      "parent": "valley_head-base",
+      "texture": "face/mouth-viseme-rest.webp",
+      "default_state": "mouth-viseme-rest",
+      "box": [
+        230,
+        157,
+        39,
+        16
+      ],
+      "pivot_px": [
+        251,
+        165
+      ],
+      "pivot_uv": [
+        0.5385,
+        0.5
+      ],
+      "rest_position": [
+        -1.5,
+        -38.0,
+        0.0
+      ],
+      "rest_rotation_deg": 0.0,
+      "rest_scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "z": 60,
+      "renderingGroupId": 4,
+      "alphaIndex": 60,
+      "unlit": true,
+      "morphable": false,
+      "visible_default": true,
+      "swappable_textures": {
+        "rest": {
+          "file": "face/mouth-viseme-rest.webp",
+          "box": [
+            230,
+            157,
+            39,
+            16
+          ],
+          "anchor": [
+            251,
+            165
+          ],
+          "size": [
+            39,
+            16
+          ],
+          "optional": false
+        },
+        "slight": {
+          "file": "face/mouth-viseme-slight.webp",
+          "box": [
+            232,
+            159,
+            39,
+            13
+          ],
+          "anchor": [
+            251,
+            165
+          ],
+          "size": [
+            39,
+            13
+          ],
+          "optional": false
+        },
+        "ah": {
+          "file": "face/mouth-viseme-ah.webp",
+          "box": [
+            232,
+            154,
+            40,
+            22
+          ],
+          "anchor": [
+            251,
+            165
+          ],
+          "size": [
+            40,
+            22
+          ],
+          "optional": false
+        },
+        "ee": {
+          "file": "face/mouth-viseme-ee.webp",
+          "box": [
+            231,
+            157,
+            40,
+            18
+          ],
+          "anchor": [
+            251,
+            165
+          ],
+          "size": [
+            40,
+            18
+          ],
+          "optional": false
+        },
+        "grin": {
+          "file": "face/mouth-expr-grin.webp",
+          "box": [
+            229,
+            156,
+            44,
+            18
+          ],
+          "anchor": [
+            251,
+            165
+          ],
+          "size": [
+            44,
+            18
+          ],
+          "optional": false
+        },
+        "soft-smile": {
+          "file": "face/mouth-expr-soft-smile.webp",
+          "box": [
+            231,
+            156,
+            40,
+            19
+          ],
+          "anchor": [
+            251,
+            165
+          ],
+          "size": [
+            40,
+            19
+          ],
+          "optional": false
+        },
+        "smirk": {
+          "file": "face/mouth-expr-smirk.webp",
+          "box": [
+            231,
+            158,
+            40,
+            14
+          ],
+          "anchor": [
+            251,
+            165
+          ],
+          "size": [
+            40,
+            14
+          ],
+          "optional": false
+        }
+      }
+    }
+  ],
+  "face_group_roll_deg": -9.09,
+  "face_layers_total": 23,
+  "live_node_count": 7,
+  "planned_track_b_blueprint_count": 96,
+  "planned_track_b_blueprint": [
+    {
+      "node_name": "valley_hair-back",
+      "part_id": "hair-back",
+      "group": "hair",
+      "parent": "valley_head-base",
+      "expected_texture": "track-b-parts/hair/hair-back.webp",
+      "z": 10,
+      "alt_z": null,
+      "renderingGroupId": 0,
+      "alphaIndex": 10,
+      "outfit": "casual",
+      "visible_default": true,
+      "underlap_px": 14,
+      "joint_limits_deg": [
+        -12,
+        12
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_hair-front-left",
+      "part_id": "hair-front-left",
+      "group": "hair",
+      "parent": "valley_head-base",
+      "expected_texture": "track-b-parts/hair/hair-front-left.webp",
+      "z": 62,
+      "alt_z": null,
+      "renderingGroupId": 5,
+      "alphaIndex": 62,
+      "outfit": "casual",
+      "visible_default": true,
+      "underlap_px": 12,
+      "joint_limits_deg": [
+        -18,
+        18
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_hair-front-right",
+      "part_id": "hair-front-right",
+      "group": "hair",
+      "parent": "valley_head-base",
+      "expected_texture": "track-b-parts/hair/hair-front-right.webp",
+      "z": 62,
+      "alt_z": null,
+      "renderingGroupId": 5,
+      "alphaIndex": 62,
+      "outfit": "casual",
+      "visible_default": true,
+      "underlap_px": 12,
+      "joint_limits_deg": [
+        -18,
+        18
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_hair-tips-left",
+      "part_id": "hair-tips-left",
+      "group": "hair",
+      "parent": "valley_hair-front-left",
+      "expected_texture": "track-b-parts/hair/hair-tips-left.webp",
+      "z": 64,
+      "alt_z": null,
+      "renderingGroupId": 5,
+      "alphaIndex": 64,
+      "outfit": "casual",
+      "visible_default": true,
+      "underlap_px": 10,
+      "joint_limits_deg": [
+        -25,
+        25
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_hair-tips-right",
+      "part_id": "hair-tips-right",
+      "group": "hair",
+      "parent": "valley_hair-front-right",
+      "expected_texture": "track-b-parts/hair/hair-tips-right.webp",
+      "z": 64,
+      "alt_z": null,
+      "renderingGroupId": 5,
+      "alphaIndex": 64,
+      "outfit": "casual",
+      "visible_default": true,
+      "underlap_px": 10,
+      "joint_limits_deg": [
+        -25,
+        25
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_hair-fringe",
+      "part_id": "hair-fringe",
+      "group": "hair",
+      "parent": "valley_head-base",
+      "expected_texture": "track-b-parts/hair/hair-fringe.webp",
+      "z": 66,
+      "alt_z": null,
+      "renderingGroupId": 5,
+      "alphaIndex": 66,
+      "outfit": "casual",
+      "visible_default": true,
+      "underlap_px": 10,
+      "joint_limits_deg": [
+        -8,
+        8
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_shadow-hair-shoulder",
+      "part_id": "shadow-hair-shoulder",
+      "group": "head",
+      "parent": "valley_torso-chest",
+      "expected_texture": "track-b-parts/head/shadow-hair-shoulder.webp",
+      "z": 33,
+      "alt_z": null,
+      "renderingGroupId": 1,
+      "alphaIndex": 33,
+      "outfit": "casual",
+      "visible_default": true,
+      "underlap_px": 8,
+      "joint_limits_deg": [
+        0,
+        0
+      ],
+      "morphable": false,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_shadow-arm-torso",
+      "part_id": "shadow-arm-torso",
+      "group": "head",
+      "parent": "valley_torso-chest",
+      "expected_texture": "track-b-parts/head/shadow-arm-torso.webp",
+      "z": 34,
+      "alt_z": null,
+      "renderingGroupId": 1,
+      "alphaIndex": 34,
+      "outfit": "casual",
+      "visible_default": true,
+      "underlap_px": 8,
+      "joint_limits_deg": [
+        0,
+        0
+      ],
+      "morphable": false,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_head-neck",
+      "part_id": "head-neck",
+      "group": "head",
+      "parent": "valley_torso-chest",
+      "expected_texture": "track-b-parts/head/head-neck.webp",
+      "z": 36,
+      "alt_z": null,
+      "renderingGroupId": 2,
+      "alphaIndex": 36,
+      "outfit": "casual",
+      "visible_default": true,
+      "underlap_px": 14,
+      "joint_limits_deg": [
+        -18,
+        18
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_head-jaw-shadow",
+      "part_id": "head-jaw-shadow",
+      "group": "head",
+      "parent": "valley_head-neck",
+      "expected_texture": "track-b-parts/head/head-jaw-shadow.webp",
+      "z": 37,
+      "alt_z": null,
+      "renderingGroupId": 2,
+      "alphaIndex": 37,
+      "outfit": "casual",
+      "visible_default": true,
+      "underlap_px": 8,
+      "joint_limits_deg": [
+        0,
+        0
+      ],
+      "morphable": false,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_head-collar-back",
+      "part_id": "head-collar-back",
+      "group": "head",
+      "parent": "valley_head-neck",
+      "expected_texture": "track-b-parts/head/head-collar-back.webp",
+      "z": 38,
+      "alt_z": null,
+      "renderingGroupId": 2,
+      "alphaIndex": 38,
+      "outfit": "casual",
+      "visible_default": true,
+      "underlap_px": 10,
+      "joint_limits_deg": [
+        -5,
+        5
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_head-collar-front",
+      "part_id": "head-collar-front",
+      "group": "head",
+      "parent": "valley_head-neck",
+      "expected_texture": "track-b-parts/head/head-collar-front.webp",
+      "z": 40,
+      "alt_z": null,
+      "renderingGroupId": 2,
+      "alphaIndex": 40,
+      "outfit": "casual",
+      "visible_default": true,
+      "underlap_px": 10,
+      "joint_limits_deg": [
+        -5,
+        5
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_head-collar-buckle",
+      "part_id": "head-collar-buckle",
+      "group": "head",
+      "parent": "valley_head-collar-front",
+      "expected_texture": "track-b-parts/head/head-collar-buckle.webp",
+      "z": 42,
+      "alt_z": null,
+      "renderingGroupId": 2,
+      "alphaIndex": 42,
+      "outfit": "casual",
+      "visible_default": true,
+      "underlap_px": 6,
+      "joint_limits_deg": [
+        0,
+        0
+      ],
+      "morphable": false,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_head-ear-left",
+      "part_id": "head-ear-left",
+      "group": "head",
+      "parent": "valley_head-base",
+      "expected_texture": "track-b-parts/head/head-ear-left.webp",
+      "z": 44,
+      "alt_z": null,
+      "renderingGroupId": 3,
+      "alphaIndex": 44,
+      "outfit": "casual",
+      "visible_default": true,
+      "underlap_px": 8,
+      "joint_limits_deg": [
+        0,
+        0
+      ],
+      "morphable": false,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_head-ear-right",
+      "part_id": "head-ear-right",
+      "group": "head",
+      "parent": "valley_head-base",
+      "expected_texture": "track-b-parts/head/head-ear-right.webp",
+      "z": 44,
+      "alt_z": null,
+      "renderingGroupId": 3,
+      "alphaIndex": 44,
+      "outfit": "casual",
+      "visible_default": true,
+      "underlap_px": 8,
+      "joint_limits_deg": [
+        0,
+        0
+      ],
+      "morphable": false,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_head-base",
+      "part_id": "head-base",
+      "group": "head",
+      "parent": "valley_head-neck",
+      "expected_texture": "track-b-parts/head/head-base.webp",
+      "z": 46,
+      "alt_z": null,
+      "renderingGroupId": 3,
+      "alphaIndex": 46,
+      "outfit": "casual",
+      "visible_default": true,
+      "underlap_px": 12,
+      "joint_limits_deg": [
+        -22,
+        22
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_shadow-hand-overlay",
+      "part_id": "shadow-hand-overlay",
+      "group": "head",
+      "parent": "valley_torso-chest",
+      "expected_texture": "track-b-parts/head/shadow-hand-overlay.webp",
+      "z": 76,
+      "alt_z": null,
+      "renderingGroupId": 6,
+      "alphaIndex": 76,
+      "outfit": "casual",
+      "visible_default": true,
+      "underlap_px": 6,
+      "joint_limits_deg": [
+        0,
+        0
+      ],
+      "morphable": false,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_headset-band",
+      "part_id": "headset-band",
+      "group": "headset",
+      "parent": "valley_head-base",
+      "expected_texture": "track-b-parts/headset/headset-band.webp",
+      "z": 48,
+      "alt_z": null,
+      "renderingGroupId": 3,
+      "alphaIndex": 48,
+      "outfit": "casual",
+      "visible_default": true,
+      "underlap_px": 10,
+      "joint_limits_deg": [
+        0,
+        0
+      ],
+      "morphable": false,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_headset-cup-left",
+      "part_id": "headset-cup-left",
+      "group": "headset",
+      "parent": "valley_head-base",
+      "expected_texture": "track-b-parts/headset/headset-cup-left.webp",
+      "z": 68,
+      "alt_z": null,
+      "renderingGroupId": 5,
+      "alphaIndex": 68,
+      "outfit": "casual",
+      "visible_default": true,
+      "underlap_px": 10,
+      "joint_limits_deg": [
+        0,
+        0
+      ],
+      "morphable": false,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_headset-cup-right",
+      "part_id": "headset-cup-right",
+      "group": "headset",
+      "parent": "valley_head-base",
+      "expected_texture": "track-b-parts/headset/headset-cup-right.webp",
+      "z": 68,
+      "alt_z": null,
+      "renderingGroupId": 5,
+      "alphaIndex": 68,
+      "outfit": "casual",
+      "visible_default": true,
+      "underlap_px": 10,
+      "joint_limits_deg": [
+        0,
+        0
+      ],
+      "morphable": false,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_headset-mic-boom",
+      "part_id": "headset-mic-boom",
+      "group": "headset",
+      "parent": "valley_headset-cup-right",
+      "expected_texture": "track-b-parts/headset/headset-mic-boom.webp",
+      "z": 70,
+      "alt_z": null,
+      "renderingGroupId": 5,
+      "alphaIndex": 70,
+      "outfit": "casual",
+      "visible_default": true,
+      "underlap_px": 8,
+      "joint_limits_deg": [
+        -12,
+        12
+      ],
+      "morphable": false,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_headset-mic-tip",
+      "part_id": "headset-mic-tip",
+      "group": "headset",
+      "parent": "valley_headset-mic-boom",
+      "expected_texture": "track-b-parts/headset/headset-mic-tip.webp",
+      "z": 72,
+      "alt_z": null,
+      "renderingGroupId": 5,
+      "alphaIndex": 72,
+      "outfit": "casual",
+      "visible_default": true,
+      "underlap_px": 6,
+      "joint_limits_deg": [
+        0,
+        0
+      ],
+      "morphable": false,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_torso-waistband",
+      "part_id": "torso-waistband",
+      "group": "torso",
+      "parent": "valley_root",
+      "expected_texture": "track-b-parts/torso/torso-waistband.webp",
+      "z": 24,
+      "alt_z": null,
+      "renderingGroupId": 1,
+      "alphaIndex": 24,
+      "outfit": "casual",
+      "visible_default": true,
+      "underlap_px": 12,
+      "joint_limits_deg": [
+        -8,
+        8
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_torso-belly",
+      "part_id": "torso-belly",
+      "group": "torso",
+      "parent": "valley_torso-waistband",
+      "expected_texture": "track-b-parts/torso/torso-belly.webp",
+      "z": 25,
+      "alt_z": null,
+      "renderingGroupId": 1,
+      "alphaIndex": 25,
+      "outfit": "casual",
+      "visible_default": true,
+      "underlap_px": 14,
+      "joint_limits_deg": [
+        -10,
+        10
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_torso-heart-tattoo",
+      "part_id": "torso-heart-tattoo",
+      "group": "torso",
+      "parent": "valley_torso-belly",
+      "expected_texture": "track-b-parts/torso/torso-heart-tattoo.webp",
+      "z": 26,
+      "alt_z": null,
+      "renderingGroupId": 1,
+      "alphaIndex": 26,
+      "outfit": "casual",
+      "visible_default": true,
+      "underlap_px": 0,
+      "joint_limits_deg": [
+        0,
+        0
+      ],
+      "morphable": false,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_torso-chest",
+      "part_id": "torso-chest",
+      "group": "torso",
+      "parent": "valley_torso-belly",
+      "expected_texture": "track-b-parts/torso/torso-chest.webp",
+      "z": 28,
+      "alt_z": null,
+      "renderingGroupId": 1,
+      "alphaIndex": 28,
+      "outfit": "casual",
+      "visible_default": true,
+      "underlap_px": 14,
+      "joint_limits_deg": [
+        -10,
+        10
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_torso-fishnet-chest",
+      "part_id": "torso-fishnet-chest",
+      "group": "torso",
+      "parent": "valley_torso-chest",
+      "expected_texture": "track-b-parts/torso/torso-fishnet-chest.webp",
+      "z": 30,
+      "alt_z": null,
+      "renderingGroupId": 1,
+      "alphaIndex": 30,
+      "outfit": "casual",
+      "visible_default": true,
+      "underlap_px": 10,
+      "joint_limits_deg": [
+        0,
+        0
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_torso-side-shadow",
+      "part_id": "torso-side-shadow",
+      "group": "torso",
+      "parent": "valley_torso-chest",
+      "expected_texture": "track-b-parts/torso/torso-side-shadow.webp",
+      "z": 31,
+      "alt_z": null,
+      "renderingGroupId": 1,
+      "alphaIndex": 31,
+      "outfit": "casual",
+      "visible_default": true,
+      "underlap_px": 8,
+      "joint_limits_deg": [
+        0,
+        0
+      ],
+      "morphable": false,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_torso-shoulder-left",
+      "part_id": "torso-shoulder-left",
+      "group": "torso",
+      "parent": "valley_torso-chest",
+      "expected_texture": "track-b-parts/torso/torso-shoulder-left.webp",
+      "z": 32,
+      "alt_z": null,
+      "renderingGroupId": 1,
+      "alphaIndex": 32,
+      "outfit": "casual",
+      "visible_default": true,
+      "underlap_px": 12,
+      "joint_limits_deg": [
+        -15,
+        15
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_torso-shoulder-right",
+      "part_id": "torso-shoulder-right",
+      "group": "torso",
+      "parent": "valley_torso-chest",
+      "expected_texture": "track-b-parts/torso/torso-shoulder-right.webp",
+      "z": 32,
+      "alt_z": null,
+      "renderingGroupId": 1,
+      "alphaIndex": 32,
+      "outfit": "casual",
+      "visible_default": true,
+      "underlap_px": 12,
+      "joint_limits_deg": [
+        -15,
+        15
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_business-jacket-waist",
+      "part_id": "business-jacket-waist",
+      "group": "business",
+      "parent": "valley_root",
+      "expected_texture": "track-b-parts/business/business-jacket-waist.webp",
+      "z": 24,
+      "alt_z": null,
+      "renderingGroupId": 1,
+      "alphaIndex": 24,
+      "outfit": "business",
+      "visible_default": false,
+      "underlap_px": 12,
+      "joint_limits_deg": [
+        -8,
+        8
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_business-tank-chest",
+      "part_id": "business-tank-chest",
+      "group": "business",
+      "parent": "valley_business-jacket-waist",
+      "expected_texture": "track-b-parts/business/business-tank-chest.webp",
+      "z": 27,
+      "alt_z": null,
+      "renderingGroupId": 1,
+      "alphaIndex": 27,
+      "outfit": "business",
+      "visible_default": false,
+      "underlap_px": 12,
+      "joint_limits_deg": [
+        -6,
+        6
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_business-jacket-panel-left",
+      "part_id": "business-jacket-panel-left",
+      "group": "business",
+      "parent": "valley_business-jacket-waist",
+      "expected_texture": "track-b-parts/business/business-jacket-panel-left.webp",
+      "z": 29,
+      "alt_z": null,
+      "renderingGroupId": 1,
+      "alphaIndex": 29,
+      "outfit": "business",
+      "visible_default": false,
+      "underlap_px": 12,
+      "joint_limits_deg": [
+        -8,
+        8
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_business-jacket-panel-right",
+      "part_id": "business-jacket-panel-right",
+      "group": "business",
+      "parent": "valley_business-jacket-waist",
+      "expected_texture": "track-b-parts/business/business-jacket-panel-right.webp",
+      "z": 29,
+      "alt_z": null,
+      "renderingGroupId": 1,
+      "alphaIndex": 29,
+      "outfit": "business",
+      "visible_default": false,
+      "underlap_px": 12,
+      "joint_limits_deg": [
+        -8,
+        8
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_business-lapel-left",
+      "part_id": "business-lapel-left",
+      "group": "business",
+      "parent": "valley_business-jacket-panel-left",
+      "expected_texture": "track-b-parts/business/business-lapel-left.webp",
+      "z": 31,
+      "alt_z": null,
+      "renderingGroupId": 1,
+      "alphaIndex": 31,
+      "outfit": "business",
+      "visible_default": false,
+      "underlap_px": 10,
+      "joint_limits_deg": [
+        -4,
+        4
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_business-lapel-right",
+      "part_id": "business-lapel-right",
+      "group": "business",
+      "parent": "valley_business-jacket-panel-right",
+      "expected_texture": "track-b-parts/business/business-lapel-right.webp",
+      "z": 31,
+      "alt_z": null,
+      "renderingGroupId": 1,
+      "alphaIndex": 31,
+      "outfit": "business",
+      "visible_default": false,
+      "underlap_px": 10,
+      "joint_limits_deg": [
+        -4,
+        4
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_business-sleeve-upper-left",
+      "part_id": "business-sleeve-upper-left",
+      "group": "business",
+      "parent": "valley_business-jacket-panel-left",
+      "expected_texture": "track-b-parts/business/business-sleeve-upper-left.webp",
+      "z": 18,
+      "alt_z": null,
+      "renderingGroupId": 1,
+      "alphaIndex": 18,
+      "outfit": "business",
+      "visible_default": false,
+      "underlap_px": 14,
+      "joint_limits_deg": [
+        -65,
+        65
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_business-sleeve-elbow-left",
+      "part_id": "business-sleeve-elbow-left",
+      "group": "business",
+      "parent": "valley_business-sleeve-upper-left",
+      "expected_texture": "track-b-parts/business/business-sleeve-elbow-left.webp",
+      "z": 19,
+      "alt_z": null,
+      "renderingGroupId": 1,
+      "alphaIndex": 19,
+      "outfit": "business",
+      "visible_default": false,
+      "underlap_px": 12,
+      "joint_limits_deg": [
+        -95,
+        10
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_business-sleeve-forearm-left",
+      "part_id": "business-sleeve-forearm-left",
+      "group": "business",
+      "parent": "valley_business-sleeve-elbow-left",
+      "expected_texture": "track-b-parts/business/business-sleeve-forearm-left.webp",
+      "z": 20,
+      "alt_z": null,
+      "renderingGroupId": 1,
+      "alphaIndex": 20,
+      "outfit": "business",
+      "visible_default": false,
+      "underlap_px": 12,
+      "joint_limits_deg": [
+        -120,
+        10
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_business-sleeve-cuff-left",
+      "part_id": "business-sleeve-cuff-left",
+      "group": "business",
+      "parent": "valley_business-sleeve-forearm-left",
+      "expected_texture": "track-b-parts/business/business-sleeve-cuff-left.webp",
+      "z": 21,
+      "alt_z": null,
+      "renderingGroupId": 1,
+      "alphaIndex": 21,
+      "outfit": "business",
+      "visible_default": false,
+      "underlap_px": 10,
+      "joint_limits_deg": [
+        -35,
+        35
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_business-sleeve-upper-right",
+      "part_id": "business-sleeve-upper-right",
+      "group": "business",
+      "parent": "valley_business-jacket-panel-right",
+      "expected_texture": "track-b-parts/business/business-sleeve-upper-right.webp",
+      "z": 18,
+      "alt_z": null,
+      "renderingGroupId": 1,
+      "alphaIndex": 18,
+      "outfit": "business",
+      "visible_default": false,
+      "underlap_px": 14,
+      "joint_limits_deg": [
+        -65,
+        65
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_business-sleeve-elbow-right",
+      "part_id": "business-sleeve-elbow-right",
+      "group": "business",
+      "parent": "valley_business-sleeve-upper-right",
+      "expected_texture": "track-b-parts/business/business-sleeve-elbow-right.webp",
+      "z": 19,
+      "alt_z": null,
+      "renderingGroupId": 1,
+      "alphaIndex": 19,
+      "outfit": "business",
+      "visible_default": false,
+      "underlap_px": 12,
+      "joint_limits_deg": [
+        -10,
+        95
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_business-sleeve-forearm-right",
+      "part_id": "business-sleeve-forearm-right",
+      "group": "business",
+      "parent": "valley_business-sleeve-elbow-right",
+      "expected_texture": "track-b-parts/business/business-sleeve-forearm-right.webp",
+      "z": 20,
+      "alt_z": null,
+      "renderingGroupId": 1,
+      "alphaIndex": 20,
+      "outfit": "business",
+      "visible_default": false,
+      "underlap_px": 12,
+      "joint_limits_deg": [
+        -10,
+        120
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_business-sleeve-cuff-right",
+      "part_id": "business-sleeve-cuff-right",
+      "group": "business",
+      "parent": "valley_business-sleeve-forearm-right",
+      "expected_texture": "track-b-parts/business/business-sleeve-cuff-right.webp",
+      "z": 21,
+      "alt_z": null,
+      "renderingGroupId": 1,
+      "alphaIndex": 21,
+      "outfit": "business",
+      "visible_default": false,
+      "underlap_px": 10,
+      "joint_limits_deg": [
+        -35,
+        35
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_arm-upper-left",
+      "part_id": "arm-upper-left",
+      "group": "arms-left",
+      "parent": "valley_torso-shoulder-left",
+      "expected_texture": "track-b-parts/arms-left/arm-upper-left.webp",
+      "z": 18,
+      "alt_z": 14,
+      "renderingGroupId": 1,
+      "alphaIndex": 18,
+      "outfit": "casual",
+      "visible_default": true,
+      "underlap_px": 14,
+      "joint_limits_deg": [
+        -75,
+        75
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_arm-elbow-left",
+      "part_id": "arm-elbow-left",
+      "group": "arms-left",
+      "parent": "valley_arm-upper-left",
+      "expected_texture": "track-b-parts/arms-left/arm-elbow-left.webp",
+      "z": 19,
+      "alt_z": 15,
+      "renderingGroupId": 1,
+      "alphaIndex": 19,
+      "outfit": "casual",
+      "visible_default": true,
+      "underlap_px": 12,
+      "joint_limits_deg": [
+        -115,
+        10
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_arm-forearm-left",
+      "part_id": "arm-forearm-left",
+      "group": "arms-left",
+      "parent": "valley_arm-elbow-left",
+      "expected_texture": "track-b-parts/arms-left/arm-forearm-left.webp",
+      "z": 20,
+      "alt_z": 15,
+      "renderingGroupId": 1,
+      "alphaIndex": 20,
+      "outfit": "casual",
+      "visible_default": true,
+      "underlap_px": 12,
+      "joint_limits_deg": [
+        -115,
+        10
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_arm-wrist-left",
+      "part_id": "arm-wrist-left",
+      "group": "arms-left",
+      "parent": "valley_arm-forearm-left",
+      "expected_texture": "track-b-parts/arms-left/arm-wrist-left.webp",
+      "z": 21,
+      "alt_z": 15,
+      "renderingGroupId": 1,
+      "alphaIndex": 21,
+      "outfit": "casual",
+      "visible_default": true,
+      "underlap_px": 10,
+      "joint_limits_deg": [
+        -45,
+        45
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_arm-upper-right",
+      "part_id": "arm-upper-right",
+      "group": "arms-right",
+      "parent": "valley_torso-shoulder-right",
+      "expected_texture": "track-b-parts/arms-right/arm-upper-right.webp",
+      "z": 18,
+      "alt_z": 14,
+      "renderingGroupId": 1,
+      "alphaIndex": 18,
+      "outfit": "casual",
+      "visible_default": true,
+      "underlap_px": 14,
+      "joint_limits_deg": [
+        -75,
+        75
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_arm-elbow-right",
+      "part_id": "arm-elbow-right",
+      "group": "arms-right",
+      "parent": "valley_arm-upper-right",
+      "expected_texture": "track-b-parts/arms-right/arm-elbow-right.webp",
+      "z": 19,
+      "alt_z": 15,
+      "renderingGroupId": 1,
+      "alphaIndex": 19,
+      "outfit": "casual",
+      "visible_default": true,
+      "underlap_px": 12,
+      "joint_limits_deg": [
+        -10,
+        115
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_arm-forearm-right",
+      "part_id": "arm-forearm-right",
+      "group": "arms-right",
+      "parent": "valley_arm-elbow-right",
+      "expected_texture": "track-b-parts/arms-right/arm-forearm-right.webp",
+      "z": 20,
+      "alt_z": 15,
+      "renderingGroupId": 1,
+      "alphaIndex": 20,
+      "outfit": "casual",
+      "visible_default": true,
+      "underlap_px": 12,
+      "joint_limits_deg": [
+        -10,
+        115
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_arm-wrist-right",
+      "part_id": "arm-wrist-right",
+      "group": "arms-right",
+      "parent": "valley_arm-forearm-right",
+      "expected_texture": "track-b-parts/arms-right/arm-wrist-right.webp",
+      "z": 21,
+      "alt_z": 15,
+      "renderingGroupId": 1,
+      "alphaIndex": 21,
+      "outfit": "casual",
+      "visible_default": true,
+      "underlap_px": 10,
+      "joint_limits_deg": [
+        -45,
+        45
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_hand-palm-left",
+      "part_id": "hand-palm-left",
+      "group": "hands-left",
+      "parent": "valley_arm-wrist-left",
+      "expected_texture": "track-b-parts/hands-left/hand-palm-left.webp",
+      "z": 78,
+      "alt_z": 15,
+      "renderingGroupId": 6,
+      "alphaIndex": 78,
+      "outfit": "casual",
+      "visible_default": true,
+      "underlap_px": 10,
+      "joint_limits_deg": [
+        -45,
+        45
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_finger-thumb-proximal-left",
+      "part_id": "finger-thumb-proximal-left",
+      "group": "hands-left",
+      "parent": "valley_hand-palm-left",
+      "expected_texture": "track-b-parts/hands-left/finger-thumb-proximal-left.webp",
+      "z": 80,
+      "alt_z": 15,
+      "renderingGroupId": 6,
+      "alphaIndex": 80,
+      "outfit": "casual",
+      "visible_default": true,
+      "underlap_px": 8,
+      "joint_limits_deg": [
+        -50,
+        35
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_finger-thumb-distal-left",
+      "part_id": "finger-thumb-distal-left",
+      "group": "hands-left",
+      "parent": "valley_finger-thumb-proximal-left",
+      "expected_texture": "track-b-parts/hands-left/finger-thumb-distal-left.webp",
+      "z": 84,
+      "alt_z": 15,
+      "renderingGroupId": 6,
+      "alphaIndex": 84,
+      "outfit": "casual",
+      "visible_default": true,
+      "underlap_px": 8,
+      "joint_limits_deg": [
+        -65,
+        5
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_finger-index-proximal-left",
+      "part_id": "finger-index-proximal-left",
+      "group": "hands-left",
+      "parent": "valley_hand-palm-left",
+      "expected_texture": "track-b-parts/hands-left/finger-index-proximal-left.webp",
+      "z": 80,
+      "alt_z": 15,
+      "renderingGroupId": 6,
+      "alphaIndex": 80,
+      "outfit": "casual",
+      "visible_default": true,
+      "underlap_px": 8,
+      "joint_limits_deg": [
+        -85,
+        15
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_finger-index-middle-left",
+      "part_id": "finger-index-middle-left",
+      "group": "hands-left",
+      "parent": "valley_finger-index-proximal-left",
+      "expected_texture": "track-b-parts/hands-left/finger-index-middle-left.webp",
+      "z": 82,
+      "alt_z": 15,
+      "renderingGroupId": 6,
+      "alphaIndex": 82,
+      "outfit": "casual",
+      "visible_default": true,
+      "underlap_px": 8,
+      "joint_limits_deg": [
+        -95,
+        5
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_finger-index-distal-left",
+      "part_id": "finger-index-distal-left",
+      "group": "hands-left",
+      "parent": "valley_finger-index-middle-left",
+      "expected_texture": "track-b-parts/hands-left/finger-index-distal-left.webp",
+      "z": 84,
+      "alt_z": 15,
+      "renderingGroupId": 6,
+      "alphaIndex": 84,
+      "outfit": "casual",
+      "visible_default": true,
+      "underlap_px": 8,
+      "joint_limits_deg": [
+        -70,
+        5
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_finger-middle-proximal-left",
+      "part_id": "finger-middle-proximal-left",
+      "group": "hands-left",
+      "parent": "valley_hand-palm-left",
+      "expected_texture": "track-b-parts/hands-left/finger-middle-proximal-left.webp",
+      "z": 80,
+      "alt_z": 15,
+      "renderingGroupId": 6,
+      "alphaIndex": 80,
+      "outfit": "casual",
+      "visible_default": true,
+      "underlap_px": 8,
+      "joint_limits_deg": [
+        -85,
+        15
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_finger-middle-middle-left",
+      "part_id": "finger-middle-middle-left",
+      "group": "hands-left",
+      "parent": "valley_finger-middle-proximal-left",
+      "expected_texture": "track-b-parts/hands-left/finger-middle-middle-left.webp",
+      "z": 82,
+      "alt_z": 15,
+      "renderingGroupId": 6,
+      "alphaIndex": 82,
+      "outfit": "casual",
+      "visible_default": true,
+      "underlap_px": 8,
+      "joint_limits_deg": [
+        -95,
+        5
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_finger-middle-distal-left",
+      "part_id": "finger-middle-distal-left",
+      "group": "hands-left",
+      "parent": "valley_finger-middle-middle-left",
+      "expected_texture": "track-b-parts/hands-left/finger-middle-distal-left.webp",
+      "z": 84,
+      "alt_z": 15,
+      "renderingGroupId": 6,
+      "alphaIndex": 84,
+      "outfit": "casual",
+      "visible_default": true,
+      "underlap_px": 8,
+      "joint_limits_deg": [
+        -70,
+        5
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_finger-ring-proximal-left",
+      "part_id": "finger-ring-proximal-left",
+      "group": "hands-left",
+      "parent": "valley_hand-palm-left",
+      "expected_texture": "track-b-parts/hands-left/finger-ring-proximal-left.webp",
+      "z": 80,
+      "alt_z": 15,
+      "renderingGroupId": 6,
+      "alphaIndex": 80,
+      "outfit": "casual",
+      "visible_default": true,
+      "underlap_px": 8,
+      "joint_limits_deg": [
+        -85,
+        15
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_finger-ring-middle-left",
+      "part_id": "finger-ring-middle-left",
+      "group": "hands-left",
+      "parent": "valley_finger-ring-proximal-left",
+      "expected_texture": "track-b-parts/hands-left/finger-ring-middle-left.webp",
+      "z": 82,
+      "alt_z": 15,
+      "renderingGroupId": 6,
+      "alphaIndex": 82,
+      "outfit": "casual",
+      "visible_default": true,
+      "underlap_px": 8,
+      "joint_limits_deg": [
+        -95,
+        5
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_finger-ring-distal-left",
+      "part_id": "finger-ring-distal-left",
+      "group": "hands-left",
+      "parent": "valley_finger-ring-middle-left",
+      "expected_texture": "track-b-parts/hands-left/finger-ring-distal-left.webp",
+      "z": 84,
+      "alt_z": 15,
+      "renderingGroupId": 6,
+      "alphaIndex": 84,
+      "outfit": "casual",
+      "visible_default": true,
+      "underlap_px": 8,
+      "joint_limits_deg": [
+        -70,
+        5
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_finger-pinky-proximal-left",
+      "part_id": "finger-pinky-proximal-left",
+      "group": "hands-left",
+      "parent": "valley_hand-palm-left",
+      "expected_texture": "track-b-parts/hands-left/finger-pinky-proximal-left.webp",
+      "z": 80,
+      "alt_z": 15,
+      "renderingGroupId": 6,
+      "alphaIndex": 80,
+      "outfit": "casual",
+      "visible_default": true,
+      "underlap_px": 8,
+      "joint_limits_deg": [
+        -85,
+        15
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_finger-pinky-middle-left",
+      "part_id": "finger-pinky-middle-left",
+      "group": "hands-left",
+      "parent": "valley_finger-pinky-proximal-left",
+      "expected_texture": "track-b-parts/hands-left/finger-pinky-middle-left.webp",
+      "z": 82,
+      "alt_z": 15,
+      "renderingGroupId": 6,
+      "alphaIndex": 82,
+      "outfit": "casual",
+      "visible_default": true,
+      "underlap_px": 8,
+      "joint_limits_deg": [
+        -95,
+        5
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_finger-pinky-distal-left",
+      "part_id": "finger-pinky-distal-left",
+      "group": "hands-left",
+      "parent": "valley_finger-pinky-middle-left",
+      "expected_texture": "track-b-parts/hands-left/finger-pinky-distal-left.webp",
+      "z": 84,
+      "alt_z": 15,
+      "renderingGroupId": 6,
+      "alphaIndex": 84,
+      "outfit": "casual",
+      "visible_default": true,
+      "underlap_px": 8,
+      "joint_limits_deg": [
+        -70,
+        5
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_hand-pose-open-left",
+      "part_id": "hand-pose-open-left",
+      "group": "hands-left",
+      "parent": "valley_arm-wrist-left",
+      "expected_texture": "track-b-parts/hands-left/hand-pose-open-left.webp",
+      "z": 79,
+      "alt_z": 15,
+      "renderingGroupId": 6,
+      "alphaIndex": 79,
+      "outfit": "casual",
+      "visible_default": false,
+      "underlap_px": 10,
+      "joint_limits_deg": [
+        -45,
+        45
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_hand-pose-peace-left",
+      "part_id": "hand-pose-peace-left",
+      "group": "hands-left",
+      "parent": "valley_arm-wrist-left",
+      "expected_texture": "track-b-parts/hands-left/hand-pose-peace-left.webp",
+      "z": 79,
+      "alt_z": 15,
+      "renderingGroupId": 6,
+      "alphaIndex": 79,
+      "outfit": "casual",
+      "visible_default": false,
+      "underlap_px": 10,
+      "joint_limits_deg": [
+        -45,
+        45
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_hand-pose-thumbs-up-left",
+      "part_id": "hand-pose-thumbs-up-left",
+      "group": "hands-left",
+      "parent": "valley_arm-wrist-left",
+      "expected_texture": "track-b-parts/hands-left/hand-pose-thumbs-up-left.webp",
+      "z": 79,
+      "alt_z": 15,
+      "renderingGroupId": 6,
+      "alphaIndex": 79,
+      "outfit": "casual",
+      "visible_default": false,
+      "underlap_px": 10,
+      "joint_limits_deg": [
+        -45,
+        45
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_hand-pose-pointing-left",
+      "part_id": "hand-pose-pointing-left",
+      "group": "hands-left",
+      "parent": "valley_arm-wrist-left",
+      "expected_texture": "track-b-parts/hands-left/hand-pose-pointing-left.webp",
+      "z": 79,
+      "alt_z": 15,
+      "renderingGroupId": 6,
+      "alphaIndex": 79,
+      "outfit": "casual",
+      "visible_default": false,
+      "underlap_px": 10,
+      "joint_limits_deg": [
+        -45,
+        45
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_hand-pose-heart-half-left",
+      "part_id": "hand-pose-heart-half-left",
+      "group": "hands-left",
+      "parent": "valley_arm-wrist-left",
+      "expected_texture": "track-b-parts/hands-left/hand-pose-heart-half-left.webp",
+      "z": 79,
+      "alt_z": 15,
+      "renderingGroupId": 6,
+      "alphaIndex": 79,
+      "outfit": "casual",
+      "visible_default": false,
+      "underlap_px": 10,
+      "joint_limits_deg": [
+        -45,
+        45
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_hand-pose-presenting-left",
+      "part_id": "hand-pose-presenting-left",
+      "group": "hands-left",
+      "parent": "valley_arm-wrist-left",
+      "expected_texture": "track-b-parts/hands-left/hand-pose-presenting-left.webp",
+      "z": 79,
+      "alt_z": 15,
+      "renderingGroupId": 6,
+      "alphaIndex": 79,
+      "outfit": "casual",
+      "visible_default": false,
+      "underlap_px": 10,
+      "joint_limits_deg": [
+        -45,
+        45
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_hand-pose-wave-left",
+      "part_id": "hand-pose-wave-left",
+      "group": "hands-left",
+      "parent": "valley_arm-wrist-left",
+      "expected_texture": "track-b-parts/hands-left/hand-pose-wave-left.webp",
+      "z": 79,
+      "alt_z": 15,
+      "renderingGroupId": 6,
+      "alphaIndex": 79,
+      "outfit": "casual",
+      "visible_default": false,
+      "underlap_px": 10,
+      "joint_limits_deg": [
+        -45,
+        45
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_hand-palm-right",
+      "part_id": "hand-palm-right",
+      "group": "hands-right",
+      "parent": "valley_arm-wrist-right",
+      "expected_texture": "track-b-parts/hands-right/hand-palm-right.webp",
+      "z": 78,
+      "alt_z": 15,
+      "renderingGroupId": 6,
+      "alphaIndex": 78,
+      "outfit": "casual",
+      "visible_default": true,
+      "underlap_px": 10,
+      "joint_limits_deg": [
+        -45,
+        45
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_finger-thumb-proximal-right",
+      "part_id": "finger-thumb-proximal-right",
+      "group": "hands-right",
+      "parent": "valley_hand-palm-right",
+      "expected_texture": "track-b-parts/hands-right/finger-thumb-proximal-right.webp",
+      "z": 80,
+      "alt_z": 15,
+      "renderingGroupId": 6,
+      "alphaIndex": 80,
+      "outfit": "casual",
+      "visible_default": true,
+      "underlap_px": 8,
+      "joint_limits_deg": [
+        -50,
+        35
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_finger-thumb-distal-right",
+      "part_id": "finger-thumb-distal-right",
+      "group": "hands-right",
+      "parent": "valley_finger-thumb-proximal-right",
+      "expected_texture": "track-b-parts/hands-right/finger-thumb-distal-right.webp",
+      "z": 84,
+      "alt_z": 15,
+      "renderingGroupId": 6,
+      "alphaIndex": 84,
+      "outfit": "casual",
+      "visible_default": true,
+      "underlap_px": 8,
+      "joint_limits_deg": [
+        -65,
+        5
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_finger-index-proximal-right",
+      "part_id": "finger-index-proximal-right",
+      "group": "hands-right",
+      "parent": "valley_hand-palm-right",
+      "expected_texture": "track-b-parts/hands-right/finger-index-proximal-right.webp",
+      "z": 80,
+      "alt_z": 15,
+      "renderingGroupId": 6,
+      "alphaIndex": 80,
+      "outfit": "casual",
+      "visible_default": true,
+      "underlap_px": 8,
+      "joint_limits_deg": [
+        -85,
+        15
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_finger-index-middle-right",
+      "part_id": "finger-index-middle-right",
+      "group": "hands-right",
+      "parent": "valley_finger-index-proximal-right",
+      "expected_texture": "track-b-parts/hands-right/finger-index-middle-right.webp",
+      "z": 82,
+      "alt_z": 15,
+      "renderingGroupId": 6,
+      "alphaIndex": 82,
+      "outfit": "casual",
+      "visible_default": true,
+      "underlap_px": 8,
+      "joint_limits_deg": [
+        -95,
+        5
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_finger-index-distal-right",
+      "part_id": "finger-index-distal-right",
+      "group": "hands-right",
+      "parent": "valley_finger-index-middle-right",
+      "expected_texture": "track-b-parts/hands-right/finger-index-distal-right.webp",
+      "z": 84,
+      "alt_z": 15,
+      "renderingGroupId": 6,
+      "alphaIndex": 84,
+      "outfit": "casual",
+      "visible_default": true,
+      "underlap_px": 8,
+      "joint_limits_deg": [
+        -70,
+        5
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_finger-middle-proximal-right",
+      "part_id": "finger-middle-proximal-right",
+      "group": "hands-right",
+      "parent": "valley_hand-palm-right",
+      "expected_texture": "track-b-parts/hands-right/finger-middle-proximal-right.webp",
+      "z": 80,
+      "alt_z": 15,
+      "renderingGroupId": 6,
+      "alphaIndex": 80,
+      "outfit": "casual",
+      "visible_default": true,
+      "underlap_px": 8,
+      "joint_limits_deg": [
+        -85,
+        15
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_finger-middle-middle-right",
+      "part_id": "finger-middle-middle-right",
+      "group": "hands-right",
+      "parent": "valley_finger-middle-proximal-right",
+      "expected_texture": "track-b-parts/hands-right/finger-middle-middle-right.webp",
+      "z": 82,
+      "alt_z": 15,
+      "renderingGroupId": 6,
+      "alphaIndex": 82,
+      "outfit": "casual",
+      "visible_default": true,
+      "underlap_px": 8,
+      "joint_limits_deg": [
+        -95,
+        5
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_finger-middle-distal-right",
+      "part_id": "finger-middle-distal-right",
+      "group": "hands-right",
+      "parent": "valley_finger-middle-middle-right",
+      "expected_texture": "track-b-parts/hands-right/finger-middle-distal-right.webp",
+      "z": 84,
+      "alt_z": 15,
+      "renderingGroupId": 6,
+      "alphaIndex": 84,
+      "outfit": "casual",
+      "visible_default": true,
+      "underlap_px": 8,
+      "joint_limits_deg": [
+        -70,
+        5
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_finger-ring-proximal-right",
+      "part_id": "finger-ring-proximal-right",
+      "group": "hands-right",
+      "parent": "valley_hand-palm-right",
+      "expected_texture": "track-b-parts/hands-right/finger-ring-proximal-right.webp",
+      "z": 80,
+      "alt_z": 15,
+      "renderingGroupId": 6,
+      "alphaIndex": 80,
+      "outfit": "casual",
+      "visible_default": true,
+      "underlap_px": 8,
+      "joint_limits_deg": [
+        -85,
+        15
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_finger-ring-middle-right",
+      "part_id": "finger-ring-middle-right",
+      "group": "hands-right",
+      "parent": "valley_finger-ring-proximal-right",
+      "expected_texture": "track-b-parts/hands-right/finger-ring-middle-right.webp",
+      "z": 82,
+      "alt_z": 15,
+      "renderingGroupId": 6,
+      "alphaIndex": 82,
+      "outfit": "casual",
+      "visible_default": true,
+      "underlap_px": 8,
+      "joint_limits_deg": [
+        -95,
+        5
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_finger-ring-distal-right",
+      "part_id": "finger-ring-distal-right",
+      "group": "hands-right",
+      "parent": "valley_finger-ring-middle-right",
+      "expected_texture": "track-b-parts/hands-right/finger-ring-distal-right.webp",
+      "z": 84,
+      "alt_z": 15,
+      "renderingGroupId": 6,
+      "alphaIndex": 84,
+      "outfit": "casual",
+      "visible_default": true,
+      "underlap_px": 8,
+      "joint_limits_deg": [
+        -70,
+        5
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_finger-pinky-proximal-right",
+      "part_id": "finger-pinky-proximal-right",
+      "group": "hands-right",
+      "parent": "valley_hand-palm-right",
+      "expected_texture": "track-b-parts/hands-right/finger-pinky-proximal-right.webp",
+      "z": 80,
+      "alt_z": 15,
+      "renderingGroupId": 6,
+      "alphaIndex": 80,
+      "outfit": "casual",
+      "visible_default": true,
+      "underlap_px": 8,
+      "joint_limits_deg": [
+        -85,
+        15
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_finger-pinky-middle-right",
+      "part_id": "finger-pinky-middle-right",
+      "group": "hands-right",
+      "parent": "valley_finger-pinky-proximal-right",
+      "expected_texture": "track-b-parts/hands-right/finger-pinky-middle-right.webp",
+      "z": 82,
+      "alt_z": 15,
+      "renderingGroupId": 6,
+      "alphaIndex": 82,
+      "outfit": "casual",
+      "visible_default": true,
+      "underlap_px": 8,
+      "joint_limits_deg": [
+        -95,
+        5
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_finger-pinky-distal-right",
+      "part_id": "finger-pinky-distal-right",
+      "group": "hands-right",
+      "parent": "valley_finger-pinky-middle-right",
+      "expected_texture": "track-b-parts/hands-right/finger-pinky-distal-right.webp",
+      "z": 84,
+      "alt_z": 15,
+      "renderingGroupId": 6,
+      "alphaIndex": 84,
+      "outfit": "casual",
+      "visible_default": true,
+      "underlap_px": 8,
+      "joint_limits_deg": [
+        -70,
+        5
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_hand-pose-open-right",
+      "part_id": "hand-pose-open-right",
+      "group": "hands-right",
+      "parent": "valley_arm-wrist-right",
+      "expected_texture": "track-b-parts/hands-right/hand-pose-open-right.webp",
+      "z": 79,
+      "alt_z": 15,
+      "renderingGroupId": 6,
+      "alphaIndex": 79,
+      "outfit": "casual",
+      "visible_default": false,
+      "underlap_px": 10,
+      "joint_limits_deg": [
+        -45,
+        45
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_hand-pose-peace-right",
+      "part_id": "hand-pose-peace-right",
+      "group": "hands-right",
+      "parent": "valley_arm-wrist-right",
+      "expected_texture": "track-b-parts/hands-right/hand-pose-peace-right.webp",
+      "z": 79,
+      "alt_z": 15,
+      "renderingGroupId": 6,
+      "alphaIndex": 79,
+      "outfit": "casual",
+      "visible_default": false,
+      "underlap_px": 10,
+      "joint_limits_deg": [
+        -45,
+        45
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_hand-pose-thumbs-up-right",
+      "part_id": "hand-pose-thumbs-up-right",
+      "group": "hands-right",
+      "parent": "valley_arm-wrist-right",
+      "expected_texture": "track-b-parts/hands-right/hand-pose-thumbs-up-right.webp",
+      "z": 79,
+      "alt_z": 15,
+      "renderingGroupId": 6,
+      "alphaIndex": 79,
+      "outfit": "casual",
+      "visible_default": false,
+      "underlap_px": 10,
+      "joint_limits_deg": [
+        -45,
+        45
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_hand-pose-pointing-right",
+      "part_id": "hand-pose-pointing-right",
+      "group": "hands-right",
+      "parent": "valley_arm-wrist-right",
+      "expected_texture": "track-b-parts/hands-right/hand-pose-pointing-right.webp",
+      "z": 79,
+      "alt_z": 15,
+      "renderingGroupId": 6,
+      "alphaIndex": 79,
+      "outfit": "casual",
+      "visible_default": false,
+      "underlap_px": 10,
+      "joint_limits_deg": [
+        -45,
+        45
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_hand-pose-heart-half-right",
+      "part_id": "hand-pose-heart-half-right",
+      "group": "hands-right",
+      "parent": "valley_arm-wrist-right",
+      "expected_texture": "track-b-parts/hands-right/hand-pose-heart-half-right.webp",
+      "z": 79,
+      "alt_z": 15,
+      "renderingGroupId": 6,
+      "alphaIndex": 79,
+      "outfit": "casual",
+      "visible_default": false,
+      "underlap_px": 10,
+      "joint_limits_deg": [
+        -45,
+        45
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_hand-pose-presenting-right",
+      "part_id": "hand-pose-presenting-right",
+      "group": "hands-right",
+      "parent": "valley_arm-wrist-right",
+      "expected_texture": "track-b-parts/hands-right/hand-pose-presenting-right.webp",
+      "z": 79,
+      "alt_z": 15,
+      "renderingGroupId": 6,
+      "alphaIndex": 79,
+      "outfit": "casual",
+      "visible_default": false,
+      "underlap_px": 10,
+      "joint_limits_deg": [
+        -45,
+        45
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    },
+    {
+      "node_name": "valley_hand-pose-wave-right",
+      "part_id": "hand-pose-wave-right",
+      "group": "hands-right",
+      "parent": "valley_arm-wrist-right",
+      "expected_texture": "track-b-parts/hands-right/hand-pose-wave-right.webp",
+      "z": 79,
+      "alt_z": 15,
+      "renderingGroupId": 6,
+      "alphaIndex": 79,
+      "outfit": "casual",
+      "visible_default": false,
+      "underlap_px": 10,
+      "joint_limits_deg": [
+        -45,
+        45
+      ],
+      "morphable": true,
+      "unlit": true,
+      "status": "queued_for_post_quota_master_plates"
+    }
+  ],
+  "performance_budget": {
+    "max_draw_calls": 90,
+    "live_draw_calls": 6,
+    "planned_puppet_active_draw_calls_casual": 66,
+    "planned_puppet_active_draw_calls_business": 68,
+    "live_textures_bytes": 62754,
+    "max_textures_bytes": 1572864,
+    "target_fps": 60,
+    "target_hardware": "CPU-only Ubuntu laptop with integrated graphics, Windows, web, Android",
+    "atlas_fallback_note": "If draw calls exceed budget on low-end mobile GPUs, Valley may bake static groups (torso + collar + headset band) into one 512x512 RGBA WebP atlas without changing node transforms."
+  },
+  "proof_page": "babylon-proof/index.html"
+}
