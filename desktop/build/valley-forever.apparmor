@@ -1,0 +1,11 @@
+# Valley Forever AppArmor profile: grant unprivileged user namespaces to the
+# exact Electron binary so the Chromium sandbox works on Ubuntu 24.04+/26.04
+# (AppArmor userns restriction otherwise aborts with SIGTRAP).
+abi <abi/4.0>,
+include <tunables/global>
+
+profile valley-forever "/opt/Valley Forever/valley-forever" flags=(unconfined) {
+  userns,
+
+  include if exists <local/valley-forever>
+}

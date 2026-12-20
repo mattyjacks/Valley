@@ -225,7 +225,7 @@ function createPet(deps) {
       alwaysOnTop: true, skipTaskbar: true, // pet only; main window + tray stay visible
       hasShadow: false, focusable: true, show: false,
       title: 'Valley Forever desktop pet', icon: iconPath,
-      webPreferences: { contextIsolation: true, nodeIntegration: false,
+      webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true,
         preload: path.join(__dirname, 'pet-preload.js') },
     });
     petWin.setAlwaysOnTop(true, IS_WAYLAND ? 'normal' : 'screen-saver'); // Wayland fallback
@@ -304,6 +304,7 @@ function createPet(deps) {
     syncMute: (muted) => send('pet:voice-muted', { muted }),
     syncUpdate: (status) => send('pet:update', status), setAutostart, isWayland: IS_WAYLAND,
     isVisible: () => !!(petWin && !petWin.isDestroyed() && petWin.isVisible()),
-    say: (text) => send('pet:say', { text }) };
+    say: (text) => send('pet:say', { text }),
+    webContentsId: () => (petWin && !petWin.isDestroyed()) ? petWin.webContents.id : null };
 }
 module.exports = { createPet, DEFAULTS };

@@ -14,7 +14,7 @@ import argparse, base64, getpass, hashlib, json, os, platform, shutil
 import subprocess, sys, time, urllib.error, urllib.request, webbrowser
 from pathlib import Path
 
-VERSION = "1.4.3"
+VERSION = "1.4.3.2"
 BASE = os.environ.get("VALLEY_URL", "http://127.0.0.1:8765").rstrip("/")
 GIVEGIGS = "https://givegigs.com"
 LOGIN_URL = GIVEGIGS + "/user/dashboard?tab=api-keys"
@@ -430,6 +430,23 @@ def cmd_update(a):
     out({"downloaded": str(dest), "sha256_verified": verified},
         f"Downloaded {dest} (SHA-256 verified: {verified}). Run it to update.")
 
+def cmd_uninstall(a):
+    """Ubuntu uninstaller: keep settings by default, --purge removes them."""
+    import platform as _pf, subprocess as _sp
+    if _pf.system() != "Linux":
+        return out({"ok": False, "error": "Use Settings > Apps > Valley Forever on Windows."},
+                   "On Windows, uninstall from Settings > Apps > Valley Forever.")
+    here = Path(__file__).resolve().parent.parent
+    script = here / "scripts" / "uninstall-ubuntu.sh"
+    if not script.exists():
+        script = Path("/opt/Valley Forever/resources/scripts/uninstall-ubuntu.sh")
+    args = ["sh", str(script), "--purge" if a.purge else "--keep"]
+    if a.yes: args.append("--yes")
+    rc = _sp.call(args)
+    return out({"ok": rc == 0, "mode": "purge" if a.purge else "keep"},
+               "Valley Forever uninstalled." if rc == 0 else "Uninstall failed.")
+
+
 def main(argv=None):
     global JSON_OUT, BASE
     ap = argparse.ArgumentParser(prog="valley", description="Valley Forever CLI")
@@ -473,6 +490,8 @@ def main(argv=None):
     p = sub.add_parser("mode"); p.add_argument("mode", nargs="?",
         choices=["heavy", "middle", "light", "heavyweight", "middleweight"])
     sub.add_parser("doctor")
+    p = sub.add_parser("uninstall"); p.add_argument("--purge", action="store_true")
+    p.add_argument("--yes", action="store_true")
     p = sub.add_parser("update"); p.add_argument("--download", action="store_true")
     p = sub.add_parser("release"); p.add_argument("--open", action="store_true")
     a = ap.parse_args(argv)
@@ -508,7 +527,7 @@ def main(argv=None):
           "agents": cmd_catalog, "themes": cmd_catalog, "voice": cmd_voice,
           "quicktalk": cmd_quicktalk, "settings": cmd_settings,
           "auth": cmd_auth, "mode": cmd_mode, "doctor": cmd_doctor,
-          "update": cmd_update, "release": cmd_release}[a.cmd]
+          "update": cmd_update, "release": cmd_release, "uninstall": cmd_uninstall}[a.cmd]
     fn(a)
     return 0
 

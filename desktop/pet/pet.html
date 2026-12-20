@@ -65,12 +65,12 @@
 <script>
 const POSES = {
   idle: ['poses/idle-three-quarter.webp','poses/idle-three-quarter-2.webp','poses/frontal.webp'],
-  talk: ['poses/frontal.webp','poses/frontal-2.webp','poses/hold-star.webp'],
-  present: ['poses/present-orb.webp','poses/present-orb-2.webp'],
-  happy: ['poses/hold-star.webp','poses/hold-star-2.webp'],
-  sit: ['poses/seated-laptop.webp','poses/seated-laptop-2.webp'],
-  sleep: ['poses/seated-laptop-2.webp','poses/idle-three-quarter-2.webp'],
-  wander: ['poses/present-orb.webp','poses/idle-three-quarter.webp','poses/frontal-2.webp'],
+  talk: ['poses/frontal.webp','poses/frontal-2.webp'],
+  present: ['poses/idle-three-quarter.webp','poses/frontal.webp'],
+  happy: ['poses/frontal-2.webp','poses/idle-three-quarter-2.webp'],
+  sit: ['poses/idle-three-quarter.webp','poses/idle-three-quarter-2.webp'],
+  sleep: ['poses/idle-three-quarter-2.webp','poses/idle-three-quarter.webp'],
+  wander: ['poses/idle-three-quarter.webp','poses/frontal-2.webp'],
 };
 const ALL = [...new Set(Object.values(POSES).flat())];
 ALL.forEach((src) => { const i = new Image(); i.src = src; });
