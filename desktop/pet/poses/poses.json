@@ -1,0 +1,92 @@
+[
+  {
+    "file": "idle-three-quarter.webp",
+    "source": "existing-006.webp",
+    "state": "idle",
+    "emotion": "neutral",
+    "width": 569,
+    "height": 640,
+    "bytes": 87084
+  },
+  {
+    "file": "idle-three-quarter-2.webp",
+    "source": "existing-017.webp",
+    "state": "idle",
+    "emotion": "neutral",
+    "width": 596,
+    "height": 640,
+    "bytes": 87412
+  },
+  {
+    "file": "frontal.webp",
+    "source": "existing-023.webp",
+    "state": "talk",
+    "emotion": "neutral",
+    "width": 594,
+    "height": 640,
+    "bytes": 83710
+  },
+  {
+    "file": "frontal-2.webp",
+    "source": "existing-033.webp",
+    "state": "talk",
+    "emotion": "neutral",
+    "width": 614,
+    "height": 640,
+    "bytes": 55308
+  },
+  {
+    "file": "present-orb.webp",
+    "source": "existing-024.webp",
+    "state": "present",
+    "emotion": "proud",
+    "width": 271,
+    "height": 640,
+    "bytes": 51480
+  },
+  {
+    "file": "present-orb-2.webp",
+    "source": "existing-034.webp",
+    "state": "present",
+    "emotion": "proud",
+    "width": 234,
+    "height": 640,
+    "bytes": 35502
+  },
+  {
+    "file": "hold-star.webp",
+    "source": "existing-025.webp",
+    "state": "happy",
+    "emotion": "warm",
+    "width": 640,
+    "height": 640,
+    "bytes": 76686
+  },
+  {
+    "file": "hold-star-2.webp",
+    "source": "existing-035.webp",
+    "state": "happy",
+    "emotion": "warm",
+    "width": 640,
+    "height": 619,
+    "bytes": 63650
+  },
+  {
+    "file": "seated-laptop.webp",
+    "source": "existing-027.webp",
+    "state": "sit",
+    "emotion": "focused",
+    "width": 640,
+    "height": 583,
+    "bytes": 67996
+  },
+  {
+    "file": "seated-laptop-2.webp",
+    "source": "existing-037.webp",
+    "state": "sit",
+    "emotion": "focused",
+    "width": 640,
+    "height": 587,
+    "bytes": 42936
+  }
+]

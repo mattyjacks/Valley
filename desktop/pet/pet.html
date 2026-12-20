@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Valley Forever desktop pet</title>
+<style>
+  html,body{margin:0;height:100%;background:transparent;overflow:hidden;
+    font-family:"Segoe UI",system-ui,sans-serif;-webkit-user-select:none;user-select:none}
+  #wrap{display:flex;flex-direction:column;align-items:center;height:100%}
+  #bubble{max-width:92%;margin-top:6px;padding:9px 12px;border-radius:14px;
+    background:rgba(10,10,22,.92);color:#fff;font-size:14px;line-height:1.35;
+    border:1px solid rgba(255,70,90,.65);box-shadow:0 6px 24px rgba(0,0,0,.45);
+    opacity:0;transition:opacity .25s;pointer-events:none;text-align:center;
+    max-height:34%;overflow:hidden}
+  #bubble.show{opacity:1}
+  #stage{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center;cursor:grab}
+  #stage:active{cursor:grabbing}
+  #valley{max-width:96%;max-height:100%;object-fit:contain;pointer-events:none;
+    filter:drop-shadow(0 10px 18px rgba(0,0,0,.5));
+    animation:bob 3.2s ease-in-out infinite;transition:opacity .3s}
+  #valley.flip{transform:scaleX(-1)}
+  .sleep #valley{animation:breathe 4.5s ease-in-out infinite;opacity:.92}
+  .talk #valley{animation:talk .45s ease-in-out infinite}
+  .wander #valley{animation:step .5s ease-in-out infinite}
+  @keyframes bob{0%,100%{translate:0 0}50%{translate:0 -7px}}
+  @keyframes breathe{0%,100%{scale:1 1}50%{scale:1.012 .988}}
+  @keyframes talk{0%,100%{translate:0 0;rotate:-.6deg}50%{translate:0 -4px;rotate:.6deg}}
+  @keyframes step{0%,100%{translate:0 0;rotate:-1.4deg}50%{translate:0 -9px;rotate:1.4deg}}
+  #chat{display:none;width:94%;gap:6px;margin:4px 0 8px}
+  #chat.show{display:flex}
+  #msg{flex:1;border-radius:999px;border:1px solid rgba(255,70,90,.7);
+    background:rgba(10,10,22,.94);color:#fff;padding:9px 13px;font-size:14px;outline:none}
+  #send{border:0;border-radius:999px;background:#e8263f;color:#fff;
+    padding:9px 14px;font-weight:700;cursor:pointer}
+  #zzz{position:absolute;right:16%;top:26%;color:#cfd6ff;font-weight:800;
+    font-size:22px;display:none;text-shadow:0 2px 8px #000}
+  .sleep #zzz{display:block;animation:floatz 2.6s ease-in-out infinite}
+  @keyframes floatz{0%,100%{translate:0 0;opacity:.55}50%{translate:6px -14px;opacity:1}}
+</style></head>
+<body><div id="wrap">
+  <div id="bubble" role="status"></div>
+  <div id="stage" title="Valley Forever desktop pet. Click to talk, drag to move, right-click for menu, double-click to open Valley Forever.">
+    <img id="valley" alt="Valley, your desktop pet" draggable="false">
+    <div id="zzz">Z z z</div>
+  </div>
+  <form id="chat"><input id="msg" placeholder="Talk to Valley..." autocomplete="off">
+    <button id="send" type="submit">Send</button></form>
+</div>
+<script>
+const POSES = {
+  idle: ['poses/idle-three-quarter.webp','poses/idle-three-quarter-2.webp','poses/frontal.webp'],
+  talk: ['poses/frontal.webp','poses/frontal-2.webp','poses/hold-star.webp'],
+  present: ['poses/present-orb.webp','poses/present-orb-2.webp'],
+  happy: ['poses/hold-star.webp','poses/hold-star-2.webp'],
+  sit: ['poses/seated-laptop.webp','poses/seated-laptop-2.webp'],
+  sleep: ['poses/seated-laptop-2.webp','poses/idle-three-quarter-2.webp'],
+  wander: ['poses/present-orb.webp','poses/idle-three-quarter.webp','poses/frontal-2.webp'],
+};
+const ALL = [...new Set(Object.values(POSES).flat())];
+ALL.forEach((src) => { const i = new Image(); i.src = src; });
+const img = document.getElementById('valley');
+const bubble = document.getElementById('bubble');
+const chat = document.getElementById('chat');
+const msg = document.getElementById('msg');
+let current = '', bubbleTimer = null, state = 'idle';
+function pick(list) {
+  let next = list[Math.floor(Math.random() * list.length)];
+  if (list.length > 1 && next === current) next = list[(list.indexOf(next) + 1) % list.length];
+  return next;
+}
+function setPose(src) { if (src && src !== current) { current = src; img.src = src; } }
+function poseFor(s) { setPose(pick(POSES[s] || POSES.idle)); }
+function say(text, ms) {
+  if (!text) return;
+  bubble.textContent = text; bubble.classList.add('show');
+  clearTimeout(bubbleTimer);
+  bubbleTimer = setTimeout(() => bubble.classList.remove('show'), ms || 9000);
+}
+poseFor('idle');
+window.valleyPet.on('pet:state', (p) => {
+  state = p.state; document.body.className = state;
+  poseFor(state === 'wander' ? 'wander' : state);
+  if (state === 'sleep') say('Sleeping. Click me to wake me up.', 5000);
+  if (p.say) say(p.say);
+});
+window.valleyPet.on('pet:pose', (p) => {
+  if (p && p.state) poseFor(p.state);
+  else if (state === 'idle') setPose(pick(ALL.filter((s) => !POSES.sit.includes(s))));
+});
+window.valleyPet.on('pet:say', (p) => say(p.text, 16000));
+window.valleyPet.on('pet:face', (p) => img.classList.toggle('flip', !!p.flip));
+window.valleyPet.on('pet:focus-chat', () => {
+  chat.classList.add('show'); msg.focus(); poseFor('talk');
+});
+const stage = document.getElementById('stage');
+let down = null, dragging = false;
+stage.addEventListener('mousedown', (e) => {
+  if (e.button !== 0) return;
+  down = { x: e.screenX, y: e.screenY, t: Date.now() }; dragging = false;
+  window.valleyPet.dragStart({ screenX: e.screenX, screenY: e.screenY });
+});
+window.addEventListener('mousemove', (e) => {
+  if (!down) return;
+  if (Math.hypot(e.screenX - down.x, e.screenY - down.y) > 5) dragging = true;
+  if (dragging) window.valleyPet.dragMove({ screenX: e.screenX, screenY: e.screenY });
+});
+window.addEventListener('mouseup', () => {
+  if (!down) return;
+  const wasDrag = dragging; down = null; dragging = false;
+  window.valleyPet.dragEnd();
+  if (!wasDrag) {
+    window.valleyPet.interact();
+    chat.classList.toggle('show');
+    if (chat.classList.contains('show')) { msg.focus(); poseFor('talk'); say('Yes sir?'); }
+  }
+});
+stage.addEventListener('dblclick', () => window.valleyPet.openMain());
+stage.addEventListener('contextmenu', (e) => { e.preventDefault(); window.valleyPet.menu(); });
+chat.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const text = msg.value.trim(); if (!text) return;
+  msg.value = ''; say('Thinking...', 60000); poseFor('talk');
+  const r = await window.valleyPet.talk(text);
+  say((r && r.reply) || 'I could not reach my local brain just now.', 18000);
+});
+</script></body></html>

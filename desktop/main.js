@@ -3,7 +3,8 @@
 // WebGL, gamepad, keyboard, DevTools (F12) all native Chromium.
 // Automation API: localhost only, OFF by default, user toggles it in the
 // menu (consent), token required, token file readable only by local user.
-const { app, BrowserWindow, Menu, Tray, nativeImage, dialog, shell, ipcMain, safeStorage } = require('electron');
+const { app, BrowserWindow, Menu, Tray, nativeImage, dialog, shell, ipcMain, safeStorage, screen, globalShortcut } = require('electron');
+const { createPet } = require('./pet/pet');
 const valleyAuth = require('./auth');
 const http = require('http');
 const fs = require('fs');
@@ -19,6 +20,7 @@ let win = null;
 let tray = null;
 let apiServer = null;
 let shuttingOff = false;
+let pet = null;
 const consoleLog = [];
 
 function loadSettings() {
@@ -243,13 +245,15 @@ function showWindow() {
 }
 function createTray() {
   if (tray) return;
-  let img = nativeImage.createFromPath(ICON_PATH);
+  let img = fs.existsSync(ICON_PATH) ? nativeImage.createFromPath(ICON_PATH)
+    : nativeImage.createEmpty();
   if (!img.isEmpty()) img = img.resize({ width: 16, height: 16 });
-  tray = new Tray(img.isEmpty() ? ICON_PATH : img);
+  tray = new Tray(img);
   tray.setToolTip('Valley Forever running');
   tray.setContextMenu(Menu.buildFromTemplate([
     { label: 'Valley Forever', enabled: false },
     { label: 'Open Valley Forever', click: showWindow },
+    { label: 'Desktop pet: show / hide', click: () => pet && pet.toggle() },
     { type: 'separator' },
     { label: 'Shut off Valley Forever', click: () => shutOffEverything() },
   ]));
@@ -278,6 +282,7 @@ function buildMenu() {
       { label: 'Home', accelerator: 'CmdOrCtrl+H', click: () => win && win.loadURL(HOME_URL) },
       { label: 'GiveGigs Games', click: () => win && win.loadURL('https://games.givegigs.com') },
       { label: 'GiveGigs account (login / API key)...', click: () => openFirstRun(true) },
+      { label: 'Desktop pet: show / hide (Ctrl+Shift+V)', click: () => pet && pet.toggle() },
       { type: 'separator' },
       { label: 'Allow local automation (Playwright API, 127.0.0.1 only)',
         type: 'checkbox', checked: !!s.automation,
@@ -356,6 +361,13 @@ ipcMain.handle('auth:skip', (e) => {
   return { ok: true };
 });
 
+function initPet() {
+  if (pet) { if (pet.settings().enabled) pet.show(); return; }
+  pet = createPet({ app, BrowserWindow, Menu, ipcMain, screen, globalShortcut,
+    loadSettings, saveSettings, showWindow, shutOffEverything,
+    iconPath: fs.existsSync(ICON_PATH) ? ICON_PATH : undefined });
+  if (pet.settings().enabled) pet.show();
+}
 async function createWindow() {
   await ensureServices();
   win = new BrowserWindow({
@@ -381,6 +393,7 @@ async function createWindow() {
   win.on('closed', () => { win = null; });
   buildMenu();
   createTray();
+  initPet();
   if (loadSettings().automation) startApi();
   await win.loadURL(HOME_URL);
   win.center(); win.show(); win.focus();
@@ -414,10 +427,18 @@ if (process.argv.includes('--valley-admin-helper')) {
   if (!app.requestSingleInstanceLock()) app.quit();
   else {
     app.on('second-instance', (e, argv) => {
-      if (argv.includes('--shut-off')) shutOffEverything(); else showWindow();
+      if (argv.includes('--shut-off')) shutOffEverything();
+      else if (argv.includes('--pet')) { initPet(); pet.toggle(); }
+      else showWindow();
     });
     app.whenReady().then(async () => {
-      if (!authStatus().configured) { openFirstRun(false); }
+      if (process.argv.includes('--pet-only')) {
+        // Desktop-pet mode: pet + tray visible, main window on demand
+        // (double-click pet / tray Open). Never invisible.
+        buildMenu(); try { createTray(); } catch {} initPet();
+        if (pet && !pet.settings().enabled) pet.toggle();
+      }
+      else if (!authStatus().configured) { try { createTray(); } catch {} initPet(); openFirstRun(false); }
       else createWindow();
     });
     app.on('window-all-closed', () => { if (shuttingOff) app.quit(); });
