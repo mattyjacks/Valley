@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Valley Animated Background Default 2026 AD</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#040915;font-family:system-ui} .bg{position:fixed;inset:0;background:linear-gradient(135deg,#040915,#0c1936 55%,#123a5e);background-size:200% 200%;animation:drift 24s ease-in-out infinite alternate}
+@keyframes drift{to{background-position:100% 100%}} canvas{position:fixed;inset:0} .title{position:fixed;left:7%;top:24%;color:#fff} .title b{font-size:72px;letter-spacing:2px}.title span{display:block;font-size:24px;opacity:.9}.bar{width:54px;height:8px;border-radius:99px;background:#ff2d55;margin-bottom:20px}
+.valley{position:fixed;right:4%;bottom:0;height:88vh;animation:bob 4s ease-in-out infinite alternate;filter:drop-shadow(0 18px 28px rgba(255,45,85,.35))}
+@keyframes bob{to{transform:translateY(-14px)}} .ver{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);color:#fff;background:rgba(0,0,0,.45);padding:10px 22px;border-radius:99px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style></head>
+<body><div class="bg"></div><canvas id="c"></canvas><div class="title"><div class="bar"></div><b>VALLEY</b><span>Valley Forever • GiveGigs</span></div>
+<img class="valley" src="../valley-2d-production-dec20/casual-picks/set5-01-pose-001.webp" alt="Valley">
+<div class="ver">Valley Linux 2026 AD v2.1</div>
+<script>const c=document.getElementById('c'),x=c.getContext('2d');let t=0;function rs(){c.width=innerWidth;c.height=innerHeight}addEventListener('resize',rs);rs();
+(function draw(){t+=.008;x.clearRect(0,0,c.width,c.height);for(let k=0;k<7;k++){x.beginPath();for(let i=0;i<=c.width;i+=10){let y=c.height*.58+k*34+Math.sin(i/140+k+t*2)*36;i?x.lineTo(i,y):x.moveTo(i,y)}x.strokeStyle=k%2?'rgba(0,200,255,.35)':'rgba(255,45,150,.28)';x.lineWidth=3;x.stroke()}requestAnimationFrame(draw)})()</script></body></html>

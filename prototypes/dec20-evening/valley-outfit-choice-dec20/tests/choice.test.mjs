@@ -1,0 +1,14 @@
+import test from 'node:test';import assert from 'node:assert';import fs from 'node:fs';
+import {OUTFITS,SCREENS,chooseOutfit,poseFile,screenPlan,switchOutfit,persistChoice} from '../src/choice.mjs';
+test('choice is first screen',()=>assert.equal(SCREENS[0].id,'choose'));
+test('both outfits',()=>assert.deepEqual(Object.keys(OUTFITS),['casual','business']));
+test('casual presentation only',()=>assert.equal(chooseOutfit('casual').presentationOnly,true));
+test('business professional ask',()=>assert.equal(OUTFITS.business.address,'sir-maam-ask'));
+test('different animations every screen',()=>assert.equal(new Set(SCREENS.map(s=>s.animation)).size,SCREENS.length));
+test('casual motion livelier',()=>assert.ok(OUTFITS.casual.motion.bobPx>OUTFITS.business.motion.bobPx));
+test('business hover slower',()=>assert.ok(OUTFITS.business.motion.beatMs>OUTFITS.casual.motion.beatMs));
+test('pose files exist both',()=>{for(const o of['casual','business'])for(const s of screenPlan(o))for(const f of s.poseFiles)assert.ok(fs.existsSync(new URL('../assets/'+f,import.meta.url)),f)});
+test('switch preserves pose state',()=>{const x=switchOutfit('casual','business','terms');assert.ok(x.posePreserved&&x.statePreserved)});
+test('public choice wipes',()=>assert.equal(persistChoice('business','public').persist,false));
+test('master persists everywhere',()=>assert.ok(persistChoice('casual').appliesTo.includes('desktop-background')));
+test('unknown refused',()=>assert.throws(()=>chooseOutfit('school')));

@@ -1,0 +1,16 @@
+import assert from 'node:assert';
+import { defaultSetup, addPersonLater, validate } from '../src/shard.mjs';
+let n=0; const ok=(c,m)=>{assert.ok(c,m);n++;};
+const s = defaultSetup({});
+ok(s.privateShards.length===1, 'exactly one private shard by default');
+ok(s.privateShards[0].label==='Master - Private', 'it is Master private');
+ok(s.privateShards[0].name==='Valley-Pink-7K3Q9AX4M2-Master', '10-char hash name');
+ok(s.guest.startupDefault && !s.guest.private, 'guest startup, not private');
+ok(s.startup.includes('locked'), 'private locked while guest runs');
+ok(validate(s), 'validate');
+ok(s.privateShards[0].sizeGB===80 && s.freePoolGB===19, '128GB split 80 private / 19 pool');
+const a = addPersonLater(s,{name:'Family',sizeGB:10});
+ok(a.ok && a.freePoolGB===9, 'add person later from pool');
+ok(!addPersonLater(s,{name:'Huge',sizeGB:99}).ok, 'oversize refused, Master shard untouched');
+ok(defaultSetup({diskGB:64}).privateShards[0].sizeGB===33, '64GB floor split');
+console.log(`${n}/${n} pass`);

@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Choose your Valley</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui;background:#040915;color:#fff;overflow:hidden}.stage{height:100vh;background:url(assets/bg-clean.png) center/cover;position:relative;padding:4vh 4vw}
+.pill{background:#c81432;padding:9px 18px;border-radius:999px;font-weight:800;display:inline-block}h1{font-size:clamp(42px,6vw,76px);margin:18px 0 6px}.sub{font-size:24px;color:#dce8ff}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:28px;max-width:1180px}.card{position:relative;border:2px solid rgba(255,255,255,.35);border-radius:32px;background:rgba(4,9,21,.72);backdrop-filter:blur(14px);padding:24px;min-height:52vh;cursor:pointer;transition:.3s;overflow:hidden;text-align:left;color:#fff}
+.card:hover,.card:focus{transform:translateY(-6px) scale(1.01)}.card.sel{border-color:#ff3c55;box-shadow:0 0 0 6px rgba(255,60,85,.2)}.card.business.sel{border-color:#d9b45b;box-shadow:0 0 0 6px rgba(217,180,91,.2)}
+.card img{position:absolute;right:-4%;bottom:0;height:88%;animation:dance 2s ease-in-out infinite}.business img{animation:hover 3.2s ease-in-out infinite}
+@keyframes dance{25%{transform:translateY(-16px) rotate(.8deg)}75%{transform:translateY(-20px) rotate(-.6deg)}}@keyframes hover{50%{transform:translateY(-8px) rotate(.3deg)}}
+.card h2{font-size:42px;margin:8px 0}.card p{font-size:20px;color:#dce8ff;max-width:55%}.tag{font-weight:800;letter-spacing:.08em}.casual .tag{color:#ff8095}.business .tag{color:#e8cd8a}
+.note{margin-top:20px;color:#b9cbe6;font-size:18px}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}@media(max-width:760px){.cards{grid-template-columns:1fr}.card{min-height:34vh}}
+</style></head><body><main class="stage"><span class="pill">VALLEY LINUX 2026 AD v2.1</span><h1>Choose your Valley</h1><div class="sub">From the very start. Change anytime, one click.</div>
+<div class="cards">
+<button class="card casual sel" data-outfit="casual"><span class="tag">CASUAL</span><h2>Casual Valley</h2><p>Warm, playful, dancing to the beat at home.</p><img src="assets/new-03-waving-hello.webp" alt=""></button>
+<button class="card business" data-outfit="business"><span class="tag">BUSINESS</span><h2>Business Valley</h2><p>Polished and professional, floating waist-up. No legs, by design.</p><img src="assets/new-05-presenting-business.webp" alt=""></button>
+</div><p class="note" id="note">Casual chosen. Every installer screen gets its own animation. Terms come next, before any password.</p></main>
+<script>document.querySelectorAll('.card').forEach(c=>c.onclick=()=>{document.querySelectorAll('.card').forEach(x=>x.classList.remove('sel'));c.classList.add('sel');document.getElementById('note').textContent=(c.dataset.outfit==='casual'?'Casual':'Business')+' chosen. Every installer screen gets its own animation. Terms come next, before any password.'})</script></body></html>

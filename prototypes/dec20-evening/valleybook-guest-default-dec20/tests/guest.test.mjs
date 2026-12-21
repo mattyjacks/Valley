@@ -1,0 +1,18 @@
+import assert from 'node:assert';
+import { startupSession, GUEST_CAPS, signInFromGuest, masterControls } from '../src/guest.mjs';
+let n=0; const ok=(c,m)=>{assert.ok(c,m);n++;};
+const g = startupSession({});
+ok(g.session==='guest' && !g.password, 'guest default, no password');
+ok(g.label.includes('PUBLIC') && g.banner.includes('Sign in'), 'labeled public + sign-in visible');
+ok(g.terms==='full-every-session', 'terms every guest session');
+ok(startupSession({publicEnabled:false}).session==='login', 'guest disabled = login');
+ok(startupSession({mode:'login'}).session==='login', 'Master can pick login default');
+ok(startupSession({mode:'last-user',lastUser:'Matt'}).label.includes('Matt'), 'last-user mode');
+ok(!GUEST_CAPS.vault && !GUEST_CAPS.userShards && !GUEST_CAPS.swarmEarn, 'guest caps hard');
+ok(GUEST_CAPS.valleyLocalOffline && GUEST_CAPS.gpuInference.includes('capped'), 'guest offline Valley + capped GPU');
+const s = signInFromGuest({method:'password',role:'user'});
+ok(s.ok && s.to==='user' && s.guestOverlay.includes('wipe'), 'sign in user shard, guest wipes');
+ok(signInFromGuest({method:'givegigs'}).idleSignOutMin===10, 'GiveGigs guest idle sign-out');
+ok(!signInFromGuest({method:'magic'}).ok, 'unknown path refused');
+ok(masterControls().disableGuestEntirely, 'Master can disable guest');
+console.log(`${n}/${n} pass`);

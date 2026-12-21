@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Valley Installer - Beautiful Animated Example</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#040915;color:#fff;overflow:hidden}
+.stage{position:relative;height:100vh;background:url(assets/bg.png) center/cover}
+.stage:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 78% 45%,transparent 0 28%,rgba(4,9,21,.55) 72%);animation:breathe 6s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.55}}
+.wave{position:absolute;left:-10%;right:-10%;height:220px;border-radius:50%;border-top:3px solid rgba(90,180,255,.55);animation:drift 9s ease-in-out infinite alternate}
+.w1{bottom:8%}.w2{bottom:16%;animation-duration:13s;border-color:rgba(255,60,90,.45)}@keyframes drift{to{transform:translateX(4%) translateY(-18px) rotate(-1deg)}}
+.card{position:absolute;left:4%;top:8%;width:min(640px,58vw);padding:34px;border-radius:32px;background:rgba(4,9,21,.78);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(14px);box-shadow:0 30px 80px rgba(0,0,0,.5);animation:rise .8s cubic-bezier(.2,.9,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(36px) scale(.98)}}
+.pill{display:inline-block;background:#c81432;padding:9px 18px;border-radius:999px;font-weight:800;letter-spacing:.06em;animation:pulse 2.4s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 10px rgba(200,20,50,.18)}}
+h1{font-size:clamp(38px,5vw,64px);line-height:1.02;margin:22px 0 12px}.sub{font-size:clamp(18px,2vw,26px);color:#dce8ff}.note{color:#b9cbe6;font-size:18px;line-height:1.5}
+.btns{display:flex;gap:16px;margin-top:28px;flex-wrap:wrap}button{border:1px solid rgba(255,255,255,.6);border-radius:999px;padding:16px 26px;font-size:18px;font-weight:750;color:#fff;background:rgba(255,255,255,.12);cursor:pointer;transition:.25s}button:hover{transform:translateY(-3px) scale(1.02)}button.primary{background:#dc1932}
+.bar{height:18px;background:rgba(255,255,255,.18);border-radius:999px;overflow:hidden;margin-top:24px;display:none}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff3555,#ffb3c0);border-radius:999px;transition:width .5s}
+.dots{display:flex;gap:10px;margin-top:28px}.dots i{width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.35);transition:.3s}.dots i.on{background:#ff3c55;transform:scale(1.35)}
+.valley{position:absolute;right:2%;bottom:0;height:min(92vh,900px);aspect-ratio:1;pointer-events:none;filter:drop-shadow(0 24px 34px rgba(0,0,0,.55));animation:dance 2s ease-in-out infinite;transform-origin:50% 88%}
+.valley img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .55s ease,transform .55s ease;transform:scale(.985)}
+.valley img.on{opacity:1;transform:scale(1)}
+@keyframes dance{0%,100%{transform:translateY(0) rotate(-.6deg)}25%{transform:translateY(-14px) rotate(.7deg) scale(1.012)}50%{transform:translateY(-4px) rotate(-.4deg)}75%{transform:translateY(-18px) rotate(.5deg)}}
+.glow{position:absolute;right:9%;bottom:4%;width:34vw;height:80px;background:radial-gradient(ellipse,rgba(255,40,70,.5),transparent 70%);animation:glow 2s ease-in-out infinite}@keyframes glow{50%{transform:scaleX(1.18);opacity:.65}}
+.fade{animation:fade .55s ease}@keyframes fade{from{opacity:0;transform:translateY(16px)}}
+@media(max-width:760px){.card{width:92vw;left:4%;top:4%}.valley{opacity:.42;right:-18%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><main class="stage"><div class="wave w1"></div><div class="wave w2"></div><div class="glow"></div>
+<section class="card" aria-live="polite"><span class="pill">VALLEY LINUX 2026 AD v2.1</span><div id="copy"></div>
+<div class="bar" id="bar"><i id="fill"></i></div><div class="btns"><button class="primary" id="next">Start</button><button id="alt">Accessibility</button></div>
+<div class="dots" id="dots"></div></section>
+<div class="valley" id="valley" aria-hidden="true"></div></main>
+<script>
+const poses=['new-03-waving-hello.webp','new-07-listening.webp','new-05-presenting.webp','new-04-thinking.webp','new-06-clapping.webp','new-08-celebrating.webp','new-02-thumbs-up.webp','new-01-pointing-viewer.webp'];
+const valley=document.getElementById('valley');
+poses.forEach((p,i)=>{const im=document.createElement('img');im.src='assets/'+p;im.alt='';if(i===0)im.className='on';valley.appendChild(im)});
+let pose=0;setInterval(()=>{const imgs=valley.children;imgs[pose].classList.remove('on');pose=(pose+1)%imgs.length;imgs[pose].classList.add('on')},1400);
+const screens=[
+['Welcome to Valley','Your ValleyBook is about to wake up.','Big text, Valley reads aloud, terms first. Nothing is written until you confirm.','Start','Accessibility'],
+['Terms of Service','vb-terms-2026.2, shown every startup.','Accept and Dismiss are equal. Declining writes nothing and returns to login.','Accept','Dismiss'],
+['Name your ValleyBook','Valley-Pink-7K3Q9AX4M2','The friendly name can change anytime. The 10-character hash never does.','Continue','Rename later'],
+['Create Master password','Write it down. Confirm you recorded it.','Mac-style recovery code shown once. Valley cannot reset a forgotten Master password.','I recorded it','Show recovery code'],
+['Connect to the internet','Ethernet connects by itself. Wi-Fi optional.','Firmware is built in. Skip and Valley works offline, local voice and brain.','Connect','Skip - offline'],
+['Installing Valley','Valley dances to the progress beat.','Journaled, hash-verified, one boot entry. Safe-to-pull pill stays honest.','Installing 62%','Please wait'],
+['Valley is ready','One boot entry. No GRUB menu. No Debian menu.','Master, Subadmins, Users, and Public. Animated Valley is the default background.','Open Valley Forever','Restart']];
+let s=0;const copy=document.getElementById('copy'),dots=document.getElementById('dots');
+screens.forEach(()=>dots.appendChild(document.createElement('i')));
+function show(){const x=screens[s];copy.className='fade';copy.innerHTML=`<h1>${x[0]}</h1><p class="sub">${x[1]}</p><p class="note">${x[2]}</p>`;
+document.getElementById('next').textContent=x[3];document.getElementById('alt').textContent=x[4];
+[...dots.children].forEach((d,i)=>d.className=i===s?'on':'');
+const bar=document.getElementById('bar');bar.style.display=s===5?'block':'none';
+if(s===5){let p=0;const f=document.getElementById('fill');const t=setInterval(()=>{p+=4;f.style.width=Math.min(p,96)+'%';if(p>=96)clearInterval(t)},180)}}
+document.getElementById('next').onclick=()=>{s=(s+1)%screens.length;show()};
+document.getElementById('alt').onclick=()=>{s=Math.max(0,s-1);show()};
+show();
+</script><img src="assets/valley-forever-logo.webp" alt="Valley Forever logo" style="position:fixed;right:18px;top:14px;width:72px;height:72px;object-fit:contain"></body></html>
