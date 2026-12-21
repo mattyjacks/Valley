@@ -1,0 +1,133 @@
+{
+  "config": {
+    "version": "valley-themes-2026.1",
+    "defaultOutfit": "casual",
+    "outfitThemes": {
+      "casual": "casual",
+      "business": "business"
+    },
+    "nightAuto": {
+      "theme": "night",
+      "startHour": 22,
+      "endHour": 6,
+      "pinOverrides": true
+    },
+    "surfaces": [
+      "boot",
+      "installer",
+      "outfit-chooser",
+      "animated-backgrounds",
+      "desktop-background",
+      "simple-mode",
+      "valley-forever",
+      "valleybook"
+    ]
+  },
+  "themes": {
+    "casual": {
+      "label": "Casual Valley",
+      "outfit": "casual",
+      "mood": "friendly, full color, dance energy",
+      "palette": {
+        "field": "#040915",
+        "panel": "#0C1936",
+        "ink": "#FFFFFF",
+        "muted": "#B9C6E4",
+        "brand": "#E8112D",
+        "brandSoft": "#FF5A6E",
+        "complement": "#19D3C5",
+        "splitGold": "#FFB81C",
+        "splitViolet": "#8B7CFF",
+        "success": "#2FBF71",
+        "warning": "#FFB81C",
+        "danger": "#FF3B30",
+        "info": "#3FA9F5"
+      },
+      "cssVars": {
+        "--valley-field": "#040915",
+        "--valley-panel": "#0C1936",
+        "--valley-ink": "#FFFFFF",
+        "--valley-muted": "#B9C6E4",
+        "--valley-brand": "#E8112D",
+        "--valley-brand-soft": "#FF5A6E",
+        "--valley-complement": "#19D3C5",
+        "--valley-gold": "#FFB81C",
+        "--valley-violet": "#8B7CFF",
+        "--valley-success": "#2FBF71",
+        "--valley-warning": "#FFB81C",
+        "--valley-danger": "#FF3B30",
+        "--valley-info": "#3FA9F5"
+      }
+    },
+    "business": {
+      "label": "Business Valley",
+      "outfit": "business",
+      "mood": "professional, desaturated, gold leads",
+      "palette": {
+        "field": "#F7F5F0",
+        "panel": "#FFFFFF",
+        "ink": "#14161C",
+        "muted": "#4A4F5C",
+        "brand": "#B30D24",
+        "brandSoft": "#D64557",
+        "complement": "#0E7C74",
+        "splitGold": "#9A6B00",
+        "splitViolet": "#5B54A6",
+        "success": "#177245",
+        "warning": "#8A5A00",
+        "danger": "#B3261E",
+        "info": "#0B5FA5"
+      },
+      "cssVars": {
+        "--valley-field": "#F7F5F0",
+        "--valley-panel": "#FFFFFF",
+        "--valley-ink": "#14161C",
+        "--valley-muted": "#4A4F5C",
+        "--valley-brand": "#B30D24",
+        "--valley-brand-soft": "#D64557",
+        "--valley-complement": "#0E7C74",
+        "--valley-gold": "#9A6B00",
+        "--valley-violet": "#5B54A6",
+        "--valley-success": "#177245",
+        "--valley-warning": "#8A5A00",
+        "--valley-danger": "#B3261E",
+        "--valley-info": "#0B5FA5"
+      }
+    },
+    "night": {
+      "label": "Night Valley",
+      "outfit": null,
+      "mood": "rod-preserving deep red, dark adaptation kept",
+      "palette": {
+        "field": "#0D0205",
+        "panel": "#1A050A",
+        "ink": "#FFD9DC",
+        "muted": "#C98A90",
+        "brand": "#E8112D",
+        "brandSoft": "#FF5A6E",
+        "complement": "#C96A78",
+        "splitGold": "#C97E3A",
+        "splitViolet": "#4A2438",
+        "success": "#5E7A3A",
+        "warning": "#A86A1C",
+        "danger": "#FF3B30",
+        "info": "#B87A8C"
+      },
+      "cssVars": {
+        "--valley-field": "#0D0205",
+        "--valley-panel": "#1A050A",
+        "--valley-ink": "#FFD9DC",
+        "--valley-muted": "#C98A90",
+        "--valley-brand": "#E8112D",
+        "--valley-brand-soft": "#FF5A6E",
+        "--valley-complement": "#C96A78",
+        "--valley-gold": "#C97E3A",
+        "--valley-violet": "#4A2438",
+        "--valley-success": "#5E7A3A",
+        "--valley-warning": "#A86A1C",
+        "--valley-danger": "#FF3B30",
+        "--valley-info": "#B87A8C"
+      }
+    }
+  }
+}
