@@ -11,7 +11,13 @@ def logo(img,cx,cy,h):
     v=v.crop(v.getbbox()); w=int(v.width*h/v.height); v=v.resize((w,h)); img.paste(v,(cx-w//2,cy-h//2),v)
 
 def screen(outfit,sprite,out):
-    im=Image.open(f'{WS}/valley-outfit-choice-dec20/assets/bg-clean.png').convert('RGB').resize((W,H))
+    im=Image.new('RGB',(W,H),(4,9,21)); _d=ImageDraw.Draw(im,'RGBA')
+    import math
+    for x in range(0,W,68): _d.line([(x,0),(x,H)],fill=(70,110,200,26))
+    for y in range(0,H,68): _d.line([(0,y),(W,y)],fill=(70,110,200,26))
+    for k in range(5):
+        pts=[(x,560+k*36+42*math.sin(x/210+k)) for x in range(0,W,8)]
+        _d.line(pts,fill=(40,150,220,90-k*14),width=2)
     paste(im,sprite,880,120,648)
     ov=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(ov)
     d.rounded_rectangle([48,56,800,712],30,fill=(5,10,28,222),outline=(255,255,255,80),width=2)
