@@ -16,5 +16,6 @@ t(frameFor({reducedMotion:true}).mode==='static','reduced motion static');
 t(frameFor({ramGb:4}).fps===10,'pink ASUS 10fps floor');
 t(RULES.flashCapPerSecond<=3 && RULES.contrastMin>=4.5,'flash/contrast safety');
 t(LOGO.firstSetupScreen && stage('logo-choice').firstSetupOnly,'Valley Forever logo first setup choice');
+t(!LOGO.tagline,'no signed Valley tagline on initial start screen');
 console.log('logo ok');
 console.log(`${n}/${n} pass`);

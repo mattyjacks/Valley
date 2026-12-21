@@ -1,6 +1,7 @@
 // Maximum-aesthetics boot choreography. Presentation only; never gates boot.
 export const VERSION_PILL = 'Valley Linux 2026 AD v2.1';
-export const LOGO = { name:'Valley Forever', mark:'red rounded square, white V, heart point', tagline:'signed Valley from GiveGigs', firstSetupScreen:true, thenVersionPillEveryStage:true };
+// Matt Dec 20 2026: no signed-Valley tagline on the initial start screen.
+export const LOGO = { name:'Valley Forever', mark:'pink/blue neon hexagon Valley portrait', tagline:null, firstSetupScreen:true, thenVersionPillEveryStage:true };
 export const STAGES = [
   { id:'logo-choice', ms:0, valley:'casual-and-business', motion:'split-reveal', text:'VALLEY FOREVER', firstSetupOnly:true, userGate:true },
   { id:'first-light', ms:600,  valley:'silhouette-fade', motion:'red-eye-glow-bloom', text:'VALLEY', skippable:true },

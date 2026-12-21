@@ -6,7 +6,7 @@ Frames: `frames/` (7 at 1366x768 pink ASUS native) - contact sheet `contact-shee
 ## The boot, as a film in one continuous scene
 One background, one Valley, zero flicker cuts, zero text menus. Power button to desktop feels like one shot:
 
-0. **Valley Forever logo, first setup choice** - red rounded-square white-V logo mark, VALLEY FOREVER wordmark, 'signed Valley from GiveGigs', version pill, then Casual Valley (friendly, dances) vs Business Valley (professional, hovers) cards. First setup only; later boots go straight to first light with the chosen outfit.
+0. **Valley Forever logo, first setup choice** - actual pink/blue neon hexagon Valley Forever logo, VALLEY FOREVER wordmark (no 'signed Valley from GiveGigs' tagline on the initial start screen, Matt Dec 20 2026), version pill, then Casual Valley (friendly, dances) vs Business Valley (professional, hovers) cards. First setup only; later boots go straight to first light with the chosen outfit.
 1. **First light** (0.6s) - near-black Midnight Commander scene, Valley's red-eye glow blooms center screen, VALLEY wordmark, version pill. Firmware/shim/systemd-boot invisible underneath; GRUB not installed, no Debian menu, exactly one boot entry.
 2. **Splash** - Valley waves in (morph crossfade, 2s beat bob, red under-glow), "Good to see you.", identity `Valley-Pink-7K3Q9AX4M2`, hairline red progress mapped to real milestones, never fake percent.
 3. **Terms** - glass card rises, Valley calm-read still, Accept/Dismiss equal weight, decline instant and changes nothing.

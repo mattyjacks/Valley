@@ -41,8 +41,8 @@ im=bg.copy(); d=ImageDraw.Draw(im,'RGBA')
 # actual Valley Forever logo: pink/blue neon hexagon portrait (Dec 18, 2026)
 logo(im,W//2,28,205); d=ImageDraw.Draw(im,'RGBA')
 center(d,242,'VALLEY FOREVER',42)
-d.text(((W-d.textlength('signed Valley from GiveGigs',font=f(19,False)))/2,298),'signed Valley from GiveGigs',font=f(19,False),fill=(190,200,230))
-pill(d,W//2-118,332,'Valley Linux 2026 AD v2.1',size=17)
+# Matt Dec 20 2026: no 'signed Valley from GiveGigs' tagline on the initial start screen
+pill(d,W//2-118,302,'Valley Linux 2026 AD v2.1',size=17)
 # two choice cards: casual sprite vs business outfit sprite (white suit, legless hover)
 for i,(lab,sub,sprite) in enumerate([('Casual Valley','friendly - dances','new-03-waving-hello.webp'),('Business Valley','professional - hovers',f'{BIZ}/new-05-presenting-business.webp')]):
     x=213+i*480; ov=Image.new('RGBA',(W,H),(0,0,0,0)); od=ImageDraw.Draw(ov)
