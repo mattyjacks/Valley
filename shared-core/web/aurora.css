@@ -1,0 +1,37 @@
+:root { color-scheme: dark; }
+html, body { margin: 0; width: 100%; height: 100%; background: #000 !important; color: #f6f7fb; font-family: "Segoe UI", system-ui, sans-serif; overflow: hidden; }
+.valley-shell { position: relative; width: 100vw; height: 100dvh; overflow: hidden; background: #000 !important; }
+.valley-aurora-back, .valley-aurora-front { position: absolute; inset: 0; pointer-events: none; }
+.valley-aurora-back { z-index: 1; }
+.valley-aurora-front { z-index: 3; opacity: 0.28; }
+.valley-figure { position: absolute; z-index: 2; left: 50%; transform: translateX(-50%); display: flex; justify-content: center; pointer-events: none; }
+.valley-figure img { width: min(92vw, 520px); height: auto; max-height: 72dvh; object-fit: contain; object-position: bottom center; display: block; }
+.valley-shell[data-mode="casual"] .valley-figure { bottom: 0; top: auto; align-items: flex-end; }
+.valley-shell[data-mode="casual"] .valley-figure img { margin-bottom: 0; }
+.valley-shell[data-mode="business"] .valley-figure { top: 50%; bottom: auto; transform: translate(-50%, -50%); animation: valley-float 4.8s ease-in-out infinite; }
+.valley-shell[data-mode="business"] .valley-figure img { max-height: 48dvh; width: min(72vw, 400px); }
+@keyframes valley-float { 0%, 100% { transform: translate(-50%, -50%); } 50% { transform: translate(-50%, calc(-50% - 12px)); } }
+.valley-captions { position: absolute; z-index: 5; top: 56px; left: 12px; right: 12px; text-align: center; font-weight: 800; font-size: clamp(1.2rem, 4.4vw, 2rem); line-height: 1.25; text-shadow: 0 2px 10px #000; background: rgba(0,0,0,.72); border-radius: 12px; padding: 8px 10px; color: #fff; }
+.valley-captions .word { opacity: 0.55; padding: 0 0.12em; }
+.valley-captions .word.now { opacity: 1; color: #fff; position: relative; }
+.valley-captions .word.now::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 3px; background: #7dd3fc; box-shadow: 0 0 10px #7dd3fc; }
+.valley-role, .valley-mode, .valley-mood { position: absolute; z-index: 6; top: 108px; font-size: 0.85rem; background: rgba(0,0,0,.55); padding: 6px 10px; border-radius: 999px; }
+.valley-role { left: 12px; }
+.valley-mode { right: 12px; }
+.valley-mood { left: 50%; transform: translateX(-50%); }
+.valley-controls { position: absolute; z-index: 6; left: 12px; right: 12px; bottom: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.valley-controls button { min-height: 64px; border: 0; border-radius: 18px; font-size: 1.2rem; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 10px; }
+.valley-talk { background: #2563eb; color: #fff; }
+.valley-text { background: #0f766e; color: #fff; }
+.valley-logo { position: absolute; z-index: 6; top: 12px; left: 12px; width: 44px; height: 44px; }
+.valley-login, .valley-lock, .valley-merc, .valley-update { position: absolute; z-index: 6; }
+.valley-login { top: 12px; right: 12px; }
+.valley-mic-live { position: absolute; z-index: 7; top: 100px; left: 50%; transform: translateX(-50%); background: #dc2626; color: #fff; padding: 6px 12px; border-radius: 999px; font-weight: 800; display: none; }
+.valley-mic-live.on { display: block; }
+.valley-panel { position: absolute; z-index: 8; left: 12px; right: 12px; bottom: 96px; background: rgba(8,10,16,.92); border: 1px solid #334155; border-radius: 16px; padding: 12px; display: none; }
+.valley-panel.open { display: block; }
+button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid #fbbf24; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .valley-shell[data-mode="business"] .valley-figure { animation: none; }
+  .valley-captions .word.now::after { box-shadow: none; }
+}

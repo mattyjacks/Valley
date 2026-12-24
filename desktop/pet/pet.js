@@ -30,6 +30,7 @@ function createPet(deps) {
   let poseTimer = null, wanderTimer = null, sleepTimer = null;
   let lastInteract = Date.now();
   let dragOffset = null;
+  let dragOrigin = null;
 
   const settings = () => Object.assign({}, DEFAULTS, (loadSettings() || {}).pet || {});
   function savePet(patch) {
@@ -232,6 +233,8 @@ function createPet(deps) {
     petWin.setAlwaysOnTop(true, IS_WAYLAND ? 'normal' : 'screen-saver'); // Wayland fallback
     try { petWin.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: !IS_WAYLAND }); } catch {}
     petWin.setOpacity(Math.min(1, Math.max(0.3, s.opacity || 1)));
+    // Transparent regions must not trap clicks meant for other apps.
+    try { petWin.setIgnoreMouseEvents(true, { forward: true }); } catch {}
     petWin.loadFile(path.join(__dirname, 'pet.html'));
     petWin.once('ready-to-show', () => {
       petWin.showInactive();
@@ -269,22 +272,45 @@ function createPet(deps) {
     return { ok: true };
   });
   ipcMain.handle('pet:hide', () => { hide(); return { ok: true }; });
+  ipcMain.handle('pet:ignore-mouse', (e, ignore) => {
+    if (!petWin || e.sender !== petWin.webContents) return { ok: false };
+    try { petWin.setIgnoreMouseEvents(!!ignore, { forward: true }); } catch {}
+    return { ok: true };
+  });
   ipcMain.handle('pet:drag-start', (e, p) => {
     if (!petWin) return { ok: false };
     touch(); stopWander(); if (state === 'wander') setState('idle');
+    try { petWin.setIgnoreMouseEvents(false); } catch {}
     const [x, y] = petWin.getPosition();
-    dragOffset = { dx: p.screenX - x, dy: p.screenY - y };
-    return { ok: true };
+    dragOffset = { dx: (p.screenX || 0) - x, dy: (p.screenY || 0) - y };
+    dragOrigin = { x, y, clientX: p.clientX || 0, clientY: p.clientY || 0, screenX: p.screenX, screenY: p.screenY };
+    return { ok: true, wayland: IS_WAYLAND };
   });
   ipcMain.handle('pet:drag-move', (e, p) => {
-    if (!petWin || !dragOffset) return { ok: false };
-    const c = clampToDisplays(p.screenX - dragOffset.dx, p.screenY - dragOffset.dy);
+    if (!petWin || !dragOffset || !dragOrigin) return { ok: false };
+    let nextX;
+    let nextY;
+    if (IS_WAYLAND) {
+      // Wayland screen coordinates are unreliable; move from the captured origin.
+      nextX = dragOrigin.x + ((p.clientX || 0) - dragOrigin.clientX);
+      nextY = dragOrigin.y + ((p.clientY || 0) - dragOrigin.clientY);
+    } else {
+      nextX = (p.screenX || 0) - dragOffset.dx;
+      nextY = (p.screenY || 0) - dragOffset.dy;
+    }
+    const c = clampToDisplays(nextX, nextY);
     petWin.setPosition(c.x, c.y);
     return { ok: true };
   });
   ipcMain.handle('pet:drag-end', () => {
     dragOffset = null;
-    if (petWin) { const p = petWin.getPosition(); savePet({ x: p[0], y: p[1] }); }
+    dragOrigin = null;
+    if (petWin) {
+      const p = petWin.getPosition();
+      const c = clampToDisplays(p[0], p[1]);
+      petWin.setPosition(c.x, c.y);
+      savePet({ x: c.x, y: c.y });
+    }
     return { ok: true };
   });
   ipcMain.handle('pet:interact', () => { touch(); return { ok: true, state }; });

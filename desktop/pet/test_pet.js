@@ -3,7 +3,7 @@ const {createPet,DEFAULTS}=require('./pet.js');
 assert.strictEqual(DEFAULTS.enabled,true);
 let settings={}; const handlers={}; let shortcut=null;
 class FakeWin{constructor(o){this.o=o;this.webContents={send:(c,p)=>{this.last=[c,p]},id:1};this.pos=[o.x,o.y];this.visible=false}
- setAlwaysOnTop(){} setVisibleOnAllWorkspaces(){} setOpacity(o){this.opacity=o}
+ setAlwaysOnTop(){} setVisibleOnAllWorkspaces(){} setOpacity(o){this.opacity=o} setIgnoreMouseEvents(){}
  loadFile(f){this.file=f} once(e,f){f()} on(){} showInactive(){this.visible=true} show(){this.visible=true}
  focus(){} isDestroyed(){return false} isVisible(){return this.visible} getPosition(){return this.pos}
  setPosition(x,y){this.pos=[x,y]} setBounds(b){this.pos=[b.x,b.y];this.bounds=b} getBounds(){return{x:this.pos[0],y:this.pos[1],width:this.o.width,height:this.o.height}} close(){this.visible=false}}

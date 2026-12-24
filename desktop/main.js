@@ -389,7 +389,31 @@ function buildMenu() {
       { label: 'MattyJacks Shop', click: () => win && win.loadURL('https://shop.mattyjacks.com') },
       { label: 'GiveGigs account (login / API key)...', click: () => openFirstRun(true) },
       { label: 'Desktop pet: show / hide (Ctrl+Shift+V)', click: () => pet && pet.toggle() },
+      { label: s.wakeConsent ? (s.wakeEnabled ? 'Hey Valley: on (mic visible when listening)' : 'Hey Valley: consented, currently off') : 'Hey Valley: consent required',
+        enabled: false },
+      { label: 'Allow Hey Valley wake word...', click: () => {
+          const cur = loadSettings();
+          dialog.showMessageBox(win, {
+            type: 'question',
+            buttons: ['Allow Hey Valley', 'Keep wake word off'],
+            defaultId: 1, cancelId: 1,
+            message: 'Allow Hey Valley to listen for the wake word?',
+            detail: 'The microphone stays off until you allow this. A visible live indicator shows when listening. You can turn it off at any time. Wake word never starts silently.',
+          }).then((r) => {
+            if (r.response === 0) { cur.wakeConsent = true; cur.wakeEnabled = true; saveSettings(cur); refreshChrome(); }
+          });
+        } },
+      { label: 'Turn Hey Valley off', click: () => {
+          const cur = loadSettings(); cur.wakeEnabled = false; saveSettings(cur); refreshChrome();
+        } },
       { label: 'Video call with Valley (Micro Money)', click: () => openCallWindow() },
+      { label: 'Valley ROGZ status (master, local)', click: () => {
+          const statusWin = new BrowserWindow({
+            width: 760, height: 640, title: 'Valley ROGZ status',
+            webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true },
+          });
+          statusWin.loadFile(path.join(__dirname, 'rogz-status.html'));
+        } },
       { label: 'Uninstall Valley Forever (Ubuntu)...', click: () => uninstallValley() },
       { label: voiceMuted() ? 'Unmute Valley voice' : 'Mute Valley voice',
         accelerator: 'CmdOrCtrl+Shift+M', click: () => toggleVoiceMute() },
@@ -448,7 +472,11 @@ function installPermissionHandlers() {
     const url = (details && details.requestingUrl) || wc.getURL();
     const ownWindow = (callWin && !callWin.isDestroyed() && wc.id === callWin.webContents.id) ||
       (pet && pet.webContentsId && wc.id === pet.webContentsId());
-    if (permission === 'media' && ownWindow && allowedOrigin(url)) return cb(true);
+    if (permission === 'media' && ownWindow && allowedOrigin(url)) {
+      const types = (details && details.mediaTypes) || [];
+      if (types.includes('video')) return cb(false); // camera never auto-on
+      return cb(true);
+    }
     return cb(false);
   });
   session.defaultSession.setPermissionCheckHandler((wc, permission, origin) => {

@@ -8,6 +8,7 @@ contextBridge.exposeInMainWorld('valleyPet', {
   dragStart: (p) => ipcRenderer.invoke('pet:drag-start', p),
   dragMove: (p) => ipcRenderer.invoke('pet:drag-move', p),
   dragEnd: () => ipcRenderer.invoke('pet:drag-end'),
+  ignoreMouse: (ignore) => ipcRenderer.invoke('pet:ignore-mouse', ignore),
   interact: () => ipcRenderer.invoke('pet:interact'),
   toggleMute: () => ipcRenderer.invoke('valley:toggle-mute'),
   voiceMuted: () => ipcRenderer.invoke('valley:voice-muted'),

@@ -1,0 +1,10 @@
+{
+  "name": "@valleynet/shared-core",
+  "version": "0.21.0",
+  "private": true,
+  "type": "module",
+  "description": "Valley shared core for roles, modes, aurora, karaoke, Mercenary Unit, and signed updates. Local only.",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  }
+}

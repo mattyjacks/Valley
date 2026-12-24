@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Valley · Motion Studio</title><link rel="stylesheet" href="studio.css">
+<header><h1>Valley Motion Studio</h1><span id="status" role="status">Loading sprites…</span></header>
+<main><canvas id="stage" width="960" height="500" tabindex="0" aria-label="Valley motion preview. Click a floor position or use the arrow keys."></canvas>
+<section class="controls" aria-label="Motion controls">
+<label>Movement <select id="gait"><option value="relaxed">Walk</option><option value="brisk">Brisk walk</option><option value="run">Run</option><option value="sneak">Crouched sneak</option></select></label>
+<label>Facing <select id="facing"><option value="front">Front</option><option value="right">Right</option><option value="left">Left</option><option value="back">Back</option></select></label>
+<div class="actions"><button id="sit">Sit</button><button id="rise">Stand</button><button data-act="punch">Punch</button><button data-act="kick">Kick</button><button data-act="jump">Jump</button><button data-act="dodge">Dodge</button><button data-act="dive">Dive</button><button data-act="vault">Vault</button><button data-act="wall-hop">Wall hop</button><button data-act="retch">Dry heave</button><button data-dance="dance-groove">Groove</button><button data-dance="dance-celebrate">Dance celebration</button></div>
+<label>Standing pose <select id="pose"><option value="">Ready</option></select></label>
+<label>Dry-heave variant <select id="reaction"><option value="retch">Standing bend</option><option value="retch-covered">Hands over mouth</option><option value="retch-hair">Profile with hair held back</option><option value="retch-seated">Seated lean</option><option value="retch-kneel">Kneeling brace</option></select></label>
+</section><p class="hint">Click a destination or use the arrow keys. Space jumps. J punches, K kicks, L dodges, and V vaults.</p></main>
+<script src="assets.js"></script><script src="studio.js"></script></html>
+

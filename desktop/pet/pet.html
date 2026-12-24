@@ -120,17 +120,29 @@ window.valleyPet.on('pet:focus-chat', () => {
 });
 const stage = document.getElementById('stage');
 let down = null, dragging = false;
-stage.addEventListener('mousedown', (e) => {
+function setIgnore(ignore) {
+  if (window.valleyPet && window.valleyPet.ignoreMouse) window.valleyPet.ignoreMouse(ignore);
+}
+function overInteractive(el) {
+  return !!(el && el.closest && el.closest('#stage, #chat, #controls, #bubble, button, input'));
+}
+document.addEventListener('mousemove', (e) => {
+  if (down) return;
+  setIgnore(!overInteractive(e.target));
+});
+stage.addEventListener('pointerdown', (e) => {
   if (e.button !== 0) return;
-  down = { x: e.screenX, y: e.screenY, t: Date.now() }; dragging = false;
-  window.valleyPet.dragStart({ screenX: e.screenX, screenY: e.screenY });
+  stage.setPointerCapture(e.pointerId);
+  down = { x: e.clientX, y: e.clientY, t: Date.now() }; dragging = false;
+  setIgnore(false);
+  window.valleyPet.dragStart({ screenX: e.screenX, screenY: e.screenY, clientX: e.clientX, clientY: e.clientY });
 });
-window.addEventListener('mousemove', (e) => {
+stage.addEventListener('pointermove', (e) => {
   if (!down) return;
-  if (Math.hypot(e.screenX - down.x, e.screenY - down.y) > 5) dragging = true;
-  if (dragging) window.valleyPet.dragMove({ screenX: e.screenX, screenY: e.screenY });
+  if (Math.hypot(e.clientX - down.x, e.clientY - down.y) > 5) dragging = true;
+  if (dragging) window.valleyPet.dragMove({ screenX: e.screenX, screenY: e.screenY, clientX: e.clientX, clientY: e.clientY });
 });
-window.addEventListener('mouseup', () => {
+function endDrag() {
   if (!down) return;
   const wasDrag = dragging; down = null; dragging = false;
   window.valleyPet.dragEnd();
@@ -139,7 +151,9 @@ window.addEventListener('mouseup', () => {
     chat.classList.toggle('show');
     if (chat.classList.contains('show')) { msg.focus(); poseFor('talk'); say('Yes sir?'); }
   }
-});
+}
+stage.addEventListener('pointerup', endDrag);
+stage.addEventListener('pointercancel', endDrag);
 stage.addEventListener('dblclick', () => window.valleyPet.openMain());
 stage.addEventListener('contextmenu', (e) => { e.preventDefault(); window.valleyPet.menu(); });
 let pendingImage = null, micStream = null, recognition = null;
