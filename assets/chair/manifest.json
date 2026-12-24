@@ -1,0 +1,70 @@
+{
+  "folder": "assets/chair",
+  "date": "2026-12-23",
+  "count": 5,
+  "total_bytes": 3552096,
+  "assets": [
+    {
+      "name": "chair-01-preview.webp",
+      "source": "valley-48-poses-drive-dec23/refs/chair-vape/chair-preview.webp",
+      "original_name": "chair-preview.webp",
+      "date": "2026-12-23",
+      "sha256": "853b9ed49eb4e7b5033da0853d0721e48fcd32d8ceab05170c88d8310de364ec",
+      "size_bytes": 23788,
+      "width": 1000,
+      "height": 640,
+      "everyone-safe": true,
+      "source-priority": "ChatGPT"
+    },
+    {
+      "name": "chair-02-turnaround-left.webp",
+      "source": "valley-48-poses-drive-dec23/refs/chair-vape/chair-turnaround-left.webp",
+      "original_name": "chair-turnaround-left.webp",
+      "date": "2026-12-23",
+      "sha256": "e8df86f7b170f8a4553517bdbdd335427e6a72e462d005117eaeb05a22ab296f",
+      "size_bytes": 675666,
+      "width": 1199,
+      "height": 1312,
+      "everyone-safe": true,
+      "source-priority": "ChatGPT",
+      "note": "Mirrored counterpart of the right view."
+    },
+    {
+      "name": "chair-03-turnaround-right.webp",
+      "source": "valley-48-poses-drive-dec23/refs/chair-vape/chair-turnaround-right.webp",
+      "original_name": "chair-turnaround-right.webp",
+      "date": "2026-12-23",
+      "sha256": "ca891ae523c2dcc570693e6c08f9416957957b9a65c8f4f59e030bfb7ae7b4b5",
+      "size_bytes": 754358,
+      "width": 1199,
+      "height": 1312,
+      "everyone-safe": true,
+      "source-priority": "ChatGPT"
+    },
+    {
+      "name": "chair-04-top.webp",
+      "source": "valley-48-poses-drive-dec23/refs/chair-vape/chair-top.webp",
+      "original_name": "chair-top.webp",
+      "date": "2026-12-23",
+      "sha256": "329847b9f9a4e9fb6e09260e600c27d0198385f6f5a91c2bf31095403a67e521",
+      "size_bytes": 855056,
+      "width": 1199,
+      "height": 1312,
+      "everyone-safe": true,
+      "source-priority": "ChatGPT",
+      "note": "High front view angled down, not perfectly overhead."
+    },
+    {
+      "name": "chair-05-underside.webp",
+      "source": "valley-48-poses-drive-dec23/refs/chair-vape/chair-underside.webp",
+      "original_name": "chair-underside.webp",
+      "date": "2026-12-23",
+      "sha256": "1cb684a28f26b069f69282ca7ecae11707bd363e294f7649243f0909de1b4fca",
+      "size_bytes": 1243228,
+      "width": 1536,
+      "height": 1024,
+      "everyone-safe": true,
+      "source-priority": "ChatGPT"
+    }
+  ]
+}

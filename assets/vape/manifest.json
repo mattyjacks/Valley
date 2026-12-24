@@ -1,0 +1,21 @@
+{
+  "folder": "assets/vape",
+  "date": "2026-12-23",
+  "count": 1,
+  "total_bytes": 649340,
+  "assets": [
+    {
+      "name": "vape-reference.webp",
+      "source": "valley-48-poses-drive-dec23/refs/chair-vape/vape-reference.webp",
+      "original_name": "vape-reference.webp",
+      "date": "2026-12-23",
+      "sha256": "f383227c676a9d920ae74589e0d569d1d54dd35f9b16040ad898ad2a0c4816a7",
+      "size_bytes": 649340,
+      "width": 1536,
+      "height": 1024,
+      "everyone-safe": false,
+      "source-priority": "ChatGPT",
+      "note": "Unbranded compact silver-white tube, transparent tank, dark mouthpiece."
+    }
+  ]
+}

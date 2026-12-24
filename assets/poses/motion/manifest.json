@@ -1,0 +1,99 @@
+{
+  "folder": "assets/poses/motion",
+  "date": "2026-12-23",
+  "count": 7,
+  "total_bytes": 1113291,
+  "assets": [
+    {
+      "name": "motion-01-standing.webp",
+      "source": "valley-48-poses-drive-dec23/arrived/motion-keys/01-standing.webp",
+      "original_name": "01-standing.webp",
+      "date": "2026-12-23",
+      "sha256": "051ece08175f63ef7a29693b05f043d27554a9eaee148f2fc5dbdadaf206f8d9",
+      "size_bytes": 158520,
+      "width": 512,
+      "height": 512,
+      "everyone-safe": true,
+      "source-priority": "ChatGPT",
+      "note": "Sit-down keys 01-03, stand-up keys 03-06; business outfit, no vape, no fishnet."
+    },
+    {
+      "name": "motion-02-lowering.webp",
+      "source": "valley-48-poses-drive-dec23/arrived/motion-keys/02-lowering.webp",
+      "original_name": "02-lowering.webp",
+      "date": "2026-12-23",
+      "sha256": "db3b97c99ad7de8ce4c1cd6ecd04568dee2a33c06d1308f995174dc777f96e15",
+      "size_bytes": 180930,
+      "width": 512,
+      "height": 512,
+      "everyone-safe": true,
+      "source-priority": "ChatGPT",
+      "note": "Sit-down keys 01-03, stand-up keys 03-06; business outfit, no vape, no fishnet."
+    },
+    {
+      "name": "motion-03-seated.webp",
+      "source": "valley-48-poses-drive-dec23/arrived/motion-keys/03-seated.webp",
+      "original_name": "03-seated.webp",
+      "date": "2026-12-23",
+      "sha256": "0d231c9acab6f920f359ded413261483d2ddea2e264649eb2a0f4c8b553c35d2",
+      "size_bytes": 170992,
+      "width": 512,
+      "height": 512,
+      "everyone-safe": true,
+      "source-priority": "ChatGPT",
+      "note": "Sit-down keys 01-03, stand-up keys 03-06; business outfit, no vape, no fishnet."
+    },
+    {
+      "name": "motion-04-lean-forward.webp",
+      "source": "valley-48-poses-drive-dec23/arrived/motion-keys/04-lean-forward.webp",
+      "original_name": "04-lean-forward.webp",
+      "date": "2026-12-23",
+      "sha256": "ae382b01528ce7bd2f2bf8a7edce11ab388484b9dedb8cfe843e037014831dcb",
+      "size_bytes": 171354,
+      "width": 512,
+      "height": 512,
+      "everyone-safe": true,
+      "source-priority": "ChatGPT",
+      "note": "Sit-down keys 01-03, stand-up keys 03-06; business outfit, no vape, no fishnet."
+    },
+    {
+      "name": "motion-05-rising.webp",
+      "source": "valley-48-poses-drive-dec23/arrived/motion-keys/05-rising.webp",
+      "original_name": "05-rising.webp",
+      "date": "2026-12-23",
+      "sha256": "24abfc788287d4f0f847bb93e0da9b85e24b4c22228c4750d673ba2d1bb3b481",
+      "size_bytes": 180244,
+      "width": 512,
+      "height": 512,
+      "everyone-safe": true,
+      "source-priority": "ChatGPT",
+      "note": "Sit-down keys 01-03, stand-up keys 03-06; business outfit, no vape, no fishnet."
+    },
+    {
+      "name": "motion-06-standing.webp",
+      "source": "valley-48-poses-drive-dec23/arrived/motion-keys/06-standing.webp",
+      "original_name": "06-standing.webp",
+      "date": "2026-12-23",
+      "sha256": "9c2c37e06d628189f855babf06033806a032899f5f0aa4e413cf4e928d8b546f",
+      "size_bytes": 156782,
+      "width": 512,
+      "height": 512,
+      "everyone-safe": true,
+      "source-priority": "ChatGPT",
+      "note": "Sit-down keys 01-03, stand-up keys 03-06; business outfit, no vape, no fishnet."
+    },
+    {
+      "name": "motion-preview.jpg",
+      "source": "valley-48-poses-drive-dec23/arrived/motion-keys/motion-preview.jpg",
+      "original_name": "motion-preview.jpg",
+      "date": "2026-12-23",
+      "sha256": "2d5c4474ade4e652a246197b33f7a8810b3e4e627d8e7fea8b4580945bd4d2c3",
+      "size_bytes": 94469,
+      "width": 1536,
+      "height": 1080,
+      "everyone-safe": true,
+      "source-priority": "ChatGPT",
+      "note": "Contact-sheet preview of keys 01-06."
+    }
+  ]
+}
